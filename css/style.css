@@ -374,6 +374,7 @@ a:active { opacity: .68; }
 .results h2:focus { outline: none; }
 
 .filter-row {
+  position: relative; /* ukryte etykiety (absolute) zostają w pasku, nie poszerzają strony */
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   padding-bottom: 16px;
 }
