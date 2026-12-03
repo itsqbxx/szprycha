@@ -6,6 +6,16 @@ Szprycha zbiera w jednym miejscu serwisy rowerowe z kilku miast w Polsce:
 pozwala porównać ceny typowych napraw, sprawdzić godziny otwarcia,
 najbliższy wolny termin i od razu zarezerwować wizytę.
 
+## Wersje wyglądu
+
+| Wersja | Gdzie | Opis |
+|---|---|---|
+| **Nowa (aktualna)** | gałąź `main` | wygląd wg `DESIGN.md`: jeden ciemny atrament, białe tło, pigułki, kolor tylko jako sygnał (wolne dziś, najlepiej oceniany, najniższa cena) |
+| Pierwsza | gałąź [`stary-design`](https://github.com/itsqbxx/szprycha/tree/stary-design), tag `v1-stary-design` | „mapa rowerowa”: szałwiowe tło, granat, żółć odblaskowa |
+
+Pierwszą wersję można uruchomić lokalnie poleceniem `git checkout stary-design`
+(powrót: `git checkout main`).
+
 ## Struktura
 
 ```
@@ -32,15 +42,15 @@ czysty JavaScript. Bez kroku budowania — wystarczy otworzyć `index.html`.
 | Mock-upy w repozytorium | `mockups/` (desktop + mobile, karta serwisu) |
 | Min. 2 podstrony / sekcje z id | 3 podstrony + sekcje `#wyniki`, `#jak-to-dziala`, `#ceny`, `#zgloszenie` |
 | Spójność | wspólny nagłówek, stopka, przyciski, karty i paleta na wszystkich stronach |
-| Responsywność | breakpointy 992/768/576 px; na telefonie mapa chowana pod przyciskiem, ilustracje ukryte |
-| Flexbox / Grid | Grid: hero, lista + mapa, karta serwisu (`grid-template-areas`), kroki, stopka; Flexbox: wyszukiwarka, filtry, nagłówki kart |
-| Dostępność | `lang="pl"`, link „Przejdź do treści”, widoczny fokus, `aria-live` dla liczby wyników, `aria-pressed` w filtrach, etykiety pól, `prefers-reduced-motion`, czcionka Atkinson Hyperlegible |
+| Responsywność | breakpointy 1200/992/768/576 px; na telefonie mapa chowana pod przyciskiem, kategorie jako przewijane pigułki, dok zapisanych jako okrągły przycisk |
+| Flexbox / Grid | Grid: lista + mapa, wiersze ofert (`grid-template-areas` zmieniane na telefonie), karuzela, kafle, stopka; Flexbox: wyszukiwarka, szyna kategorii, filtry |
+| Dostępność | `lang="pl"`, link „Przejdź do treści”, widoczny fokus, `aria-live` dla liczby wyników, `aria-pressed` w filtrach i serduszkach, etykiety pól, powiększone pole dotyku małych przycisków, `prefers-reduced-motion` |
 | Hierarchia nagłówków | jeden `h1` na stronę, dalej `h2` → `h3` |
 | Semantyczny HTML | `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`, `address`, `time`, `blockquote`, `dl` |
 | Dziedziczenie + selektory CSS | kolor/krój dziedziczone z `body`, `color: inherit`; selektory potomka, dziecka `>`, sąsiada `+`, atrybutu `[aria-current]`, `:not()`, `:nth-child()`, `:has()` |
-| Grafiki z `alt` | ilustracje SVG w `assets/img/` z opisowym `alt`; logo dekoracyjne z `alt=""` |
-| Paleta kolorów | zmienne w `:root` (`--paper`, `--ink`, `--lane`, `--hivis`, `--steel`) |
-| Pseudoklasy + transition | `:hover`, `:focus-visible`, `:active` na przyciskach, kartach, linkach nawigacji, logo (obrót koła) |
-| Stylizacja tekstu | Bricolage Grotesque (nagłówki, zmienna szerokość) + Atkinson Hyperlegible (treść), skala 1.25 |
-| Bootstrap | navbar, formularze z walidacją, modal rezerwacji, toast, akordeon FAQ, breadcrumb, switch |
-| Pseudoelementy | `::before`/`::after`: podkreślenie nawigacji, znacznik „Wolne dziś”, numery kroków (`counter`), pinezki mapy, cudzysłowy opinii, `::first-letter` |
+| Grafiki z `alt` | ilustracje rowerów i warsztatu (SVG) z opisowym `alt`; logo dekoracyjne z `alt=""` |
+| Paleta kolorów | zmienne w `:root` wg `DESIGN.md` (`--primary`, `--surface-subtle`, `--hairline`, kolory sygnałów `--pop`, `--accent-subtle`, `--positive-badge`) |
+| Pseudoklasy + transition | `:hover`, `:focus-visible`, `:active` (pigułki zmniejszają się do 97%), `:checked`, `:has()`; płynne zmiany tła i kreski aktywnej zakładki |
+| Stylizacja tekstu | Barlow Condensed (tylko nagłówek hero), Inter (logo, okruszki), systemowy krój UI dla reszty; wagi 400/500/700 |
+| Bootstrap | navbar, formularze z walidacją, modal rezerwacji, toast, zakładki (tabs), offcanvas „Zapisane serwisy”, akordeon FAQ |
+| Pseudoelementy | `::before`/`::after`: kreska aktywnej zakładki, ✓ na włączonych filtrach, numery kroków (`counter`), nakładka koloru na ilustracjach, separatory okruszków, cudzysłowy opinii, `::first-letter` |
