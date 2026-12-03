@@ -2,8 +2,6 @@
   <title>Widelec amortyzowany: rura sterowa, korona, golenie górne i dolne, oś koła</title>
   <!-- rura sterowa -->
   <rect x="146" y="10" width="28" height="70" rx="6" fill="#FFFFFF" stroke="#0B051D" stroke-width="5"/>
-  <!-- pokrętło blokady -->
-  <rect x="96" y="30" width="26" height="14" rx="4" fill="#0B051D"/>
   <!-- korona -->
   <path d="M70 92 Q160 62 250 92 L250 118 Q160 96 70 118 Z" fill="#0B051D"/>
   <!-- golenie górne (lśniące) -->
