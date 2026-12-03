@@ -55,6 +55,36 @@
     </li>`;
   }).join("");
 
+  /* autoryzacje producentów i dealerstwo marek rowerów */
+  const authHtml = [];
+  if (shop.authorized.length) authHtml.push(`<div><span class="shop-auth__label">Autoryzowany serwis</span>${shop.authorized.map((a) => `<span class="badge-auth">${a}</span>`).join("")}</div>`);
+  if (shop.dealer.length) authHtml.push(`<div><span class="shop-auth__label">Autoryzowany dealer rowerów</span>${shop.dealer.map((d) => `<span class="badge-dealer">${d}</span>`).join("")}</div>`);
+  $("#shop-auth").innerHTML = authHtml.join("");
+  $("#shop-auth").hidden = !authHtml.length;
+
+  /* zakładka „Amortyzacja” — tylko dla serwisów zawieszeń */
+  if (shop.suspension) {
+    const sp = shop.suspension;
+    $("#tab-amort-item").classList.remove("d-none");
+    $("#amort-meta").innerHTML =
+      `<span class="filter-chip filter-chip--static">Marki: ${sp.brands.join(", ")}</span>
+       <span class="filter-chip filter-chip--static">Gotowe w ${sp.days} ${sp.days === 1 ? "dzień" : sp.days < 5 ? "dni robocze" : "dni roboczych"}</span>`;
+    $("#amort-list").innerHTML = Object.entries(SUSPENSION_SERVICES).filter(([k]) => sp.prices[k] != null).map(([key, v]) => {
+      const all = SHOPS.filter((s) => s.suspension?.prices[key] != null).map((s) => s.suspension.prices[key]);
+      const lowest = sp.prices[key] === Math.min(...all) && all.length > 1;
+      return `<li class="offer-row offer-row--price offer-row--susp ${lowest ? "has-badges" : ""}">
+        ${lowest ? `<div class="offer-row__badges"><span class="badge-tab badge-tab--lowest">Najniższa cena w bazie</span></div>` : ""}
+        <span class="offer-row__icon">${ICONS.amortyzator}</span>
+        <div class="offer-row__shop"><h3>${v.label}</h3></div>
+        <div class="offer-row__meta"><p class="offer-row__sub offer-row__sub--wrap">${v.desc}</p></div>
+        <div class="offer-row__when"><span>${all.length > 1 ? `od ${formatPrice(Math.min(...all))} w innych serwisach` : "jedyny serwis w bazie"}</span></div>
+        <div class="offer-row__price"><strong>${formatPrice(sp.prices[key])}</strong></div>
+        <button type="button" class="btn btn-secondary-ink btn-sm offer-row__book" data-service="amortyzator" data-note="${v.label}">Zarezerwuj<span class="visually-hidden">: ${v.label}</span></button>
+      </li>`;
+    }).join("");
+    if (location.hash === "#amortyzacja") bootstrap.Tab.getOrCreateInstance($("#tab-amort")).show();
+  }
+
   /* godziny — dziś wyróżnione */
   const today = new Date().getDay();
   $("#shop-hours").innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) =>
@@ -95,10 +125,11 @@
   );
 
   /* przycisk „Zarezerwuj” w wierszu cennika otwiera modal z wybraną naprawą */
-  $("#shop-prices").addEventListener("click", (e) => {
+  document.querySelector(".tab-content").addEventListener("click", (e) => {
     const b = e.target.closest(".offer-row__book");
     if (!b) return;
     serviceSel.value = b.dataset.service;
+    if (b.dataset.note) $("#b-note").value = `${b.dataset.note}. `;
     modal.show(b);
   });
 
