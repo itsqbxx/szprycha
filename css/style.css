@@ -774,3 +774,91 @@ textarea.form-control { border-radius: var(--r-lg); }
   .tabs { overflow-x: auto; flex-wrap: nowrap; }
   .tab { white-space: nowrap; }
 }
+
+/* =========================================================
+   Dla serwisów
+   ========================================================= */
+.hero-band--split {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px; align-items: center;
+  padding: 48px 56px;
+}
+.hero-band--split .display-hero { margin-left: 0; max-width: 14ch; }
+.hero-band--split p { color: var(--on-primary); opacity: .8; margin-bottom: 32px; }
+.hero-band__art { margin: 0; background: var(--canvas); border-radius: var(--r-xl); padding: 24px; }
+.hero-band__art img { width: 100%; height: auto; display: block; }
+
+.btn-light-pill {
+  --bs-btn-bg: var(--canvas);
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--canvas);
+  --bs-btn-hover-bg: var(--surface-hover);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-border-color: var(--surface-hover);
+  --bs-btn-active-bg: var(--surface-press);
+  --bs-btn-active-color: var(--ink);
+}
+
+.value-grid--plain { counter-reset: none; }
+.value-tile--plain { min-height: 200px; }
+.value-tile--plain::before { display: none; }
+.value-tile--plain h3 { margin-top: 0; }
+
+.signup { padding: 64px 0 0; }
+.signup__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
+.signup__grid > div:first-child { position: sticky; top: 100px; }
+.signup__grid > div:first-child p:not(.section-intro__line) { color: var(--body); margin-top: 12px; }
+.signup__aside { font-size: 14px; color: var(--subtle) !important; }
+.signup__form {
+  background: var(--canvas);
+  border: 1px solid var(--hairline); border-radius: var(--r-xl);
+  padding: 32px;
+}
+.signup__form fieldset + fieldset { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--hairline); }
+.signup__form legend { font-size: 20px; line-height: 24px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.signup__form > .btn { margin-top: 32px; }
+.services-check { display: flex; flex-wrap: wrap; gap: 8px; }
+/* pole wyboru wyglądające jak filtr-pigułka */
+.services-check .form-check { padding: 0; margin: 0; }
+.services-check .form-check-input { position: absolute; opacity: 0; }
+.services-check .form-check-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 7px 14px;
+  border: 1px solid var(--hairline); border-radius: var(--r-full);
+  font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer;
+  transition: background-color .15s;
+}
+.services-check .form-check-label:hover { background: var(--surface-hover); }
+.services-check .form-check-input:checked + .form-check-label { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.services-check .form-check-input:checked + .form-check-label::before { content: "✓"; }
+.services-check .form-check-input:focus-visible + .form-check-label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.alert-success { background: var(--positive-subtle); border: 0; border-radius: var(--r-lg); color: var(--ink); }
+
+.faq { padding-top: 64px; max-width: 880px; margin-left: 0; }
+.accordion {
+  --bs-accordion-border-color: var(--hairline);
+  --bs-accordion-border-radius: var(--r-lg);
+  --bs-accordion-inner-border-radius: var(--r-lg);
+  --bs-accordion-active-bg: var(--canvas);
+  --bs-accordion-active-color: var(--ink);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-btn-padding-y: 20px;
+  --bs-accordion-body-padding-y: 0;
+  display: grid; gap: 8px;
+}
+.accordion-item { border: 1px solid var(--hairline) !important; border-radius: var(--r-lg) !important; overflow: hidden; }
+.accordion-button { font-weight: 500; color: var(--ink); font-size: 16px; border-radius: var(--r-lg) !important; }
+.accordion-button:not(.collapsed) { box-shadow: none; }
+.accordion-button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.accordion-body { color: var(--subtle); padding-bottom: 20px; }
+
+@media (max-width: 991.98px) {
+  .hero-band--split { grid-template-columns: 1fr; padding: 40px 24px; }
+  .hero-band__art { max-width: 360px; }
+  .signup__grid { grid-template-columns: 1fr; gap: 24px; }
+  .signup__grid > div:first-child { position: static; }
+}
+@media (max-width: 575.98px) {
+  .hero-band__art { display: none; }
+  .signup__form { padding: 20px; }
+}
