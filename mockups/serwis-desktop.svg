@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" font-family="Arial, sans-serif" font-size="14">
+  <title>Makieta: karta serwisu (desktop)</title>
+  <rect width="1200" height="1100" fill="#fff"/>
+  <g stroke="#444" fill="none" stroke-width="2">
+    <rect x="20" y="20" width="1160" height="60"/>
+    <rect x="20" y="100" width="1160" height="30"/>
+    <rect x="20" y="150" width="760" height="200"/>
+    <rect x="800" y="150" width="380" height="200"/>
+    <rect x="20" y="370" width="760" height="320"/>
+    <rect x="800" y="370" width="380" height="320"/>
+    <rect x="20" y="710" width="1160" height="280"/>
+    <rect x="20" y="1010" width="1160" height="70"/>
+    <!-- modal -->
+    <rect x="360" y="300" width="480" height="420" stroke-dasharray="6 4"/>
+  </g>
+  <g fill="#444">
+    <text x="40" y="56">LOGO + nawigacja</text>
+    <text x="40" y="120">Okruszki: Strona główna › Kraków › Nazwa serwisu</text>
+    <text x="40" y="200" font-size="26">H1: Nazwa serwisu</text>
+    <text x="40" y="240">ocena, adres, telefon, specjalizacje</text>
+    <text x="820" y="190">Najbliższy termin</text><text x="820" y="230">[ Zarezerwuj wizytę ]</text>
+    <text x="40" y="400">H2 Cennik (tabela usług)</text>
+    <text x="820" y="400">H2 Godziny otwarcia + mini mapa</text>
+    <text x="40" y="740">H2 Opinie (lista artykułów)</text>
+    <text x="40" y="1050">stopka</text>
+    <text x="380" y="330">MODAL Bootstrap: rezerwacja</text>
+    <text x="380" y="360">usługa ▾, data, godzina, imię, telefon, opis usterki</text>
+    <text x="380" y="700">[Anuluj] [Zarezerwuj]</text>
+  </g>
+</svg>

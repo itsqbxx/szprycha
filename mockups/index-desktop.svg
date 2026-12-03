@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" font-family="Arial, sans-serif" font-size="14">
+  <title>Makieta: strona główna (desktop)</title>
+  <rect width="1200" height="1500" fill="#fff"/>
+  <g stroke="#444" fill="none" stroke-width="2">
+    <!-- header -->
+    <rect x="20" y="20" width="1160" height="60"/>
+    <!-- hero -->
+    <rect x="20" y="100" width="1160" height="380"/>
+    <rect x="60" y="300" width="560" height="120"/>
+    <rect x="680" y="130" width="460" height="320"/>
+    <path d="M700 420 C 800 300, 900 400, 1000 250 S 1100 200, 1120 160" stroke-dasharray="8 6"/>
+    <!-- filters -->
+    <rect x="20" y="510" width="1160" height="60"/>
+    <!-- list + map -->
+    <rect x="20" y="590" width="680" height="150"/>
+    <rect x="20" y="760" width="680" height="150"/>
+    <rect x="20" y="930" width="680" height="150"/>
+    <rect x="720" y="590" width="460" height="490"/>
+    <line x1="720" y1="590" x2="1180" y2="1080"/><line x1="1180" y1="590" x2="720" y2="1080"/>
+    <!-- steps -->
+    <rect x="20" y="1110" width="370" height="130"/><rect x="415" y="1110" width="370" height="130"/><rect x="810" y="1110" width="370" height="130"/>
+    <!-- prices -->
+    <rect x="20" y="1260" width="1160" height="140"/>
+    <!-- footer -->
+    <rect x="20" y="1420" width="1160" height="60"/>
+  </g>
+  <g fill="#444">
+    <text x="40" y="56">LOGO Szprycha</text>
+    <text x="700" y="56">Znajdź serwis | Jak to działa | Ceny | Dla serwisów</text>
+    <text x="60" y="180" font-size="30">H1: Rower stoi? Znajdź serwis</text>
+    <text x="60" y="220" font-size="30">z wolnym terminem</text>
+    <text x="60" y="270">lead: krótki opis</text>
+    <text x="80" y="350">[ Miasto ▾ ]  [ Usługa ▾ ]  [ Szukaj serwisu ]</text>
+    <text x="760" y="300">ilustracja: trasa z pinezkami</text>
+    <text x="40" y="545">chipy usług · [x] otwarte teraz · sortuj ▾ · licznik wyników</text>
+    <text x="40" y="620">karta serwisu: nazwa, ocena, adres, cena przeglądu, termin, [Zobacz]</text>
+    <text x="880" y="640">MAPA (Leaflet)</text>
+    <text x="40" y="1140">1. Wybierz</text><text x="435" y="1140">2. Porównaj</text><text x="830" y="1140">3. Zarezerwuj</text>
+    <text x="40" y="1290">Tabela: usługa | najtaniej | średnio | najdrożej</text>
+    <text x="40" y="1455">stopka: linki, kontakt</text>
+  </g>
+</svg>
