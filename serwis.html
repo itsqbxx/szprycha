@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serwis rowerowy — Szprycha</title>
+  <meta name="description" content="Cennik, godziny otwarcia, opinie i rezerwacja wizyty w serwisie rowerowym.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Główna nawigacja">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt="" width="36" height="36">
+          <span>Szprycha</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Pokaż menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html#wyniki" aria-current="page">Znajdź serwis</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#jak-to-dziala">Jak to działa</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#ceny">Ceny napraw</a></li>
+            <li class="nav-item"><a class="nav-link" href="dla-serwisow.html">Dla serwisów</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="tresc" class="container shop-page">
+    <nav aria-label="Okruszki">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Strona główna</a></li>
+        <li class="breadcrumb-item"><a id="bc-city" href="index.html">Miasto</a></li>
+        <li class="breadcrumb-item active" aria-current="page" id="bc-name">Serwis</li>
+      </ol>
+    </nav>
+
+    <div class="shop-page__grid">
+      <section class="shop-intro" aria-labelledby="shop-name">
+        <h1 id="shop-name">Serwis</h1>
+        <p id="shop-rating"></p>
+        <p class="shop-intro__about" id="shop-about"></p>
+        <ul class="contact-list">
+          <li><span class="contact-list__label">Adres</span> <span id="shop-address"></span></li>
+          <li><span class="contact-list__label">Telefon</span> <a id="shop-phone" href="#"></a></li>
+        </ul>
+      </section>
+
+      <aside class="booking-card" aria-labelledby="booking-title">
+        <h2 id="booking-title">Najbliższy wolny termin</h2>
+        <p class="booking-card__slot" id="shop-slot"></p>
+        <button type="button" class="btn btn-brand w-100" data-bs-toggle="modal" data-bs-target="#booking-modal">Zarezerwuj wizytę</button>
+        <p class="booking-card__note">Płacisz w serwisie po odbiorze roweru.</p>
+      </aside>
+
+      <section class="pricelist" aria-labelledby="cennik-title">
+        <h2 id="cennik-title">Cennik</h2>
+        <table class="price-table">
+          <caption class="visually-hidden">Cennik usług serwisu</caption>
+          <thead>
+            <tr><th scope="col">Usługa</th><th scope="col">Cena</th><th scope="col">Na tle innych serwisów</th></tr>
+          </thead>
+          <tbody id="shop-prices"></tbody>
+        </table>
+      </section>
+
+      <section class="hours" aria-labelledby="godziny-title">
+        <h2 id="godziny-title">Godziny otwarcia</h2>
+        <table class="hours-table">
+          <caption class="visually-hidden">Godziny otwarcia w kolejne dni tygodnia</caption>
+          <tbody id="shop-hours"></tbody>
+        </table>
+        <div id="mini-map" class="map map--mini" role="img" aria-label="Mapa z lokalizacją serwisu"></div>
+      </section>
+
+      <section class="reviews" aria-labelledby="opinie-title">
+        <h2 id="opinie-title">Opinie rowerzystów</h2>
+        <div class="reviews__list" id="shop-reviews"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal rezerwacji (Bootstrap) -->
+  <div class="modal fade" id="booking-modal" tabindex="-1" aria-labelledby="booking-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="booking-form" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title fs-4" id="booking-modal-title">Rezerwacja wizyty</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="b-service" class="form-label">Usługa</label>
+              <select id="b-service" class="form-select" required>
+                <option value="">Wybierz usługę</option>
+              </select>
+              <div class="invalid-feedback">Wybierz usługę, którą mamy wykonać.</div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-7">
+                <label for="b-date" class="form-label">Dzień</label>
+                <input id="b-date" type="date" class="form-control" required>
+                <div class="invalid-feedback">Wybierz dzień, w którym serwis jest otwarty.</div>
+              </div>
+              <div class="col-sm-5">
+                <label for="b-time" class="form-label">Godzina</label>
+                <select id="b-time" class="form-select" required>
+                  <option value="">—</option>
+                </select>
+                <div class="invalid-feedback">Wybierz godzinę.</div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="b-name" class="form-label">Imię</label>
+              <input id="b-name" type="text" class="form-control" autocomplete="given-name" required>
+              <div class="invalid-feedback">Podaj imię — serwis zwróci się do Ciebie po imieniu.</div>
+            </div>
+            <div class="mb-3">
+              <label for="b-phone" class="form-label">Telefon</label>
+              <input id="b-phone" type="tel" class="form-control" autocomplete="tel" pattern="[+0-9 ]{9,15}" aria-describedby="b-phone-help" required>
+              <div id="b-phone-help" class="form-text">Na ten numer przyjdzie SMS z potwierdzeniem.</div>
+              <div class="invalid-feedback">Podaj numer telefonu, np. 600 100 200.</div>
+            </div>
+            <div class="mb-1">
+              <label for="b-note" class="form-label">Co się dzieje z rowerem? <span class="text-body-secondary">(opcjonalnie)</span></label>
+              <textarea id="b-note" class="form-control" rows="3" placeholder="np. łańcuch spada przy zmianie biegów na najmniejszą zębatkę"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-brand">Zarezerwuj</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Potwierdzenie (Bootstrap toast) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="booking-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Zarezerwowano</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Zamknij"></button>
+      </div>
+      <div class="toast-body" id="booking-toast-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Szprycha</p>
+        <p>Agregator serwisów rowerowych. Projekt studencki — dane serwisów są przykładowe.</p>
+      </div>
+      <nav aria-label="Stopka">
+        <h2 class="footer__title">Na skróty</h2>
+        <ul>
+          <li><a href="index.html#wyniki">Znajdź serwis</a></li>
+          <li><a href="index.html#ceny">Ceny napraw</a></li>
+          <li><a href="dla-serwisow.html">Dodaj swój serwis</a></li>
+        </ul>
+      </nav>
+      <address>
+        <h2 class="footer__title">Kontakt</h2>
+        <a href="mailto:kontakt@szprycha.example">kontakt@szprycha.example</a>
+      </address>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
