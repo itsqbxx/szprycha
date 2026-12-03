@@ -28,5 +28,5 @@
     <circle cx="200" cy="250" r="40" stroke="#504F5F"/><circle cx="360" cy="250" r="40" stroke="#504F5F"/>
     <path d="M200 250 L250 190 L330 190 L360 250 M250 190 L280 250 L330 190 M280 250 L200 250 M240 176 L262 176 M330 190 L326 170 L344 170"/>
   </g>
-  <circle cx="280" cy="250" r="10" fill="#FFB55C" stroke="#0B051D" stroke-width="3"/>
+  <circle cx="280" cy="250" r="10" fill="#E2E2E7" stroke="#0B051D" stroke-width="3"/>
 </svg>

@@ -8,7 +8,7 @@
   <g fill="none" stroke="#0B051D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M70 150 L132 150 L120 78 M132 150 L220 82 L250 150 M220 82 L214 56 L238 54 M70 150 L120 78 M120 78 L112 62 M98 60 L130 60"/>
   </g>
-  <rect x="146" y="104" width="56" height="22" rx="6" transform="rotate(-37 174 115)" fill="#FFB55C" stroke="#0B051D" stroke-width="4"/>
+  <rect x="146" y="104" width="56" height="22" rx="6" transform="rotate(-37 174 115)" fill="#E2E2E7" stroke="#0B051D" stroke-width="4"/>
   <path d="M178 104 L170 116 L178 116 L170 128" fill="none" stroke="#0B051D" stroke-width="3" stroke-linejoin="round" transform="rotate(-37 174 115)"/>
   <circle cx="132" cy="150" r="16" fill="#0B051D"/>
 </svg>

@@ -17,10 +17,10 @@ const WEEK_LATE = [[11, 16], [11, 19], [11, 19], [11, 19], [11, 19], [11, 19], [
 
 /* specjalizacja -> ilustracja i opis (alt) */
 const BIKE_TYPES = {
-  miejski:     { img: "assets/img/rower-miejski.svg",     label: "rowery miejskie" },
-  szosowy:     { img: "assets/img/rower-szosowy.svg",     label: "rowery szosowe i gravel" },
-  gorski:      { img: "assets/img/rower-gorski.svg",      label: "rowery górskie" },
-  elektryczny: { img: "assets/img/rower-elektryczny.svg", label: "rowery elektryczne" }
+  miejski:     { img: "assets/img/rower-miejski.svg?v=5",     label: "rowery miejskie" },
+  szosowy:     { img: "assets/img/rower-szosowy.svg?v=5",     label: "rowery szosowe i gravel" },
+  gorski:      { img: "assets/img/rower-gorski.svg?v=5",      label: "rowery górskie" },
+  elektryczny: { img: "assets/img/rower-elektryczny.svg?v=5", label: "rowery elektryczne" }
 };
 
 const SHOPS = [

@@ -11,5 +11,5 @@
     <path d="M70 150 L134 148 L116 80 L214 84 L134 148 M116 80 L70 150 M116 80 L110 58 M94 56 L128 56 M214 84 L208 58 M190 54 L232 54"/>
   </g>
   <path d="M214 84 L250 150" stroke="#0B051D" stroke-width="12" stroke-linecap="round"/>
-  <path d="M220 100 L236 128" stroke="#FFB55C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M220 100 L236 128" stroke="#E2E2E7" stroke-width="6" stroke-linecap="round"/>
 </svg>

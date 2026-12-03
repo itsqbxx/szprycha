@@ -9,5 +9,5 @@
     <path d="M70 150 L134 150 L120 72 L226 78 L250 150 M134 150 L226 78 M70 150 L120 72 M120 72 L114 54 M100 52 L132 52 M226 78 L222 60 L244 58 C 258 58, 258 80, 244 82"/>
   </g>
   <circle cx="134" cy="150" r="12" fill="none" stroke="#0B051D" stroke-width="5"/>
-  <circle cx="240" cy="100" r="5" fill="#FFB55C" stroke="#0B051D" stroke-width="3"/>
+  <circle cx="240" cy="100" r="5" fill="#E2E2E7" stroke="#0B051D" stroke-width="3"/>
 </svg>
