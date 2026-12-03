@@ -860,3 +860,44 @@ textarea.form-control { border-radius: var(--r-lg); }
   .hero-band__art { display: none; }
   .signup__form { padding: 20px; }
 }
+
+/* =========================================================
+   Poprawki skalowania na telefonach
+   ========================================================= */
+/* ukryte paski przewijania w poziomych listach (przewijanie palcem zostaje) */
+.filter-row, .category-rail ul, .tabs, .card-carousel { scrollbar-width: none; }
+.filter-row::-webkit-scrollbar, .category-rail ul::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+
+@media (max-width: 991.98px) {
+  /* dok „Zapisane” zamienia się w ikonę w nagłówku (wolna kolumna po prawej) */
+  .saved-dock {
+    top: 6px; bottom: auto; right: var(--gutter);
+    width: 44px; height: 44px; padding: 0;
+    justify-content: center;
+    background: transparent; color: var(--ink);
+    border-radius: var(--r-full); box-shadow: none;
+    z-index: 1031;
+  }
+  .saved-dock:hover { background: var(--surface-hover); }
+  .saved-dock svg { width: 22px; height: 22px; }
+  .saved-dock__label, .saved-dock svg:last-child { display: none; }
+  .saved-dock__count { position: absolute; top: 2px; right: 0; background: var(--surface-subtle-active); color: var(--ink); }
+  .site-footer { padding-bottom: 40px; }
+}
+
+@media (max-width: 767.98px) {
+  .display-hero { font-size: clamp(36px, 10.5vw, 52px); line-height: .97; }
+  .hero-band { padding: 32px 16px; border-radius: 32px; }
+  .hero-band__inner { gap: 24px; }
+  .card-carousel { grid-auto-columns: 168px; }
+  .value-tile h3 { margin-top: 20px; }
+}
+
+@media (max-width: 575.98px) {
+  .offer-row { column-gap: 12px; padding: 14px; }
+  .offer-row__shop h3 { font-size: 16px; }
+  #price-table th:nth-child(3), #price-table td:nth-child(3) { display: none; } /* „Średnio” */
+  .price-table th, .price-table td { padding: 12px 10px; }
+  .price-table td { font-size: 14px; }
+  .display-hero.display-hero { max-width: none; }
+}

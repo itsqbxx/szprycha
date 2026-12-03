@@ -194,7 +194,7 @@
     <li class="product-card">
       <div class="product-card__tile">
         ${bikeImg(s, 'width="200" height="138"')}
-        ${i < 3 ? `<span class="ribbon ribbon--top product-card__ribbon">Top ${i + 1} w Polsce</span>`
+        ${i < 3 ? `<span class="ribbon ribbon--top product-card__ribbon">Top ${i + 1}</span>`
                 : slotOffset(s) === 0 ? `<span class="ribbon ribbon--today product-card__ribbon">Wolne dziś</span>` : ""}
         ${Saved.button(s, "icon-btn--card product-card__save")}
       </div>
