@@ -511,7 +511,8 @@ a:active { opacity: .68; }
   .filter-row { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .filter-row > *, .filter-row__end { flex: none; }
   .filter-row__end { margin-left: 0; }
-  .offer-row { grid-template-columns: 56px minmax(0, 1fr) 32px; grid-template-areas: "img shop save" "meta meta meta" "when when price"; padding: 16px; }
+  .offer-row { grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-areas: "img shop save" "meta meta meta" "when when price"; padding: 16px; }
+  .offer-row__save { justify-self: end; }
   .offer-row__img { width: 56px; height: 48px; }
   .offer-row__img img { width: 50px; }
   .offer-row__meta { border-top: 1px solid var(--hairline); padding-top: 8px; }
@@ -771,7 +772,7 @@ textarea.form-control { border-radius: var(--r-lg); }
 @media (max-width: 575.98px) {
   .offer-row--price { grid-template-areas: "icon shop price" "meta meta meta" "when when book"; }
   .offer-row--price .offer-row__meta { border-top: 0; padding-top: 0; }
-  .tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .tabs { overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap; }
   .tab { white-space: nowrap; }
 }
 
