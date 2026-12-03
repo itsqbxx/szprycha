@@ -1,7 +1,7 @@
 /* Strona główna: wyszukiwarka, szyna kategorii, lista ofert, mapa, karuzela, tabela cen */
 (function () {
   const $ = (sel) => document.querySelector(sel);
-  const state = { city: "", service: "", open: false, today: false, sort: "rating" };
+  const state = { city: "", service: "", open: false, today: false, auth: false, sort: "rating" };
 
   const citySelect = $("#f-city");
   const serviceSelect = $("#f-service");
@@ -48,7 +48,8 @@
       (!state.city || s.city === state.city) &&
       (!state.service || s.prices[state.service] != null) &&
       (!state.open || isOpenNow(s)) &&
-      (!state.today || slotOffset(s) === 0)
+      (!state.today || slotOffset(s) === 0) &&
+      (!state.auth || s.authorized.length + s.dealer.length > 0)
     );
     const k = priceKey();
     const sorters = {
@@ -78,7 +79,9 @@
       </div>
       <div class="offer-row__meta">
         <p class="offer-row__title">${shop.address}, ${shop.city}</p>
-        <p class="offer-row__sub">${services}</p>
+        ${shop.authorized.length || shop.dealer.length
+          ? `<p class="offer-row__auth">${shop.authorized.map((a) => `<span class="badge-auth">${a}</span>`).join(" ")} ${shop.dealer.map((d) => `<span class="badge-dealer">Dealer ${d}</span>`).join(" ")}</p>`
+          : `<p class="offer-row__sub">${services}</p>`}
       </div>
       <div class="offer-row__when">
         ${today ? `<span class="ribbon ribbon--today">Wolne dziś</span>` : `<span>Termin: ${slotText(shop)}</span>`}
@@ -116,6 +119,7 @@
     rail.querySelectorAll(".rail-item").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.service === state.service)));
     $("#f-open").setAttribute("aria-pressed", state.open);
     $("#f-today").setAttribute("aria-pressed", state.today);
+    $("#f-auth").setAttribute("aria-pressed", state.auth);
 
     $("#active-filters").innerHTML =
       (state.city ? activeChip(state.city, "city") : "") +
@@ -153,6 +157,7 @@
 
   $("#f-open").addEventListener("click", () => { state.open = !state.open; render(); });
   $("#f-today").addEventListener("click", () => { state.today = !state.today; render(); });
+  $("#f-auth").addEventListener("click", () => { state.auth = !state.auth; render(); });
   $("#f-sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
 
   $("#active-filters").addEventListener("click", (e) => {
@@ -165,7 +170,7 @@
 
   list.addEventListener("click", (e) => {
     if (e.target.id === "reset") {
-      Object.assign(state, { city: "", service: "", open: false, today: false });
+      Object.assign(state, { city: "", service: "", open: false, today: false, auth: false });
       citySelect.value = serviceSelect.value = "";
       render();
     }
