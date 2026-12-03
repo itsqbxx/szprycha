@@ -728,7 +728,7 @@ a:active { opacity: .68; }
 .modal-backdrop { --bs-backdrop-bg: #000; --bs-backdrop-opacity: .16; }
 .modal-content { border: 0; border-radius: var(--r-xl); box-shadow: var(--shadow-l); padding: 8px; }
 .modal-header, .modal-footer { border: 0; }
-.modal-header { padding: 24px 24px 8px; }
+.modal-header { padding: 24px 24px 8px; justify-content: space-between; }
 .modal-body { padding: 8px 24px; }
 .modal-footer { padding: 16px 24px 24px; gap: 8px; }
 .modal-footer > * { margin: 0; }
