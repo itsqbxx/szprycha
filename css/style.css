@@ -417,6 +417,7 @@ a:hover { color: var(--ink); }
     "reviews hours";
   gap: 2.5rem 3rem;
 }
+.shop-page__grid > * { min-width: 0; } /* elementy Grid nie rozpychają kolumny */
 .shop-intro   { grid-area: intro; }
 .booking-card { grid-area: booking; }
 .pricelist    { grid-area: prices; }
@@ -452,7 +453,8 @@ a:hover { color: var(--ink); }
 
 .hours-table { width: 100%; margin-bottom: 1.5rem; }
 .hours-table th, .hours-table td { padding: .45rem 0; border-bottom: 1px solid var(--paper-deep); }
-.hours-table th { font-weight: 400; text-transform: capitalize; }
+.hours-table th { font-weight: 400; }
+.hours-table th::first-letter { text-transform: uppercase; }
 .hours-table td { text-align: right; font-variant-numeric: tabular-nums; }
 .hours-table tr.is-today > * { font-weight: 700; }
 .hours-table tr.is-today th::before { content: "▸ "; color: var(--lane); }
@@ -489,6 +491,7 @@ a:hover { color: var(--ink); }
     grid-template-areas: "intro" "booking" "prices" "hours" "reviews";
     gap: 2rem;
   }
+  .cmp { white-space: normal; }
 }
 
 /* =========================================================
