@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+  <title>Widelec amortyzowany: rura sterowa, korona, golenie górne i dolne, oś koła</title>
+  <!-- rura sterowa -->
+  <rect x="146" y="10" width="28" height="70" rx="6" fill="#FFFFFF" stroke="#0B051D" stroke-width="5"/>
+  <!-- pokrętło blokady -->
+  <rect x="96" y="30" width="26" height="14" rx="4" fill="#0B051D"/>
+  <!-- korona -->
+  <path d="M70 92 Q160 62 250 92 L250 118 Q160 96 70 118 Z" fill="#0B051D"/>
+  <!-- golenie górne (lśniące) -->
+  <rect x="86" y="114" width="28" height="80" fill="#E2E2E7" stroke="#0B051D" stroke-width="5"/>
+  <rect x="206" y="114" width="28" height="80" fill="#E2E2E7" stroke="#0B051D" stroke-width="5"/>
+  <line x1="96" y1="122" x2="96" y2="186" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <line x1="216" y1="122" x2="216" y2="186" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <!-- uszczelki -->
+  <rect x="80" y="188" width="40" height="10" rx="3" fill="#504F5F"/>
+  <rect x="200" y="188" width="40" height="10" rx="3" fill="#504F5F"/>
+  <!-- golenie dolne + mostek -->
+  <path d="M78 198 h44 v76 q0 10 -10 10 h-24 q-10 0 -10 -10 Z" fill="#0B051D"/>
+  <path d="M198 198 h44 v76 q0 10 -10 10 h-24 q-10 0 -10 -10 Z" fill="#0B051D"/>
+  <path d="M120 206 Q160 184 200 206 L200 218 Q160 198 120 218 Z" fill="#0B051D"/>
+  <!-- oś -->
+  <line x1="60" y1="270" x2="260" y2="270" stroke="#504F5F" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <circle cx="100" cy="270" r="7" fill="#FFFFFF"/><circle cx="220" cy="270" r="7" fill="#FFFFFF"/>
+  <!-- pokrętło tłumienia -->
+  <circle cx="220" cy="100" r="9" fill="#FFFFFF" stroke="#0B051D" stroke-width="4"/>
+</svg>
