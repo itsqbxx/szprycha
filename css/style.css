@@ -384,7 +384,8 @@ a:hover { color: var(--ink); }
 .price-table tbody tr:nth-child(even) { background: var(--paper); }
 .price-table tbody tr:hover { background: #FBF1C9; }
 .price-table tbody th a { color: var(--ink); font-weight: 700; }
-.price-table td:not(.range-cell) { font-variant-numeric: tabular-nums; }
+.price-table td:not(.range-cell) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-table td .cmp { white-space: normal; display: inline-block; }
 .range-cell { width: 30%; min-width: 160px; }
 .range {
   display: block; position: relative; height: 10px;
@@ -398,7 +399,8 @@ a:hover { color: var(--ink); }
   background: var(--hivis); border: 2px solid var(--ink); border-radius: 50%;
 }
 @media (max-width: 575.98px) {
-  .range-cell, .price-table thead th:last-child { display: none; }
+  .range-cell, #price-table thead th:last-child { display: none; }
+  .price-table th, .price-table td { padding: .6rem .6rem; }
 }
 
 /* =========================================================
