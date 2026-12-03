@@ -162,3 +162,57 @@ a:hover { color: var(--ink); }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
   html { scroll-behavior: auto; }
 }
+
+/* =========================================================
+   Hero + wyszukiwarka
+   ========================================================= */
+.hero { padding: 4rem 0 3.5rem; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.hero__copy h1 { max-width: 14ch; margin-bottom: 1.2rem; }
+.hero__copy .lead { font-size: var(--fs-md); color: var(--steel); max-width: 40ch; }
+.hero__art { margin: 0; }
+.hero__art img { width: 100%; height: auto; }
+
+/* rysowanie trasy przy wczytaniu — jedyna animacja bez udziału użytkownika */
+.hero__art img { animation: ride-in .9s var(--ease) both .15s; }
+@keyframes ride-in {
+  from { opacity: 0; transform: translateX(24px) rotate(1.5deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .9rem;
+  margin-top: 2rem;
+  padding: 1.1rem;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-m);
+  box-shadow: 6px 6px 0 var(--lane);
+}
+.search__field { flex: 1 1 11rem; }
+.search__field > label {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  margin-bottom: .25rem;
+}
+.search .form-select { border: 2px solid var(--ink); border-radius: var(--radius-s); }
+.search .btn-brand { flex: 0 0 auto; }
+
+@media (max-width: 991.98px) {
+  .hero { padding-top: 2.5rem; }
+  .hero__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero__art { order: -1; max-width: 420px; }
+}
+@media (max-width: 575.98px) {
+  .hero__art { display: none; } /* na telefonie ilustracja zbędna — od razu formularz */
+  .search .btn-brand { width: 100%; }
+}
