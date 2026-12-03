@@ -6,13 +6,19 @@
   <g fill="#0B051D">
     <circle cx="70" cy="64" r="3"/><circle cx="410" cy="64" r="3"/>
   </g>
-  <g fill="none" stroke="#0B051D" stroke-width="5" stroke-linecap="round">
-    <path d="M90 70 L90 140"/><circle cx="90" cy="64" r="9"/>
-    <path d="M140 70 L140 140 M130 140 L150 140"/>
-    <path d="M190 66 L210 140 M210 66 L190 140"/>
-    <path d="M260 70 C 240 100, 280 110, 260 140"/>
-    <path d="M320 70 L320 140"/><path d="M308 70 L332 70"/>
-    <path d="M370 74 a14 14 0 1 0 28 0" />
+  <g fill="none" stroke="#0B051D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- klucz płaski -->
+    <path d="M96 78 L96 138"/><path d="M84 66 a14 14 0 1 0 24 0 l-6 8 h-12 z"/>
+    <!-- śrubokręt -->
+    <rect x="144" y="64" width="16" height="34" rx="6"/><path d="M152 98 L152 140"/>
+    <!-- młotek -->
+    <path d="M214 80 L214 140"/><rect x="194" y="62" width="40" height="16" rx="4"/>
+    <!-- imbusy -->
+    <path d="M266 66 L266 128 L284 128"/><path d="M282 66 L282 112 L296 112"/>
+    <!-- pompka -->
+    <rect x="334" y="70" width="14" height="66" rx="5"/><path d="M341 70 L341 58 M330 58 L352 58"/>
+    <!-- skuwacz łańcucha -->
+    <path d="M384 80 h26 v26 h-26 z M397 106 v32"/>
   </g>
   <!-- stojak -->
   <path d="M240 330 L240 200 L300 180" fill="none" stroke="#0B051D" stroke-width="6" stroke-linecap="round"/>

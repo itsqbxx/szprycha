@@ -784,7 +784,7 @@ textarea.form-control { border-radius: var(--r-lg); }
   padding: 48px 56px;
 }
 .hero-band--split .display-hero { margin-left: 0; max-width: 14ch; }
-.hero-band--split p { color: var(--on-primary); opacity: .8; margin-bottom: 32px; }
+.hero-band--split .hero-band__copy p { color: var(--on-primary); opacity: .8; margin: 0 0 32px; }
 .hero-band__art { margin: 0; background: var(--canvas); border-radius: var(--r-xl); padding: 24px; }
 .hero-band__art img { width: 100%; height: auto; display: block; }
 
