@@ -203,3 +203,168 @@ a:active { opacity: .68; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
   html { scroll-behavior: auto; }
 }
+
+/* =========================================================
+   Nagłówek
+   ========================================================= */
+.site-header {
+  position: sticky; top: 0; z-index: 1030;
+  background: var(--canvas);
+}
+.site-header--inner { border-bottom: 1px solid var(--hairline); }
+.site-header .navbar { min-height: 76px; padding-block: 0; gap: 8px; }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-title); font-size: 22px; font-weight: 700;
+  color: var(--ink); text-decoration: none;
+}
+.brand:hover { color: var(--ink); opacity: 1; }
+.brand img { border-radius: var(--r-sm); }
+.brand--light { color: var(--on-primary); }
+.brand--light:hover { color: var(--on-primary); }
+
+.navbar-nav { margin-left: 32px; gap: 4px; }
+.navbar-nav > .nav-item > .nav-link {
+  color: var(--ink);
+  font-size: 16px; line-height: 20px; font-weight: 500;
+  text-decoration: none;
+  padding: 8px 12px;
+  position: relative;
+}
+.navbar-nav .nav-link:hover { color: var(--secondary-text); }
+/* pseudoelement: 2px kreska aktywnej zakładki */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute; left: 12px; right: 12px; bottom: 0;
+  height: 2px; background: var(--ink);
+  transform: scaleX(0); transition: transform .2s ease;
+}
+.navbar-nav .nav-link[aria-current="page"]::after,
+.navbar-nav .nav-link:hover::after { transform: scaleX(1); }
+
+.navbar-toggler { border: 0; padding: 8px; border-radius: var(--r-full); }
+.navbar-toggler:focus { box-shadow: none; }
+
+@media (max-width: 991.98px) {
+  .site-header .navbar { min-height: 56px; display: grid; grid-template-columns: 44px 1fr 44px; }
+  .site-header .brand { justify-self: center; font-size: 20px; }
+  .navbar-collapse { grid-column: 1 / -1; padding-bottom: 16px; }
+  .navbar-nav { margin-left: 0; margin-bottom: 12px; }
+}
+
+/* =========================================================
+   Stopka
+   ========================================================= */
+.site-footer {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 14px; line-height: 20px;
+  margin-top: 40px;
+  padding: 80px 0 40px;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 40px;
+}
+.footer__about p { margin-top: 16px; max-width: 42ch; color: var(--footer-link-hover); }
+.footer__title { font-family: var(--font-ui); font-size: 16px; line-height: 20px; font-weight: 700; color: var(--on-primary); margin-bottom: 16px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li + li { margin-top: 8px; }
+.site-footer a:not(.brand) { color: inherit; text-decoration: none; }
+.site-footer a:not(.brand):hover { color: var(--footer-link-hover); text-decoration: underline; opacity: 1; }
+.site-footer address { font-style: normal; }
+.footer__legal {
+  margin: 48px 0 0; padding-top: 24px; max-width: none;
+  border-top: 1px solid rgba(249, 248, 245, .16);
+  color: var(--footer-link-hover); font-size: 12px; line-height: 16px;
+}
+
+@media (max-width: 991.98px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 575.98px) { .footer__grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Hero: pasmo atramentu z zaokrągleniem 48px
+   ========================================================= */
+.hero-band {
+  background: var(--primary);
+  color: var(--canvas);
+  border-radius: var(--r-hero);
+  padding: 48px 40px;
+  margin-top: 8px;
+}
+.hero-band__inner {
+  max-width: 984px; margin-inline: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 32px;
+  text-align: center;
+}
+.display-hero {
+  font-family: var(--font-hero);
+  font-size: 64px; line-height: 62px; font-weight: 700;
+  color: var(--canvas);
+  max-width: 16ch; margin: 0 auto 12px;
+}
+.hero-band__copy p { color: var(--on-primary); opacity: .8; margin: 0 auto; }
+
+.search-hero {
+  display: flex; align-items: center; gap: 12px;
+  width: min(620px, 100%); height: 56px;
+  padding: 6px 6px 6px 16px;
+  background: var(--canvas); color: var(--ink);
+  border-radius: var(--r-full);
+  transition: background-color .15s;
+}
+.search-hero:hover { background: var(--surface-hover); }
+.search-hero__icon { width: 20px; height: 20px; flex: none; color: var(--subtle); }
+.search-hero__select {
+  flex: 1 1 0; min-width: 0;
+  border: 0; background: transparent;
+  font: inherit; color: var(--ink);
+  padding: 8px 4px; cursor: pointer;
+}
+.search-hero__divider { width: 1px; height: 24px; background: var(--hairline); flex: none; }
+
+@media (max-width: 767.98px) {
+  .hero-band { padding: 40px 16px; }
+  .display-hero { font-size: 52px; line-height: 50px; }
+  .search-hero { flex-wrap: wrap; height: auto; border-radius: var(--r-xl); padding: 8px 8px 8px 16px; }
+  .search-hero__divider { display: none; }
+  .search-hero__select { flex-basis: calc(100% - 40px); border-bottom: 1px solid var(--hairline); }
+  .search-hero .icon-btn { width: 100%; border-radius: var(--r-full); }
+}
+
+/* =========================================================
+   Szyna kategorii (rodzaje napraw)
+   ========================================================= */
+.category-rail ul {
+  list-style: none; margin: 24px 0 0; padding: 0;
+  display: flex; justify-content: center; gap: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.rail-item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-height: 56px; padding: 8px 12px 10px;
+  background: none; border: 0;
+  font-size: 14px; line-height: 20px; color: var(--ink);
+  position: relative;
+}
+.rail-item svg { width: 24px; height: 24px; transition: transform .15s ease; }
+.rail-item:hover svg { transform: scale(1.1); }
+.rail-item::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px;
+  height: 2px; background: var(--ink); transform: scaleX(0); transition: transform .2s ease;
+}
+.rail-item[aria-pressed="true"] { font-weight: 500; }
+.rail-item[aria-pressed="true"]::after { transform: scaleX(1); }
+
+@media (max-width: 991.98px) {
+  .category-rail ul { justify-content: flex-start; overflow-x: auto; border-bottom: 0; gap: 8px; padding-bottom: 4px; }
+  .rail-item {
+    flex-direction: row; min-height: 44px; white-space: nowrap;
+    background: var(--surface-subtle); border-radius: var(--r-full); padding: 0 16px;
+  }
+  .rail-item svg { width: 20px; height: 20px; }
+  .rail-item::after { display: none; }
+  .rail-item[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+}
