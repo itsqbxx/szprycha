@@ -30,6 +30,7 @@
   --placeholder: #615F6D;
   --link-hover: #6D6977;
   --footer-link-hover: #C7C6C4;
+  --offer-link: #285BB8;
 
   /* marka Szprychy (zamiast różowego Klarny) — pomarańcz lampki rowerowej */
   --brand: #FFB55C;
@@ -642,4 +643,132 @@ a:active { opacity: .68; }
   .saved-dock__label, .saved-dock svg:last-child { display: none; }
   .saved-dock__count { position: absolute; top: -4px; right: -4px; }
   .site-footer { padding-bottom: 96px; }
+}
+
+/* =========================================================
+   Karta serwisu
+   ========================================================= */
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 24px 0; padding: 0; font: 700 14px/20px var(--font-title); color: var(--subtle); }
+.crumbs li + li::before { content: "/"; margin-right: 4px; font-weight: 400; }
+.crumbs a { color: var(--subtle); }
+
+.shop-top { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 48px; align-items: start; }
+
+.image-panel {
+  position: relative; margin: 0;
+  display: grid; place-items: center;
+  aspect-ratio: 1; padding: 32px;
+  background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.image-panel img { width: 100%; height: auto; object-fit: contain; }
+.image-panel__ribbon { position: absolute; top: 16px; left: 16px; }
+.image-panel__actions { position: absolute; top: 16px; right: 16px; display: grid; gap: 8px; z-index: 1; }
+.image-panel__actions .icon-btn { box-shadow: var(--shadow-s); }
+
+.product-title { font-family: var(--font-ui); font-size: 28px; line-height: 32px; margin: 0 0 12px; }
+.shop-top__rating { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 4px; }
+.shop-top__rating .stars { font-size: 16px; }
+.shop-top__range { font-size: 14px; line-height: 20px; color: var(--subtle); }
+.shop-top__info > p:not([class]) { color: var(--body); }
+
+.shop-facts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 24px 0; }
+.shop-facts dt { font-size: 14px; font-weight: 400; color: var(--subtle); }
+.shop-facts dd { margin: 0; font-weight: 500; color: var(--ink); }
+.shop-facts dd::first-letter { text-transform: uppercase; }
+.shop-top__cta { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.tabs {
+  display: flex; gap: 8px; margin-top: 48px;
+  border-bottom: 1px solid var(--hairline);
+}
+.tab {
+  height: 36px; padding: 8px; margin-bottom: -1px;
+  background: none; border: 0; border-radius: var(--r-sm) var(--r-sm) 0 0;
+  font: 500 16px/20px var(--font-ui); color: var(--subtle);
+  border-bottom: 2px solid transparent;
+  transition: color .15s;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+.tab-content.offers-band { padding-top: 24px; }
+.filter-chip--static { cursor: default; }
+.filter-chip--static:hover { background: var(--canvas); }
+
+.offer-row--price { grid-template-columns: 44px minmax(160px, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr) auto auto; }
+.offer-row__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-full); background: var(--surface-subtle); color: var(--ink); }
+.offer-row__icon svg { width: 22px; height: 22px; }
+.offer-row--price .offer-row__badges { right: 140px; }
+.offer-row__book { position: relative; z-index: 2; }
+
+.hours-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; }
+.hours-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 8px 24px; }
+.hours-table { width: 100%; }
+.hours-table th, .hours-table td { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.hours-table tr:last-child > * { border-bottom: 0; }
+.hours-table th { font-weight: 400; }
+.hours-table th::first-letter { text-transform: uppercase; }
+.hours-table td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours-table tr.is-today > * { font-weight: 700; color: var(--ink); }
+.map--mini { height: 360px; }
+
+.reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.review { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 20px; }
+.review header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.review h3 { font-size: 16px; line-height: 20px; font-weight: 500; margin: 0; }
+.review__meta { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 14px; color: var(--subtle); }
+.review blockquote { margin: 12px 0 0; }
+.review blockquote p { margin: 0; font-size: 14px; line-height: 20px; color: var(--body); }
+.review blockquote p::before { content: "„"; }
+.review blockquote p::after { content: "”"; }
+
+/* modal, formularze i toast */
+.modal-backdrop { --bs-backdrop-bg: #000; --bs-backdrop-opacity: .16; }
+.modal-content { border: 0; border-radius: var(--r-xl); box-shadow: var(--shadow-l); padding: 8px; }
+.modal-header, .modal-footer { border: 0; }
+.modal-header { padding: 24px 24px 8px; }
+.modal-body { padding: 8px 24px; }
+.modal-footer { padding: 16px 24px 24px; gap: 8px; }
+.modal-footer > * { margin: 0; }
+.modal-title { font-size: 24px; line-height: 32px; }
+
+.form-label { font-size: 14px; line-height: 16px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+.form-control, .form-select {
+  min-height: 44px; padding: 10px 16px;
+  background-color: var(--surface-subtle); border: 1px solid transparent; border-radius: var(--r-full);
+  color: var(--ink);
+  transition: background-color .15s, border-color .15s;
+}
+.form-select { padding-right: 40px; background-position: right 16px center; }
+textarea.form-control { border-radius: var(--r-lg); }
+.form-control::placeholder { color: var(--placeholder); }
+.form-control:hover, .form-select:hover { background-color: var(--surface-subtle-hover); }
+.form-control:focus, .form-select:focus { background-color: var(--canvas); border-color: var(--ink); box-shadow: none; }
+.was-validated .form-control:invalid, .was-validated .form-select:invalid { border-color: var(--negative); }
+.was-validated .form-control:valid, .was-validated .form-select:valid { border-color: transparent; }
+.invalid-feedback { color: var(--negative); font-size: 14px; }
+.form-text { color: var(--subtle); font-size: 14px; }
+.form-check-input:checked { background-color: var(--primary); border-color: var(--primary); }
+.form-check-input:focus { box-shadow: 0 0 0 3px var(--accent-subtle); border-color: var(--ink); }
+
+.toast { border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow-l); }
+.toast-header { border-bottom: 1px solid var(--hairline); color: var(--ink); }
+
+@media (max-width: 991.98px) {
+  .shop-top { grid-template-columns: 1fr; gap: 24px; }
+  .image-panel { aspect-ratio: auto; max-height: 300px; }
+  .image-panel img { max-width: 300px; }
+  .hours-grid { grid-template-columns: 1fr; }
+  .offer-row--price { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "icon shop price" "icon meta meta" "icon when book"; }
+  .offer-row--price .offer-row__icon { grid-area: icon; align-self: start; }
+  .offer-row--price .offer-row__book { grid-area: book; justify-self: end; }
+  .offer-row--price .offer-row__when { align-items: flex-start; text-align: left; }
+  .offer-row--price .offer-row__badges { right: 16px; }
+}
+@media (max-width: 575.98px) {
+  .offer-row--price { grid-template-areas: "icon shop price" "meta meta meta" "when when book"; }
+  .offer-row--price .offer-row__meta { border-top: 0; padding-top: 0; }
+  .tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .tab { white-space: nowrap; }
 }
