@@ -6,6 +6,12 @@ Szprycha zbiera w jednym miejscu serwisy rowerowe z kilku miast w Polsce:
 pozwala porównać ceny typowych napraw, sprawdzić godziny otwarcia,
 najbliższy wolny termin i od razu zarezerwować wizytę.
 
+Osobny dział **Amortyzacja** porównuje serwis widelców, amortyzatorów tylnych
+i sztyc regulowanych według marki (Fox, RockShox, SR Suntour…). Przy każdym serwisie
+widać, czy jest **autoryzowanym serwisem** producenta części (np. Fox, Shimano, Bosch eBike)
+i **autoryzowanym dealerem** marek rowerów (np. Trek, Kross). Nazwy serwisów, adresy
+i autoryzacje są fikcyjne — to dane przykładowe.
+
 ## Wersje wyglądu
 
 | Wersja | Gdzie | Opis |
@@ -21,7 +27,8 @@ Pierwszą wersję można uruchomić lokalnie poleceniem `git checkout stary-desi
 ```
 mockups/        makiety (wireframe'y) wykonane przed budową strony
 index.html      wyszukiwarka, lista serwisów z mapą, porównanie cen
-serwis.html     karta pojedynczego serwisu + rezerwacja (modal)
+serwis.html     karta pojedynczego serwisu + rezerwacja (modal), autoryzacje, zakładka amortyzacji
+amortyzacja.html  porównanie cen serwisu zawieszeń (50 h / 200 h, amortyzatory tylne, sztyce), marki, autoryzowane serwisy
 dla-serwisow.html  formularz zgłoszenia serwisu, FAQ
 css/            style własne
 js/             dane serwisów i logika wyszukiwarki
@@ -40,7 +47,7 @@ czysty JavaScript. Bez kroku budowania — wystarczy otworzyć `index.html`.
 | Wymaganie | Realizacja |
 |---|---|
 | Mock-upy w repozytorium | `mockups/` (desktop + mobile, karta serwisu) |
-| Min. 2 podstrony / sekcje z id | 3 podstrony + sekcje `#wyniki`, `#jak-to-dziala`, `#ceny`, `#zgloszenie` |
+| Min. 2 podstrony / sekcje z id | 4 podstrony + sekcje `#wyniki`, `#jak-to-dziala`, `#ceny`, `#porownanie`, `#zgloszenie`, `#faq` |
 | Spójność | wspólny nagłówek, stopka, przyciski, karty i paleta na wszystkich stronach |
 | Responsywność | breakpointy 1200/992/768/576 px; na telefonie mapa chowana pod przyciskiem, kategorie jako przewijane pigułki, dok zapisanych jako okrągły przycisk |
 | Flexbox / Grid | Grid: lista + mapa, wiersze ofert (`grid-template-areas` zmieniane na telefonie), karuzela, kafle, stopka; Flexbox: wyszukiwarka, szyna kategorii, filtry |
