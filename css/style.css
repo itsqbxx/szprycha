@@ -975,7 +975,9 @@ textarea.form-control { border-radius: var(--r-lg); }
 .brand-chip[aria-pressed="true"] span { color: var(--footer-link-hover); }
 .auth-note { margin-top: 20px; color: var(--subtle); font-size: 14px; }
 
-.offer-row--susp { grid-template-columns: 44px minmax(200px, 1.2fr) minmax(0, 1.6fr) minmax(0, .9fr) auto auto; }
+@media (min-width: 1200px) {
+  .offer-row--susp { grid-template-columns: 44px minmax(200px, 1.2fr) minmax(0, 1.6fr) minmax(0, .9fr) auto auto; }
+}
 .offer-row__sub--wrap { display: block; -webkit-line-clamp: unset; }
 .susp-more { margin: 20px 0 0; font-weight: 500; }
 
