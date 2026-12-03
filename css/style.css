@@ -754,7 +754,7 @@ textarea.form-control { border-radius: var(--r-lg); }
 .toast-header { border-bottom: 1px solid var(--hairline); color: var(--ink); }
 
 @media (max-width: 1199.98px) {
-  .offer-row--price { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "icon shop price" "icon meta meta" "icon when book"; }
+  .offer-row--price, .offer-row--susp { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "icon shop price" "icon meta meta" "icon when book"; }
   .offer-row--price .offer-row__icon { grid-area: icon; align-self: start; }
   .offer-row--price .offer-row__book { grid-area: book; justify-self: end; }
   .offer-row--price .offer-row__when { align-items: flex-start; text-align: left; }
@@ -900,4 +900,95 @@ textarea.form-control { border-radius: var(--r-lg); }
   .price-table th, .price-table td { padding: 12px 10px; }
   .price-table td { font-size: 14px; }
   .display-hero.display-hero { max-width: none; }
+}
+
+/* =========================================================
+   Autoryzacje i dealerstwo
+   ========================================================= */
+:root { --accent-text: #582FB4; }
+
+.badge-auth, .badge-dealer {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 22px; padding: 0 8px; margin: 0 4px 4px 0;
+  border-radius: var(--r-xs);
+  font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap;
+}
+.badge-auth { color: var(--accent-text); background: var(--accent-wash, #EFECFF); box-shadow: inset 0 0 0 1px var(--accent-subtle); }
+/* pseudoelement: znaczek certyfikatu */
+.badge-auth::before { content: "✓"; font-weight: 700; }
+.badge-dealer { color: var(--ink); background: var(--canvas); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.badge-tab--auth { background: var(--accent-strong); color: var(--on-primary); }
+
+.offer-row__auth { margin: 4px 0 0; line-height: 1; }
+.offer-row:has(.badge-tab--auth):not(:has(.badge-tab--lowest)) { border-color: var(--accent); }
+
+.shop-auth { display: grid; gap: 12px; margin: -8px 0 24px; }
+.shop-auth__label { display: block; font-size: 14px; line-height: 20px; color: var(--subtle); margin-bottom: 4px; }
+.shop-auth .badge-auth, .shop-auth .badge-dealer { height: 28px; font-size: 14px; padding: 0 10px; }
+
+/* =========================================================
+   Karta-odnośnik do amortyzacji (strona główna)
+   ========================================================= */
+.promo-card {
+  display: flex; align-items: center; gap: 24px;
+  margin-top: 48px; padding: 24px 32px;
+  background: var(--surface-container); border-radius: var(--r-xl);
+  color: var(--body); text-decoration: none;
+  transition: background-color .15s;
+}
+.promo-card:hover { background: var(--surface-subtle); color: var(--body); opacity: 1; }
+.promo-card img { width: 96px; height: auto; flex: none; }
+.promo-card__text { flex: 1; display: grid; gap: 4px; }
+.promo-card__title { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--ink); }
+.promo-card .icon-btn { flex: none; }
+.promo-card:hover .icon-btn { background: var(--primary-hover); }
+
+/* =========================================================
+   Podstrona amortyzacji
+   ========================================================= */
+.value-tile__big {
+  font-family: var(--font-title); font-size: 44px; line-height: 48px; font-weight: 700;
+  color: var(--ink); margin: 0 0 auto;
+}
+.value-tile--plain:has(.value-tile__big) { justify-content: flex-start; min-height: 260px; }
+.value-tile--plain:has(.value-tile__big) h3 { margin-top: 32px; margin-bottom: 8px; }
+
+.susp-desc { margin: 0 0 20px; color: var(--secondary-text); }
+.susp-desc::before { content: "Zakres: "; font-weight: 500; color: var(--ink); }
+
+.susp-table__desc { white-space: normal !important; color: var(--subtle) !important; min-width: 280px; }
+.susp-table th[scope="row"] { min-width: 200px; }
+
+.brand-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.brand-chip {
+  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  min-height: 56px; padding: 8px 20px;
+  background: var(--canvas); color: var(--ink);
+  border: 1px solid var(--hairline); border-radius: var(--r-full);
+  font-size: 14px; line-height: 18px;
+  transition: background-color .15s;
+}
+.brand-chip strong { font-size: 16px; font-weight: 700; }
+.brand-chip span { color: var(--subtle); }
+.brand-chip:hover { background: var(--surface-hover); }
+.brand-chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.brand-chip[aria-pressed="true"] span { color: var(--footer-link-hover); }
+.auth-note { margin-top: 20px; color: var(--subtle); font-size: 14px; }
+
+.offer-row--susp { grid-template-columns: 44px minmax(200px, 1.2fr) minmax(0, 1.6fr) minmax(0, .9fr) auto auto; }
+.offer-row__sub--wrap { display: block; -webkit-line-clamp: unset; }
+.susp-more { margin: 20px 0 0; font-weight: 500; }
+
+/* iOS powiększa stronę po dotknięciu pola z czcionką < 16px */
+@media (max-width: 991.98px) {
+  .filter-chip--select { font-size: 16px; }
+}
+@media (max-width: 767.98px) {
+  .promo-card { flex-wrap: wrap; padding: 20px; gap: 16px; margin-top: 32px; }
+  .promo-card img { width: 64px; }
+  .promo-card .icon-btn { display: none; }
+  .promo-card__title { font-size: 20px; line-height: 24px; }
+  .value-tile__big { font-size: 36px; line-height: 40px; }
+  .value-tile--plain:has(.value-tile__big) { min-height: 0; }
+  .brand-chip { min-height: 48px; padding: 6px 16px; }
 }
