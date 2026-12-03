@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dla serwisów — dodaj swój warsztat do Szprychy</title>
+  <meta name="description" content="Prowadzisz serwis rowerowy? Dodaj go do Szprychy i przyjmuj rezerwacje online.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="partners">
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Główna nawigacja">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt="" width="36" height="36">
+          <span>Szprycha</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Pokaż menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html#wyniki">Znajdź serwis</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#jak-to-dziala">Jak to działa</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#ceny">Ceny napraw</a></li>
+            <li class="nav-item"><a class="nav-link" href="dla-serwisow.html" aria-current="page">Dla serwisów</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="tresc">
+    <section class="partner-hero" aria-labelledby="partner-title">
+      <div class="container partner-hero__grid">
+        <div>
+          <h1 id="partner-title">Masz warsztat? Niech klienci znajdą go sami.</h1>
+          <p class="lead">Dodanie serwisu jest bezpłatne. Ustalasz cennik i godziny, a rezerwacje przychodzą do Ciebie SMS-em i mailem.</p>
+          <a class="btn btn-brand" href="#zgloszenie">Zgłoś serwis</a>
+        </div>
+        <figure class="partner-hero__art">
+          <img src="assets/img/workshop.svg" alt="Ilustracja: rower zawieszony na stojaku serwisowym, w tle tablica z narzędziami" width="480" height="360">
+        </figure>
+      </div>
+    </section>
+
+    <section class="benefits container" aria-labelledby="benefits-title">
+      <h2 id="benefits-title">Co zyskujesz</h2>
+      <div class="benefits__grid">
+        <article class="benefit">
+          <h3>Mniej telefonów</h3>
+          <p>Klient widzi cennik i wolne godziny, więc dzwoni tylko wtedy, gdy naprawdę musi.</p>
+        </article>
+        <article class="benefit">
+          <h3>Pełny kalendarz poza sezonem</h3>
+          <p>W listopadzie ludzie szukają serwisu „na zimę” — pokazujemy ich tym, którzy mają czas.</p>
+        </article>
+        <article class="benefit">
+          <h3>Opinie, które coś mówią</h3>
+          <p>Oceny wystawiają tylko osoby, które naprawdę oddały rower przez Szprychę.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="zgloszenie" class="signup" aria-labelledby="signup-title">
+      <div class="container signup__grid">
+        <div>
+          <h2 id="signup-title">Zgłoś serwis</h2>
+          <p>Wypełnij formularz, a w ciągu dwóch dni roboczych oddzwonimy, żeby ustawić cennik i godziny.</p>
+          <p class="signup__aside">Wolisz porozmawiać? Napisz na <a href="mailto:serwisy@szprycha.example">serwisy@szprycha.example</a>.</p>
+        </div>
+
+        <form id="signup-form" class="signup__form" novalidate>
+          <fieldset>
+            <legend>Warsztat</legend>
+            <div class="row g-3">
+              <div class="col-md-7">
+                <label for="s-name" class="form-label">Nazwa serwisu</label>
+                <input id="s-name" class="form-control" required>
+                <div class="invalid-feedback">Podaj nazwę, pod którą klienci znają warsztat.</div>
+              </div>
+              <div class="col-md-5">
+                <label for="s-city" class="form-label">Miasto</label>
+                <input id="s-city" class="form-control" list="cities" autocomplete="address-level2" required>
+                <datalist id="cities">
+                  <option value="Warszawa"><option value="Kraków"><option value="Wrocław"><option value="Poznań"><option value="Gdańsk">
+                </datalist>
+                <div class="invalid-feedback">Podaj miasto.</div>
+              </div>
+              <div class="col-12">
+                <label for="s-address" class="form-label">Adres</label>
+                <input id="s-address" class="form-control" autocomplete="street-address" required>
+                <div class="invalid-feedback">Podaj ulicę i numer.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Jakie usługi wykonujesz?</legend>
+            <div class="services-check" id="s-services"></div>
+            <p class="form-text text-danger d-none" id="s-services-error">Zaznacz co najmniej jedną usługę.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Kontakt</legend>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="s-email" class="form-label">E-mail</label>
+                <input id="s-email" type="email" class="form-control" autocomplete="email" required>
+                <div class="invalid-feedback">Podaj adres e-mail, np. warsztat@poczta.pl.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="s-phone" class="form-label">Telefon</label>
+                <input id="s-phone" type="tel" class="form-control" autocomplete="tel" pattern="[+0-9 ]{9,15}" required>
+                <div class="invalid-feedback">Podaj numer telefonu, np. 600 100 200.</div>
+              </div>
+              <div class="col-12">
+                <label for="s-msg" class="form-label">Coś jeszcze? <span class="text-body-secondary">(opcjonalnie)</span></label>
+                <textarea id="s-msg" class="form-control" rows="3"></textarea>
+              </div>
+              <div class="col-12 form-check ms-1">
+                <input id="s-consent" class="form-check-input" type="checkbox" required>
+                <label for="s-consent" class="form-check-label">Zgadzam się na kontakt w sprawie dodania serwisu.</label>
+                <div class="invalid-feedback">Bez tej zgody nie możemy oddzwonić.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-brand">Wyślij zgłoszenie</button>
+          <div id="signup-success" class="alert alert-success mt-3 d-none" role="status" tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="faq container" aria-labelledby="faq-title">
+      <h2 id="faq-title">Częste pytania</h2>
+      <div class="accordion" id="faq">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Ile to kosztuje?</button>
+          </h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+            <div class="accordion-body">Profil serwisu i rezerwacje są bezpłatne. Nie pobieramy prowizji od napraw.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Czy mogę zmienić cennik w trakcie sezonu?</button>
+          </h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">Tak, w dowolnej chwili. Klienci z już potwierdzoną rezerwacją płacą cenę z dnia rezerwacji.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Co, jeśli klient nie przyjdzie?</button>
+          </h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">Oznaczasz wizytę jako nieodbytą. Po dwóch takich wizytach klient musi potwierdzać rezerwacje telefonicznie.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Szprycha</p>
+        <p>Agregator serwisów rowerowych. Projekt studencki — dane serwisów są przykładowe.</p>
+      </div>
+      <nav aria-label="Stopka">
+        <h2 class="footer__title">Na skróty</h2>
+        <ul>
+          <li><a href="index.html#wyniki">Znajdź serwis</a></li>
+          <li><a href="index.html#ceny">Ceny napraw</a></li>
+          <li><a href="dla-serwisow.html">Dodaj swój serwis</a></li>
+        </ul>
+      </nav>
+      <address>
+        <h2 class="footer__title">Kontakt</h2>
+        <a href="mailto:kontakt@szprycha.example">kontakt@szprycha.example</a>
+      </address>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/partners.js"></script>
+</body>
+</html>
