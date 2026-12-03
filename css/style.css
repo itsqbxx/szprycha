@@ -216,3 +216,187 @@ a:hover { color: var(--ink); }
   .hero__art { display: none; } /* na telefonie ilustracja zbędna — od razu formularz */
   .search .btn-brand { width: 100%; }
 }
+
+/* =========================================================
+   Wyniki: pasek filtrów, karty serwisów, mapa
+   ========================================================= */
+.results { padding: 3rem 0; background: var(--paper-deep); border-block: 2px solid var(--ink); }
+.results__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.results__head h2:focus { outline: none; }
+.results__count { color: var(--steel); font-weight: 700; margin: 0; }
+
+.toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1.5rem;
+}
+.toolbar__right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.toolbar__right .form-select { width: auto; border: 2px solid var(--ink); }
+.form-check-input:checked { background-color: var(--lane); border-color: var(--lane); }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  font: inherit; font-size: var(--fs-sm); font-weight: 700;
+  color: var(--ink); background: var(--paper);
+  border: 2px solid var(--ink); border-radius: 999px;
+  padding: .3rem .85rem;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.chip:hover { background: var(--white); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--hivis); }
+
+.results__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.service-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+
+/* karta serwisu: wewnętrzny układ na Grid */
+.shop > article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "head  head"
+    "addr  addr"
+    "tags  tags"
+    "facts cta";
+  gap: .4rem 1rem;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-m);
+  padding: 1.2rem 1.3rem;
+  position: relative;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.shop > article:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+/* pseudoelement: znacznik „dziś wolne” na rogu karty */
+.shop:has(.is-today) > article::before {
+  content: "Wolne dziś";
+  position: absolute; top: -.8rem; right: 1.2rem;
+  background: var(--hivis); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: var(--radius-s);
+  font-size: var(--fs-sm); font-weight: 700; padding: 0 .5rem;
+}
+
+.shop__head { grid-area: head; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; }
+.shop__head h3 { margin: 0; font-size: var(--fs-lg); }
+.shop__head h3 a { color: inherit; text-decoration: none; }
+.shop__head h3 a:hover { text-decoration: underline; text-decoration-color: var(--hivis); text-decoration-thickness: 4px; }
+.shop__addr { grid-area: addr; margin: 0; color: var(--steel); }
+.shop .tags { grid-area: tags; }
+.shop__facts { grid-area: facts; display: flex; gap: 2rem; margin: .4rem 0 0; }
+.shop__facts dt { font-size: var(--fs-sm); font-weight: 400; color: var(--steel); }
+.shop__facts dd { margin: 0; font-family: var(--font-display); font-size: var(--fs-md); font-weight: 700; }
+.shop__facts dd.is-today { color: var(--lane); }
+.shop__cta { grid-area: cta; align-self: end; }
+
+.status { white-space: nowrap; font-size: var(--fs-sm); color: var(--steel); margin-left: .4rem; }
+.status::before { content: "●"; margin-right: .3rem; color: var(--steel); }
+.status--open { color: var(--lane); font-weight: 700; }
+.status--open::before { color: var(--lane); }
+
+.tags { list-style: none; padding: 0; margin: .3rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.tags li {
+  font-size: .8rem; padding: .05rem .5rem;
+  background: var(--paper); border-radius: var(--radius-s);
+}
+
+.rating { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-sm); }
+.rating__bar {
+  width: 5.5rem; height: .55rem; border-radius: 999px;
+  background: linear-gradient(90deg, var(--hivis) var(--pct), var(--paper-deep) var(--pct));
+  border: 1.5px solid var(--ink);
+}
+.rating__count { color: var(--steel); }
+
+.empty { background: var(--white); border: 2px dashed var(--ink); border-radius: var(--radius-m); padding: 1.5rem; }
+
+.map-panel { position: sticky; top: 6rem; }
+.map {
+  height: 560px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+/* pinezka mapy — zbudowana z CSS */
+.pin span {
+  display: block; width: 28px; height: 28px;
+  background: var(--hivis); border: 3px solid var(--ink);
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+}
+.pin span::after {
+  content: ""; position: absolute; inset: 7px;
+  background: var(--ink); border-radius: 50%;
+}
+
+@media (max-width: 991.98px) {
+  .results__layout { grid-template-columns: 1fr; }
+  .map-panel { display: none; position: static; order: -1; }
+  .map-panel.is-visible { display: block; }
+  .map { height: 340px; }
+}
+@media (max-width: 575.98px) {
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; width: 100%; }
+  .chip { white-space: nowrap; }
+  .shop > article { grid-template-columns: 1fr; grid-template-areas: "head" "addr" "tags" "facts" "cta"; }
+  .shop__cta { justify-self: start; }
+}
+
+/* =========================================================
+   Jak to działa — kroki (prawdziwa sekwencja, więc numerowane)
+   ========================================================= */
+.steps { padding: 4rem 0 2rem; }
+.steps__list {
+  list-style: none; padding: 0; margin: 2rem 0 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  counter-reset: krok;
+  position: relative;
+}
+/* przerywana „droga” łącząca kroki */
+.steps__list::before {
+  content: ""; position: absolute; left: 1.6rem; right: 10%; top: 1.6rem;
+  border-top: 4px dashed var(--lane); z-index: -1;
+}
+.steps__list > li { counter-increment: krok; }
+.steps__list > li::before {
+  content: counter(krok);
+  display: grid; place-items: center;
+  width: 3.2rem; height: 3.2rem; margin-bottom: 1rem;
+  background: var(--hivis); border: 3px solid var(--ink); border-radius: 50%;
+  font-family: var(--font-display); font-size: var(--fs-md); font-weight: 800;
+}
+.steps__list h3 + p { color: var(--steel); }
+
+@media (max-width: 767.98px) {
+  .steps__list { grid-template-columns: 1fr; gap: 1.5rem; }
+  .steps__list::before { left: 1.6rem; right: auto; top: 1.6rem; bottom: 1.6rem; border-top: 0; border-left: 4px dashed var(--lane); }
+}
+
+/* =========================================================
+   Tabela cen
+   ========================================================= */
+.prices { padding: 3rem 0; }
+.price-table { width: 100%; border-collapse: collapse; background: var(--white); border: 2px solid var(--ink); }
+.price-table th, .price-table td { padding: .8rem 1rem; text-align: left; }
+.price-table thead th { background: var(--ink); color: var(--paper); font-weight: 700; font-size: var(--fs-sm); }
+.price-table tbody tr:nth-child(even) { background: var(--paper); }
+.price-table tbody tr:hover { background: #FBF1C9; }
+.price-table tbody th a { color: var(--ink); font-weight: 700; }
+.price-table td:not(.range-cell) { font-variant-numeric: tabular-nums; }
+.range-cell { width: 30%; min-width: 160px; }
+.range {
+  display: block; position: relative; height: 10px;
+  background: linear-gradient(90deg, transparent var(--from), var(--lane) var(--from) var(--to), transparent var(--to)),
+              var(--paper-deep);
+  border-radius: 999px;
+}
+.range::after {
+  content: ""; position: absolute; top: 50%; left: var(--avg);
+  width: 14px; height: 14px; transform: translate(-50%, -50%);
+  background: var(--hivis); border: 2px solid var(--ink); border-radius: 50%;
+}
+@media (max-width: 575.98px) {
+  .range-cell, .price-table thead th:last-child { display: none; }
+}
