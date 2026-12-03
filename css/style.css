@@ -1,0 +1,164 @@
+/* =========================================================
+   Szprycha — style własne
+   Paleta: mapa rowerowa (szałwiowe tło, granat tuszu,
+   zieleń drogi rowerowej, żółć kamizelki odblaskowej)
+   ========================================================= */
+
+:root {
+  --paper: #EEF2EC;      /* tło jak papier mapy */
+  --paper-deep: #DCE6DA; /* pola, tła sekcji */
+  --ink: #1B2A41;        /* tekst, obrysy */
+  --lane: #2E6E5A;       /* droga rowerowa — akcje drugorzędne, linki */
+  --hivis: #F2C230;      /* kamizelka — główne CTA, wyróżnienia */
+  --steel: #5D6B7A;      /* tekst pomocniczy (kontrast AA na --paper) */
+  --white: #FFFFFF;
+  --alert: #B3402B;
+
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+
+  /* skala typograficzna 1.25 (tercja wielka) */
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.3rem;
+  --fs-lg: 1.65rem;
+  --fs-xl: 2.1rem;
+  --fs-hero: clamp(2.4rem, 5.2vw, 4.1rem);
+
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Baza: dziedziczenie kroju i koloru ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);              /* dziedziczone przez wszystkie elementy tekstowe */
+  font-family: var(--font-body);  /* j.w. */
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .brand, .footer__brand {
+  font-family: var(--font-display);
+  color: inherit;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: var(--fs-hero); font-weight: 750; font-stretch: 85%; }
+h2 { font-size: var(--fs-xl); font-weight: 700; font-stretch: 90%; margin-bottom: 1rem; }
+h3 { font-size: var(--fs-md); font-weight: 650; }
+
+p { max-width: 68ch; }
+
+a { color: var(--lane); text-underline-offset: 3px; transition: color .2s var(--ease); }
+a:hover { color: var(--ink); }
+
+/* widoczny fokus z klawiatury */
+:where(a, button, input, select, textarea, .chip):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--hivis);
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 2000;
+  background: var(--hivis); color: var(--ink);
+  padding: .6rem 1rem; font-weight: 700; border-radius: var(--radius-s);
+}
+.skip-link:focus { top: 1rem; }
+
+.section-lead { color: var(--steel); margin-top: -.4rem; margin-bottom: 1.8rem; }
+
+/* ---------- Przyciski ---------- */
+.btn-brand {
+  --bs-btn-bg: var(--hivis);
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-color: var(--hivis);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-color: var(--hivis);
+  font-weight: 700;
+  border-width: 2px;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s;
+}
+.btn-brand:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.btn-brand:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+
+.btn-outline-ink {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-color: var(--paper);
+  border-width: 2px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* ---------- Nagłówek ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 1030;
+  background: rgba(238, 242, 236, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--ink);
+}
+.brand {
+  display: flex; align-items: center; gap: .55rem;
+  font-size: 1.5rem; font-weight: 800; color: var(--ink); text-decoration: none;
+}
+.brand img { transition: transform .6s var(--ease); }
+.brand:hover img { transform: rotate(180deg); }   /* koło się kręci */
+
+.navbar-nav > .nav-item > .nav-link {
+  color: var(--ink);
+  font-weight: 700;
+  position: relative;
+  padding-inline: .8rem;
+}
+/* pseudoelement: podkreślenie w stylu przerywanej drogi rowerowej */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute; left: .8rem; right: .8rem; bottom: .2rem;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--lane) 0 8px, transparent 8px 13px);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- Stopka ---------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--paper-deep);
+  padding: 3rem 0 2rem;
+  margin-top: 4rem;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+}
+.footer__brand { font-size: 1.6rem; font-weight: 800; color: var(--hivis); margin-bottom: .4rem; }
+.footer__title { font-size: var(--fs-base); font-family: var(--font-body); font-weight: 700; color: var(--white); }
+.site-footer ul { list-style: none; padding: 0; }
+.site-footer li + li { margin-top: .3rem; }
+.site-footer a { color: inherit; }
+.site-footer a:hover { color: var(--hivis); }
+.site-footer address { font-style: normal; }
+
+@media (max-width: 767.98px) {
+  .footer__grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  html { scroll-behavior: auto; }
+}
