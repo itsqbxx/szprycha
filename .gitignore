@@ -1,0 +1,6 @@
+# Dokumenty prowadzącego / pliki lokalne
+*.docx
+~$*
+.DS_Store
+Thumbs.db
+.vscode/
