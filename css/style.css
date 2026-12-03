@@ -400,3 +400,93 @@ a:hover { color: var(--ink); }
 @media (max-width: 575.98px) {
   .range-cell, .price-table thead th:last-child { display: none; }
 }
+
+/* =========================================================
+   Karta serwisu
+   ========================================================= */
+.shop-page { padding-top: 1.5rem; }
+.breadcrumb { --bs-breadcrumb-divider: "›"; font-size: var(--fs-sm); }
+.breadcrumb a { color: var(--steel); }
+
+.shop-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "intro   booking"
+    "prices  hours"
+    "reviews hours";
+  gap: 2.5rem 3rem;
+}
+.shop-intro   { grid-area: intro; }
+.booking-card { grid-area: booking; }
+.pricelist    { grid-area: prices; }
+.hours        { grid-area: hours; }
+.reviews      { grid-area: reviews; }
+
+.shop-intro h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin-bottom: .6rem; }
+.shop-intro__about { font-size: var(--fs-md); line-height: 1.5; }
+
+.contact-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; }
+.contact-list__label { display: block; font-size: var(--fs-sm); color: var(--steel); }
+
+.booking-card {
+  align-self: start;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-m);
+  box-shadow: 6px 6px 0 var(--lane);
+  padding: 1.4rem;
+}
+.booking-card h2 { font-size: var(--fs-base); font-family: var(--font-body); font-weight: 700; color: var(--steel); margin-bottom: .2rem; }
+.booking-card__slot {
+  font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 800;
+  line-height: 1.1; margin-bottom: 1rem;
+}
+.booking-card__slot::first-letter { text-transform: uppercase; }
+.booking-card__note { font-size: var(--fs-sm); color: var(--steel); margin: .8rem 0 0; }
+
+.cmp { font-size: var(--fs-sm); font-weight: 700; padding: .1rem .5rem; border-radius: var(--radius-s); white-space: nowrap; }
+.cmp--low  { background: #D3E8DE; color: #1F5443; }
+.cmp--avg  { background: var(--paper); color: var(--steel); }
+.cmp--high { background: #F4DCD5; color: #8A2F1F; }
+
+.hours-table { width: 100%; margin-bottom: 1.5rem; }
+.hours-table th, .hours-table td { padding: .45rem 0; border-bottom: 1px solid var(--paper-deep); }
+.hours-table th { font-weight: 400; text-transform: capitalize; }
+.hours-table td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours-table tr.is-today > * { font-weight: 700; }
+.hours-table tr.is-today th::before { content: "▸ "; color: var(--lane); }
+.map--mini { height: 260px; }
+
+.reviews__list { display: grid; gap: 1rem; }
+.review {
+  background: var(--white);
+  border-left: 5px solid var(--hivis);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: 1rem 1.2rem;
+}
+.review header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.review h3 { font-size: var(--fs-base); font-family: var(--font-body); font-weight: 700; margin: 0; }
+.review__meta { margin: 0; font-size: var(--fs-sm); color: var(--steel); display: flex; gap: .8rem; }
+.review__stars { color: #B8860B; letter-spacing: .1em; }
+.review blockquote { margin: .5rem 0 0; font-style: italic; }
+.review blockquote p { margin: 0; }
+.review blockquote p::before { content: "„"; }
+.review blockquote p::after  { content: "”"; }
+
+/* modal i toast w palecie strony */
+.modal-content { border: 2px solid var(--ink); border-radius: var(--radius-m); background: var(--paper); }
+.modal-title { font-family: var(--font-display); font-weight: 750; }
+.form-label { font-weight: 700; }
+.form-control, .form-select { border: 2px solid var(--ink); }
+.form-control:focus, .form-select:focus { border-color: var(--lane); box-shadow: 0 0 0 .25rem rgba(46, 110, 90, .25); }
+.toast { border: 2px solid var(--ink); }
+.toast-header { background: var(--hivis); color: var(--ink); }
+
+@media (max-width: 991.98px) {
+  .shop-page__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "intro" "booking" "prices" "hours" "reviews";
+    gap: 2rem;
+  }
+}
