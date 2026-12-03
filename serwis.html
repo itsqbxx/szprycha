@@ -66,6 +66,7 @@
             <div><dt>Telefon</dt><dd><a id="shop-phone" href="#"></a></dd></div>
             <div><dt>Najbliższy termin</dt><dd id="shop-slot"></dd></div>
           </dl>
+          <div class="shop-auth" id="shop-auth"></div>
           <div class="shop-top__cta">
             <button type="button" class="btn btn-primary-ink" data-bs-toggle="modal" data-bs-target="#booking-modal">Zarezerwuj wizytę</button>
             <a class="btn btn-secondary-ink" id="shop-call" href="#">Zadzwoń</a>
@@ -76,6 +77,7 @@
       <ul class="nav tabs" id="shop-tabs" role="tablist">
         <li class="nav-item" role="presentation"><button class="tab active" id="tab-ceny" data-bs-toggle="tab" data-bs-target="#panel-ceny" type="button" role="tab" aria-controls="panel-ceny" aria-selected="true">Cennik</button></li>
         <li class="nav-item" role="presentation"><button class="tab" id="tab-godziny" data-bs-toggle="tab" data-bs-target="#panel-godziny" type="button" role="tab" aria-controls="panel-godziny" aria-selected="false">Godziny i dojazd</button></li>
+        <li class="nav-item d-none" role="presentation" id="tab-amort-item"><button class="tab" id="tab-amort" data-bs-toggle="tab" data-bs-target="#panel-amort" type="button" role="tab" aria-controls="panel-amort" aria-selected="false">Amortyzacja</button></li>
         <li class="nav-item" role="presentation"><button class="tab" id="tab-opinie" data-bs-toggle="tab" data-bs-target="#panel-opinie" type="button" role="tab" aria-controls="panel-opinie" aria-selected="false">Opinie</button></li>
       </ul>
     </div>
@@ -101,6 +103,13 @@
           </div>
           <div id="mini-map" class="map map--mini" role="img" aria-label="Mapa z lokalizacją serwisu"></div>
         </div>
+      </section>
+
+      <section class="container-wide tab-pane fade" id="panel-amort" role="tabpanel" aria-labelledby="tab-amort" tabindex="0">
+        <h2 class="visually-hidden">Serwis amortyzacji</h2>
+        <div class="filter-row" id="amort-meta"></div>
+        <ol class="offer-list" id="amort-list"></ol>
+        <p class="susp-more"><a href="amortyzacja.html">Porównaj ceny serwisu zawieszeń we wszystkich serwisach</a></p>
       </section>
 
       <section class="container-wide tab-pane fade" id="panel-opinie" role="tabpanel" aria-labelledby="tab-opinie" tabindex="0">
