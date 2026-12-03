@@ -1,36 +1,63 @@
-/* Karta serwisu: dane z ?id=..., cennik, godziny, opinie, rezerwacja */
+/* Karta serwisu: dane z ?id=..., cennik jako lista ofert, godziny, opinie, rezerwacja */
 (function () {
   const $ = (sel) => document.querySelector(sel);
   const id = new URLSearchParams(location.search).get("id");
   const shop = SHOPS.find((s) => s.id === id) || SHOPS[0];
+  const type = BIKE_TYPES[shop.type];
 
   document.title = `${shop.name}, ${shop.city} — Szprycha`;
   $("#shop-name").textContent = shop.name;
   $("#bc-name").textContent = shop.name;
   $("#bc-city").textContent = shop.city;
   $("#bc-city").href = `index.html?miasto=${encodeURIComponent(shop.city)}#wyniki`;
-  $("#shop-rating").innerHTML = ratingHtml(shop);
+
+  $("#shop-img").src = type.img;
+  $("#shop-img").alt = `Ilustracja: ${type.label} — specjalizacja serwisu`;
+  $("#shop-today").classList.toggle("d-none", slotOffset(shop) !== 0);
+  $("#shop-actions").innerHTML = Saved.button(shop);
+
+  const cityShops = SHOPS.filter((s) => s.city === shop.city).sort((a, b) => b.rating - a.rating);
+  const rank = cityShops.indexOf(shop) + 1;
+  $("#shop-rating").innerHTML = `${ratingHtml(shop)} <span class="text-subtle">${shop.reviews} ${reviewsWord(shop.reviews)}. Miejsce ${rank} z ${cityShops.length} w mieście ${shop.city}</span>`;
+
+  const prices = Object.values(shop.prices);
+  $("#shop-range").textContent = `Ceny napraw od ${formatPrice(Math.min(...prices))} do ${formatPrice(Math.max(...prices))}`;
   $("#shop-about").textContent = shop.about;
   $("#shop-address").textContent = `${shop.address}, ${shop.city}`;
   $("#shop-phone").textContent = shop.phone;
-  $("#shop-phone").href = `tel:${shop.phone.replace(/\s/g, "")}`;
+  const tel = `tel:${shop.phone.replace(/\s/g, "")}`;
+  $("#shop-phone").href = tel;
+  $("#shop-call").href = tel;
   $("#shop-slot").textContent = slotText(shop);
+  $("#shop-count").textContent = SHOPS.length;
 
-  /* cennik + porównanie z innymi serwisami */
+  /* cennik: wiersze z porównaniem do średniej */
   $("#shop-prices").innerHTML = Object.entries(shop.prices).map(([key, price]) => {
-    const others = SHOPS.map((s) => s.prices[key]).filter((v) => v != null);
-    const avg = others.reduce((a, b) => a + b, 0) / others.length;
+    const all = SHOPS.map((s) => s.prices[key]).filter((v) => v != null);
+    const avg = all.reduce((a, b) => a + b, 0) / all.length;
     const diff = Math.round(((price - avg) / avg) * 100);
-    let cls = "cmp--avg", txt = "w okolicach średniej";
-    if (diff <= -8) { cls = "cmp--low"; txt = `${Math.abs(diff)}% taniej niż średnio`; }
-    if (diff >= 8)  { cls = "cmp--high"; txt = `${diff}% drożej niż średnio`; }
-    return `<tr><th scope="row">${SERVICES[key]}</th><td>${formatPrice(price)}</td><td><span class="cmp ${cls}">${txt}</span></td></tr>`;
+    const lowest = price === Math.min(...all);
+    let note = "w okolicach średniej";
+    if (diff <= -8) note = `${Math.abs(diff)}% taniej niż średnio`;
+    if (diff >= 8) note = `${diff}% drożej niż średnio`;
+    return `<li class="offer-row offer-row--price ${lowest ? "has-badges" : ""}">
+      ${lowest ? `<div class="offer-row__badges"><span class="badge-tab badge-tab--lowest">Najniższa cena w bazie</span></div>` : ""}
+      <span class="offer-row__icon">${ICONS[key]}</span>
+      <div class="offer-row__shop"><h3>${SERVICES[key]}</h3></div>
+      <div class="offer-row__meta">
+        <p class="offer-row__sub">Średnio ${formatPrice(Math.round(avg))} w ${all.length} serwisach</p>
+      </div>
+      <div class="offer-row__when">${diff >= 8 ? `<span class="ribbon ribbon--pricier">${note}</span>` : `<span>${note}</span>`}</div>
+      <div class="offer-row__price">
+        <strong>${formatPrice(price)}</strong>
+      </div>
+      <button type="button" class="btn btn-secondary-ink btn-sm offer-row__book" data-service="${key}">Zarezerwuj<span class="visually-hidden">: ${SERVICES[key]}</span></button>
+    </li>`;
   }).join("");
 
   /* godziny — dziś wyróżnione */
   const today = new Date().getDay();
-  const order = [1, 2, 3, 4, 5, 6, 0];
-  $("#shop-hours").innerHTML = order.map((d) =>
+  $("#shop-hours").innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) =>
     `<tr class="${d === today ? "is-today" : ""}"><th scope="row">${DAYS[d]}${d === today ? " (dziś)" : ""}</th><td>${hoursText(shop.hours[d])}</td></tr>`
   ).join("");
 
@@ -39,30 +66,41 @@
     <article class="review">
       <header>
         <h3>${r.author}</h3>
-        <p class="review__meta"><span class="review__stars" aria-label="Ocena ${r.rating} na 5">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+        <p class="review__meta">${starsHtml(r.rating)}<span class="visually-hidden">Ocena ${r.rating} na 5.</span>
         <time datetime="${r.date}">${new Date(r.date).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" })}</time></p>
       </header>
       <blockquote><p>${r.text}</p></blockquote>
     </article>`).join("");
 
-  /* mini mapa */
-  if (window.L) {
-    const map = L.map("mini-map", { scrollWheelZoom: false, zoomControl: false }).setView([shop.lat, shop.lng], 15);
+  /* mini mapa — inicjowana przy pierwszym otwarciu zakładki (ukryty kontener ma rozmiar 0) */
+  let miniMap = null;
+  document.getElementById("tab-godziny").addEventListener("shown.bs.tab", () => {
+    if (miniMap || !window.L) return miniMap?.invalidateSize();
+    miniMap = L.map("mini-map", { scrollWheelZoom: false }).setView([shop.lat, shop.lng], 15);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
-    L.marker([shop.lat, shop.lng], { icon: shopIcon(L), title: shop.name }).addTo(map);
-  }
+    }).addTo(miniMap);
+    L.marker([shop.lat, shop.lng], { icon: shopIcon(L), title: shop.name }).addTo(miniMap);
+  });
 
   /* ---- rezerwacja ---- */
   const form = $("#booking-form");
   const serviceSel = $("#b-service");
   const dateInput = $("#b-date");
   const timeSel = $("#b-time");
+  const modal = bootstrap.Modal.getOrCreateInstance($("#booking-modal"));
 
   Object.keys(shop.prices).forEach((k) =>
     serviceSel.add(new Option(`${SERVICES[k]} — ${formatPrice(shop.prices[k])}`, k))
   );
+
+  /* przycisk „Zarezerwuj” w wierszu cennika otwiera modal z wybraną naprawą */
+  $("#shop-prices").addEventListener("click", (e) => {
+    const b = e.target.closest(".offer-row__book");
+    if (!b) return;
+    serviceSel.value = b.dataset.service;
+    modal.show(b);
+  });
 
   const first = slotDate(shop);
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -89,8 +127,8 @@
     }
     const when = new Date(dateInput.value + "T12:00").toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
     $("#booking-toast-body").textContent =
-      `${SERVICES[serviceSel.value]} w ${shop.name}: ${when}, ${timeSel.value}. Potwierdzenie wyślemy SMS-em.`;
-    bootstrap.Modal.getInstance($("#booking-modal")).hide();
+      `${SERVICES[serviceSel.value]} w ${shop.name}: ${when}, ${timeSel.value}. Potwierdzenie przyjdzie SMS-em.`;
+    modal.hide();
     bootstrap.Toast.getOrCreateInstance($("#booking-toast")).show();
     form.reset();
     form.classList.remove("was-validated");
