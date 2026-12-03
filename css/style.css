@@ -755,16 +755,18 @@ textarea.form-control { border-radius: var(--r-lg); }
 .toast { border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow-l); }
 .toast-header { border-bottom: 1px solid var(--hairline); color: var(--ink); }
 
-@media (max-width: 991.98px) {
-  .shop-top { grid-template-columns: 1fr; gap: 24px; }
-  .image-panel { aspect-ratio: auto; max-height: 300px; }
-  .image-panel img { max-width: 300px; }
-  .hours-grid { grid-template-columns: 1fr; }
+@media (max-width: 1199.98px) {
   .offer-row--price { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "icon shop price" "icon meta meta" "icon when book"; }
   .offer-row--price .offer-row__icon { grid-area: icon; align-self: start; }
   .offer-row--price .offer-row__book { grid-area: book; justify-self: end; }
   .offer-row--price .offer-row__when { align-items: flex-start; text-align: left; }
   .offer-row--price .offer-row__badges { right: 16px; }
+}
+@media (max-width: 991.98px) {
+  .shop-top { grid-template-columns: 1fr; gap: 24px; }
+  .image-panel { aspect-ratio: auto; max-height: 300px; }
+  .image-panel img { max-width: 300px; }
+  .hours-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 575.98px) {
   .offer-row--price { grid-template-areas: "icon shop price" "meta meta meta" "when when book"; }
