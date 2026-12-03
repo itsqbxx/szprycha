@@ -1,0 +1,113 @@
+/* Przykładowe dane serwisów (fikcyjne nazwy i adresy). */
+
+const SERVICES = {
+  przeglad:    "Przegląd ogólny",
+  detka:       "Wymiana dętki / opony",
+  hamulce:     "Regulacja hamulców",
+  naped:       "Wymiana napędu",
+  kola:        "Centrowanie koła",
+  amortyzator: "Serwis amortyzatora",
+  ebike:       "Diagnostyka e-bike"
+};
+
+/* godziny: [niedziela, poniedziałek, ..., sobota] -> [otwarcie, zamknięcie] lub null */
+const WEEK_STD  = [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [10, 14]];
+const WEEK_LONG = [null, [8, 20], [8, 20], [8, 20], [8, 20], [8, 20], [9, 16]];
+const WEEK_LATE = [[11, 16], [11, 19], [11, 19], [11, 19], [11, 19], [11, 19], [10, 17]];
+
+const SHOPS = [
+  {
+    id: "dynamo-praga", name: "Warsztat Dynamo", city: "Warszawa",
+    address: "ul. Ząbkowska 14", lat: 52.2513, lng: 21.0447,
+    phone: "+48 600 100 201", rating: 4.8, reviews: 214, slotDays: 0,
+    hours: WEEK_LONG,
+    about: "Mały warsztat na Pradze, specjalizuje się w rowerach miejskich i ostrych kołach. Drobne naprawy od ręki.",
+    prices: { przeglad: 149, detka: 35, hamulce: 40, naped: 90, kola: 50 }
+  },
+  {
+    id: "szybka-zebatka", name: "Szybka Zębatka", city: "Warszawa",
+    address: "al. Niepodległości 210", lat: 52.2163, lng: 21.0050,
+    phone: "+48 600 100 202", rating: 4.5, reviews: 98, slotDays: 2,
+    hours: WEEK_STD,
+    about: "Serwis szosowy i gravelowy. Bikefitting, centrowanie kół na stojaku, serwis zawieszeń Fox i RockShox.",
+    prices: { przeglad: 189, detka: 45, hamulce: 60, naped: 120, kola: 70, amortyzator: 320 }
+  },
+  {
+    id: "volt-rower", name: "Volt Rower", city: "Warszawa",
+    address: "ul. Grochowska 300", lat: 52.2432, lng: 21.0852,
+    phone: "+48 600 100 203", rating: 4.2, reviews: 57, slotDays: 1,
+    hours: WEEK_LATE,
+    about: "Rowery elektryczne: diagnostyka silników Bosch i Shimano Steps, aktualizacje oprogramowania, baterie.",
+    prices: { przeglad: 219, detka: 50, hamulce: 60, ebike: 180, naped: 140 }
+  },
+  {
+    id: "kazimierz-cycles", name: "Kazimierz Cycles", city: "Kraków",
+    address: "ul. Miodowa 22", lat: 50.0505, lng: 19.9447,
+    phone: "+48 600 200 301", rating: 4.9, reviews: 331, slotDays: 3,
+    hours: WEEK_STD,
+    about: "Najwyżej oceniany serwis w Krakowie. Długie terminy, ale robota bez poprawek.",
+    prices: { przeglad: 169, detka: 40, hamulce: 50, naped: 110, kola: 60, amortyzator: 290 }
+  },
+  {
+    id: "wawelski-trybik", name: "Wawelski Trybik", city: "Kraków",
+    address: "ul. Dietla 50", lat: 50.0552, lng: 19.9420,
+    phone: "+48 600 200 302", rating: 4.3, reviews: 76, slotDays: 0,
+    hours: WEEK_LONG,
+    about: "Serwis ekspresowy przy bulwarach. Wymiana dętki w 15 minut, przeglądy w dniu zgłoszenia.",
+    prices: { przeglad: 129, detka: 30, hamulce: 35, naped: 85 }
+  },
+  {
+    id: "odra-bike", name: "Odra Bike Serwis", city: "Wrocław",
+    address: "ul. Pomorska 9", lat: 51.1200, lng: 17.0330,
+    phone: "+48 600 300 401", rating: 4.6, reviews: 142, slotDays: 1,
+    hours: WEEK_STD,
+    about: "Rodzinny serwis od 1998 roku. Rowery dziecięce, trekkingowe i cargo.",
+    prices: { przeglad: 139, detka: 35, hamulce: 45, naped: 95, kola: 55 }
+  },
+  {
+    id: "krasnal-mtb", name: "Krasnal MTB", city: "Wrocław",
+    address: "ul. Legnicka 65", lat: 51.1185, lng: 16.9955,
+    phone: "+48 600 300 402", rating: 4.7, reviews: 88, slotDays: 4,
+    hours: WEEK_LATE,
+    about: "Wszystko o zawieszeniach: serwis 50 i 200 godzin, odpowietrzanie hamulców hydraulicznych, tubeless.",
+    prices: { przeglad: 199, detka: 45, hamulce: 70, naped: 130, kola: 65, amortyzator: 270, ebike: 200 }
+  },
+  {
+    id: "koziolek", name: "Koziołek Rowerowy", city: "Poznań",
+    address: "ul. Głogowska 81", lat: 52.3975, lng: 16.8995,
+    phone: "+48 600 400 501", rating: 4.4, reviews: 119, slotDays: 0,
+    hours: WEEK_LONG,
+    about: "Duży warsztat przy dworcu. Sprzedaż części na miejscu, więc naprawy rzadko czekają na dostawę.",
+    prices: { przeglad: 135, detka: 32, hamulce: 40, naped: 89, kola: 50, ebike: 160 }
+  },
+  {
+    id: "jezyce-pedal", name: "Pedał na Jeżycach", city: "Poznań",
+    address: "ul. Dąbrowskiego 40", lat: 52.4115, lng: 16.9010,
+    phone: "+48 600 400 502", rating: 4.1, reviews: 34, slotDays: 2,
+    hours: WEEK_STD,
+    about: "Kooperatywa rowerowa. Możesz naprawić rower sam przy stanowisku z narzędziami albo zostawić go mechanikowi.",
+    prices: { przeglad: 99, detka: 25, hamulce: 30, naped: 75 }
+  },
+  {
+    id: "baltyk-cycle", name: "Bałtyk Cycle", city: "Gdańsk",
+    address: "ul. Grunwaldzka 120", lat: 54.3800, lng: 18.6060,
+    phone: "+48 600 500 601", rating: 4.6, reviews: 167, slotDays: 1,
+    hours: WEEK_LONG,
+    about: "Serwis przy ścieżce do Oliwy. Konserwacja po zimie i po jeździe nad morzem — sól to wróg łańcucha.",
+    prices: { przeglad: 159, detka: 38, hamulce: 45, naped: 100, kola: 55, amortyzator: 300 }
+  },
+  {
+    id: "stocznia-velo", name: "Stocznia Velo", city: "Gdańsk",
+    address: "ul. Elektryków 3", lat: 54.3640, lng: 18.6480,
+    phone: "+48 600 500 602", rating: 3.9, reviews: 41, slotDays: 0,
+    hours: WEEK_LATE,
+    about: "Warsztat w hali postoczniowej. Rowery custom, spawanie ram stalowych, malowanie proszkowe.",
+    prices: { przeglad: 179, detka: 40, hamulce: 55, naped: 115, kola: 60, ebike: 190 }
+  }
+];
+
+const REVIEWS = [
+  { author: "Marta K.", rating: 5, date: "2026-11-12", text: "Zostawiłam rower rano, po południu był gotowy. Cena dokładnie taka jak w cenniku." },
+  { author: "Paweł", rating: 4, date: "2026-10-28", text: "Porządnie wyregulowane przerzutki. Trochę trzeba było poczekać na odbiór." },
+  { author: "Ola S.", rating: 5, date: "2026-10-03", text: "Mechanik wytłumaczył, co było nie tak z hamulcami i co mogę zrobić sama." }
+];
