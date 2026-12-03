@@ -304,7 +304,7 @@ a:active { opacity: .68; }
   font-family: var(--font-hero);
   font-size: 64px; line-height: 62px; font-weight: 700;
   color: var(--canvas);
-  max-width: 16ch; margin: 0 auto 12px;
+  max-width: 20ch; margin: 0 auto 12px;
 }
 .hero-band__copy p { color: var(--on-primary); opacity: .8; margin: 0 auto; }
 
@@ -585,7 +585,7 @@ a:active { opacity: .68; }
    Tabela cen
    ========================================================= */
 .prices { padding-top: 64px; }
-.table-shell { border: 1px solid var(--hairline); border-radius: var(--r-lg); overflow-x: auto; }
+.table-shell { border: 1px solid var(--hairline); border-radius: var(--r-lg); overflow-x: auto; overflow-y: hidden; }
 .price-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
 .price-table th, .price-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--hairline); }
 .price-table tbody tr:last-child > * { border-bottom: 0; }
@@ -652,7 +652,7 @@ a:active { opacity: .68; }
 .crumbs li + li::before { content: "/"; margin-right: 4px; font-weight: 400; }
 .crumbs a { color: var(--subtle); }
 
-.shop-top { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 48px; align-items: start; }
+.shop-top { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; }
 
 .image-panel {
   position: relative; margin: 0;
@@ -675,7 +675,7 @@ a:active { opacity: .68; }
 .shop-facts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 24px 0; }
 .shop-facts dt { font-size: 14px; font-weight: 400; color: var(--subtle); }
 .shop-facts dd { margin: 0; font-weight: 500; color: var(--ink); }
-.shop-facts dd::first-letter { text-transform: uppercase; }
+#shop-slot::first-letter { text-transform: uppercase; }
 .shop-top__cta { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .tabs {

@@ -18,7 +18,7 @@
 
   const cityShops = SHOPS.filter((s) => s.city === shop.city).sort((a, b) => b.rating - a.rating);
   const rank = cityShops.indexOf(shop) + 1;
-  $("#shop-rating").innerHTML = `${ratingHtml(shop)} <span class="text-subtle">${shop.reviews} ${reviewsWord(shop.reviews)}. Miejsce ${rank} z ${cityShops.length} w mieście ${shop.city}</span>`;
+  $("#shop-rating").innerHTML = `${ratingHtml(shop, false)} <span class="text-subtle">${shop.reviews} ${reviewsWord(shop.reviews)}. Miejsce ${rank} z ${cityShops.length} w mieście ${shop.city}</span>`;
 
   const prices = Object.values(shop.prices);
   $("#shop-range").textContent = `Ceny napraw od ${formatPrice(Math.min(...prices))} do ${formatPrice(Math.max(...prices))}`;
