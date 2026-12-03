@@ -56,7 +56,7 @@
     const sorters = {
       rating: (a, b) => b.rating - a.rating,
       price: (a, b) => (a.prices[priceKey] ?? 1e9) - (b.prices[priceKey] ?? 1e9),
-      slot: (a, b) => a.slotDays - b.slotDays || b.rating - a.rating
+      slot: (a, b) => slotOffset(a) - slotOffset(b) || b.rating - a.rating
     };
     return res.sort(sorters[state.sort]);
   }
@@ -78,7 +78,7 @@
         <ul class="tags" aria-label="Usługi">${specialties}</ul>
         <dl class="shop__facts">
           <div><dt>${label}</dt><dd>${formatPrice(shop.prices[key])}</dd></div>
-          <div><dt>Wolny termin</dt><dd class="${shop.slotDays === 0 ? "is-today" : ""}">${slotText(shop.slotDays)}</dd></div>
+          <div><dt>Wolny termin</dt><dd class="${slotOffset(shop) === 0 ? "is-today" : ""}">${slotText(shop)}</dd></div>
         </dl>
         <a class="btn btn-outline-ink btn-sm shop__cta" href="serwis.html?id=${shop.id}">Zobacz serwis<span class="visually-hidden"> ${shop.name}</span></a>
       </article>

@@ -173,7 +173,7 @@ a:hover { color: var(--ink); }
   gap: 3rem;
   align-items: center;
 }
-.hero__copy h1 { max-width: 14ch; margin-bottom: 1.2rem; }
+.hero__copy h1 { max-width: 17ch; margin-bottom: 1.2rem; }
 .hero__copy .lead { font-size: var(--fs-md); color: var(--steel); max-width: 40ch; }
 .hero__art { margin: 0; }
 .hero__art img { width: 100%; height: auto; }

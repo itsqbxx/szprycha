@@ -17,12 +17,29 @@ function hoursText(range) {
   return range ? `${range[0]}:00–${range[1]}:00` : "zamknięte";
 }
 
-function slotText(days) {
+/* najbliższy wolny dzień: slotDays dni od dziś, przesunięty na dzień otwarcia */
+function slotDate(shop) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + shop.slotDays);
+  /* „dziś” tylko jeśli serwis jeszcze nie zamknął */
+  const todayHours = shop.hours[d.getDay()];
+  if (shop.slotDays === 0 && todayHours && new Date().getHours() >= todayHours[1] - 1) d.setDate(d.getDate() + 1);
+  while (!shop.hours[d.getDay()]) d.setDate(d.getDate() + 1);
+  return d;
+}
+
+function slotOffset(shop) {
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  return Math.round((slotDate(shop) - today) / 864e5);
+}
+
+function slotText(shop) {
+  const days = slotOffset(shop);
   if (days === 0) return "dziś";
   if (days === 1) return "jutro";
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return d.toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
+  return slotDate(shop).toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
 }
 
 function reviewsWord(n) {

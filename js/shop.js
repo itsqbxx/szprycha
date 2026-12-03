@@ -14,7 +14,7 @@
   $("#shop-address").textContent = `${shop.address}, ${shop.city}`;
   $("#shop-phone").textContent = shop.phone;
   $("#shop-phone").href = `tel:${shop.phone.replace(/\s/g, "")}`;
-  $("#shop-slot").textContent = slotText(shop.slotDays);
+  $("#shop-slot").textContent = slotText(shop);
 
   /* cennik + porównanie z innymi serwisami */
   $("#shop-prices").innerHTML = Object.entries(shop.prices).map(([key, price]) => {
@@ -64,9 +64,8 @@
     serviceSel.add(new Option(`${SERVICES[k]} — ${formatPrice(shop.prices[k])}`, k))
   );
 
-  const first = new Date();
-  first.setDate(first.getDate() + shop.slotDays);
-  const iso = (d) => d.toISOString().slice(0, 10);
+  const first = slotDate(shop);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   dateInput.min = iso(first);
   dateInput.value = iso(first);
 
