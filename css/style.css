@@ -1054,3 +1054,10 @@ textarea.form-control { border-radius: var(--r-lg); }
   .filter-chip--static { height: auto; min-height: 40px; white-space: normal; padding-block: 8px; }
   .filter-row:has(.filter-chip--static) { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
 }
+
+@media (max-width: 575.98px) {
+  .filter-row:has(.filter-chip--static) > * { flex: 0 1 auto; max-width: 100%; }
+}
+@media (max-width: 767.98px) {
+  .value-tile--plain { min-height: 0; justify-content: flex-start; }
+}
