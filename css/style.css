@@ -858,7 +858,6 @@ textarea.form-control { border-radius: var(--r-lg); }
   .signup__grid > div:first-child { position: static; }
 }
 @media (max-width: 575.98px) {
-  .hero-band__art { display: none; }
   .signup__form { padding: 20px; }
 }
 
@@ -994,4 +993,45 @@ textarea.form-control { border-radius: var(--r-lg); }
   .value-tile__big { font-size: 36px; line-height: 40px; }
   .value-tile--plain:has(.value-tile__big) { min-height: 0; }
   .brand-chip { min-height: 48px; padding: 6px 16px; }
+}
+
+/* =========================================================
+   Telefon: podstrona amortyzacji i wspólne poprawki
+   ========================================================= */
+.hero-band__art img { max-height: 340px; width: auto; max-width: 100%; margin-inline: auto; }
+
+@media (max-width: 767.98px) {
+  /* filtry amortyzacji: wszystkie widoczne, bez przewijania w bok */
+  .filter-row.filter-row--stack {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    overflow: visible; margin-inline: 0; padding-inline: 0;
+  }
+  .filter-row--stack > * { width: 100%; min-width: 0; }
+  .filter-row--stack > #s-service, .filter-row--stack > #s-auth { grid-column: 1 / -1; }
+  .filter-row--stack .filter-chip { justify-content: center; text-overflow: ellipsis; }
+
+  /* tabela zakresu usług jako karty jedna pod drugą */
+  .susp-table, .susp-table tbody, .susp-table tr, .susp-table th, .susp-table td { display: block; width: 100%; }
+  .susp-table thead { display: none; }
+  .table-shell:has(.susp-table) { overflow: visible; border: 0; }
+  .susp-table tbody { display: grid; gap: 8px; }
+  .susp-table tr { border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 14px 16px; background: var(--canvas); }
+  .susp-table th, .susp-table td { padding: 0; border: 0 !important; min-width: 0 !important; }
+  .susp-table th[scope="row"] { font-size: 16px; margin-bottom: 4px; }
+  .susp-table td.susp-table__desc { margin-bottom: 8px; }
+  .susp-table td:nth-child(3) { display: inline; font-weight: 700; color: var(--ink); }
+  .susp-table td:nth-child(4) { display: inline; color: var(--subtle); }
+  .susp-table td:nth-child(4)::before { content: " · w "; }
+  .susp-table td:nth-child(4)::after { content: " serwisach"; }
+
+  /* ilustracja w paśmie hero widoczna, ale mała */
+  .hero-band--split { gap: 20px; }
+  .hero-band--split .hero-band__art { display: block; order: -1; width: 120px; padding: 12px; border-radius: var(--r-lg); }
+  .hero-band--split .hero-band__art img { max-height: 120px; }
+
+  .value-section, .prices, .carousel-section { padding-top: 40px; }
+  .value-tile { padding: 20px; }
+  .site-footer { padding-top: 48px; margin-top: 32px; }
+  .footer__grid { gap: 28px; }
+  .footer__legal { margin-top: 32px; }
 }
