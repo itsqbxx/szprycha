@@ -1021,7 +1021,7 @@ textarea.form-control { border-radius: var(--r-lg); }
   .susp-table td.susp-table__desc { margin-bottom: 8px; }
   .susp-table td:nth-child(3) { display: inline; font-weight: 700; color: var(--ink); }
   .susp-table td:nth-child(4) { display: inline; color: var(--subtle); }
-  .susp-table td:nth-child(4)::before { content: " · w "; }
+  .susp-table td:nth-child(4)::before { content: ", w "; }
   .susp-table td:nth-child(4)::after { content: " serwisach"; }
 
   /* ilustracja w paśmie hero widoczna, ale mała */
@@ -1034,4 +1034,23 @@ textarea.form-control { border-radius: var(--r-lg); }
   .site-footer { padding-top: 48px; margin-top: 32px; }
   .footer__grid { gap: 28px; }
   .footer__legal { margin-top: 32px; }
+}
+
+@media (max-width: 575.98px) {
+  /* wiersze cennika i amortyzacji: nazwa na całą szerokość, cena i przycisk na dole */
+  .offer-row--price, .offer-row--susp {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon shop  shop"
+      "meta meta  meta"
+      "when when  when"
+      "price price book";
+    row-gap: 6px;
+  }
+  .offer-row--price .offer-row__price { grid-area: price; text-align: left; justify-self: start; }
+  .offer-row--price .offer-row__price strong { font-size: 18px; }
+  .offer-row--price .offer-row__shop { align-self: center; }
+  .offer-row--price .offer-row__shop h3 { margin: 0; }
+  .filter-chip--static { height: auto; min-height: 40px; white-space: normal; padding-block: 8px; }
+  .filter-row:has(.filter-chip--static) { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
 }

@@ -77,7 +77,7 @@
         <span class="offer-row__icon">${ICONS.amortyzator}</span>
         <div class="offer-row__shop"><h3>${v.label}</h3></div>
         <div class="offer-row__meta"><p class="offer-row__sub offer-row__sub--wrap">${v.desc}</p></div>
-        <div class="offer-row__when"><span>${all.length > 1 ? `od ${formatPrice(Math.min(...all))} w innych serwisach` : "jedyny serwis w bazie"}</span></div>
+        <div class="offer-row__when"><span>${all.length > 1 ? `Średnio ${formatPrice(Math.round(all.reduce((a, b) => a + b, 0) / all.length))} w ${all.length} serwisach` : "Jedyny serwis w bazie z tą usługą"}</span></div>
         <div class="offer-row__price"><strong>${formatPrice(sp.prices[key])}</strong></div>
         <button type="button" class="btn btn-secondary-ink btn-sm offer-row__book" data-service="amortyzator" data-note="${v.label}">Zarezerwuj<span class="visually-hidden">: ${v.label}</span></button>
       </li>`;
