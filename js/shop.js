@@ -2,7 +2,31 @@
 (function () {
   const $ = (sel) => document.querySelector(sel);
   const id = new URLSearchParams(location.search).get("id");
-  const shop = SHOPS.find((s) => s.id === id) || SHOPS[0];
+  const shop = SHOPS.find((s) => s.id === id);
+
+  /* nieznany lub brakujący identyfikator: komunikat zamiast cudzej karty */
+  if (!shop) {
+    document.title = "Nie znaleziono serwisu — Szprycha";
+    const top = [...SHOPS].sort((a, b) => b.rating - a.rating).slice(0, 6);
+    $("#tresc").innerHTML = `
+      <div class="container-wide not-found">
+        <nav aria-label="Okruszki" class="crumbs">
+          <ol><li><a href="index.html">Strona główna</a></li><li aria-current="page">Nie znaleziono serwisu</li></ol>
+        </nav>
+        <h1 class="product-title">Nie znaleźliśmy tego serwisu</h1>
+        <p>Link jest niepełny albo serwis zniknął z bazy. Wróć do listy i wybierz serwis w swoim mieście.</p>
+        <a class="btn btn-primary-ink" href="index.html#wyniki">Przejdź do listy serwisów</a>
+        <section class="carousel-section" aria-labelledby="nf-title">
+          <div class="section-intro"><div>
+            <p class="section-intro__line">Według ocen rowerzystów</p>
+            <h2 id="nf-title">Najlepiej oceniane serwisy</h2>
+          </div></div>
+          <ul class="card-carousel">${top.map((s) => productCard(s)).join("")}</ul>
+        </section>
+      </div>`;
+    return;
+  }
+
   const type = BIKE_TYPES[shop.type];
 
   document.title = `${shop.name}, ${shop.city} — Szprycha`;
