@@ -435,7 +435,8 @@ a:active { opacity: .68; }
 .search-hero__divider { width: 1px; height: 24px; background: var(--hairline); flex: none; }
 
 @media (max-width: 767.98px) {
-  .hero-band { padding: 32px 16px; border-radius: 32px; }
+  /* DESIGN.md: promień 48 px zostaje na telefonie, zmienia się tylko wcięcie */
+  .hero-band { padding: 40px 16px; }
   .hero-band__inner { gap: 24px; }
   .display-hero { font-size: clamp(36px, 10.5vw, 52px); line-height: .97; }
   .search-hero { flex-wrap: wrap; height: auto; border-radius: var(--r-xl); padding: 8px 8px 8px 16px; }
@@ -748,6 +749,9 @@ a:active { opacity: .68; }
   .value-grid { grid-template-columns: 1fr; }
   .value-tile { min-height: 0; padding: 20px; }
   .value-tile h3 { margin-top: 20px; }
+  /* kafel bez ikony zaczyna się od nagłówka — bez pustego pasa u góry */
+  .value-tile--plain h3 { margin-top: 0; }
+  .value-tile--plain:has(.value-tile__big) h3 { margin-top: 20px; }
   .value-tile--plain { min-height: 0; justify-content: flex-start; }
   .value-tile__big { font-size: 36px; line-height: 40px; }
   .value-tile--plain:has(.value-tile__big) { min-height: 0; }
@@ -1069,7 +1073,7 @@ textarea.form-control { border-radius: var(--r-lg); }
 }
 @media (max-width: 767.98px) {
   /* ilustracja w paśmie hero widoczna, ale mała, nad nagłówkiem */
-  .hero-band--split { padding: 32px 16px; gap: 20px; }
+  .hero-band--split { padding: 40px 16px; gap: 20px; }
   .hero-band--split .hero-band__art { display: block; order: -1; width: 120px; padding: 12px; border-radius: var(--r-lg); }
   .hero-band--split .hero-band__art img { max-height: 120px; }
 }
