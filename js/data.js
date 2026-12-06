@@ -32,6 +32,12 @@ const SUSPENSION_PARTS = { widelec: "Widelce", tylny: "Amortyzatory tylne", szty
 /* Marki zawieszeń obsługiwane przez serwisy */
 const SUSPENSION_BRANDS = ["RockShox", "Fox", "SR Suntour", "Marzocchi", "DT Swiss", "Öhlins", "Manitou"];
 
+/* miasta w miejscowniku: „3 serwisy we Wrocławiu” */
+const CITY_IN = {
+  "Gdańsk": "w Gdańsku", "Kraków": "w Krakowie", "Poznań": "w Poznaniu",
+  "Warszawa": "w Warszawie", "Wrocław": "we Wrocławiu"
+};
+
 /* godziny: [niedziela, poniedziałek, ..., sobota] -> [otwarcie, zamknięcie] lub null */
 const WEEK_STD  = [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [10, 14]];
 const WEEK_LONG = [null, [8, 20], [8, 20], [8, 20], [8, 20], [8, 20], [9, 16]];

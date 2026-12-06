@@ -1,10 +1,13 @@
 /* Strona główna: wyszukiwarka, szyna kategorii, lista ofert, mapa, karuzela, tabela cen */
 (function () {
   const $ = (sel) => document.querySelector(sel);
-  const state = { city: "", service: "", open: false, today: false, auth: false, sort: "rating" };
+  const DEFAULTS = { q: "", city: "", service: "", open: false, today: false, auth: false, sort: "rating" };
+  const state = { ...DEFAULTS };
 
+  const queryInput = $("#f-q");
   const citySelect = $("#f-city");
   const serviceSelect = $("#f-service");
+  const sortSelect = $("#f-sort");
   const rail = $("#rail");
   const list = $("#service-list");
   const count = $("#results-count");
@@ -18,12 +21,39 @@
     .map(([key, label, icon]) => `<li><button type="button" class="rail-item" data-service="${key}" aria-pressed="false">${ICONS[icon]}<span>${label}</span></button></li>`)
     .join("");
 
-  /* ---- stan z adresu URL (np. index.html?miasto=Kraków) ---- */
-  const params = new URLSearchParams(location.search);
-  state.city = params.get("miasto") || "";
-  state.service = params.get("usluga") || "";
-  citySelect.value = state.city;
-  serviceSelect.value = state.service;
+  /* ---- stan w adresie URL: link do wyników można wysłać dalej ---- */
+  const SORT_PARAM = { price: "cena", slot: "termin" }; /* „rating” to domyślne sortowanie, bez parametru */
+
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    state.q = (p.get("q") || "").trim();
+    state.city = cities.includes(p.get("miasto")) ? p.get("miasto") : "";
+    state.service = SERVICES[p.get("usluga")] ? p.get("usluga") : "";
+    state.open = p.get("otwarte") === "1";
+    state.today = p.get("dzis") === "1";
+    state.auth = p.get("autoryzowane") === "1";
+    state.sort = Object.keys(SORT_PARAM).find((k) => SORT_PARAM[k] === p.get("sort")) || "rating";
+  }
+
+  function writeUrl() {
+    const p = new URLSearchParams();
+    if (state.q) p.set("q", state.q);
+    if (state.city) p.set("miasto", state.city);
+    if (state.service) p.set("usluga", state.service);
+    if (state.open) p.set("otwarte", "1");
+    if (state.today) p.set("dzis", "1");
+    if (state.auth) p.set("autoryzowane", "1");
+    if (SORT_PARAM[state.sort]) p.set("sort", SORT_PARAM[state.sort]);
+    const qs = p.toString();
+    history.replaceState(null, "", (qs ? `?${qs}` : location.pathname) + location.hash);
+  }
+
+  function syncForm() {
+    queryInput.value = state.q;
+    citySelect.value = state.city;
+    serviceSelect.value = state.service;
+    sortSelect.value = state.sort;
+  }
 
   /* ---- mapa ---- */
   let map = null;
@@ -40,11 +70,21 @@
     });
   }
 
-  /* ---- filtrowanie ---- */
+  /* ---- wyszukiwanie tekstowe: nazwa, ulica, miasto, usługi, autoryzacje, marki ---- */
+  const haystack = Object.fromEntries(SHOPS.map((s) => [s.id, normalizeText([
+    s.name, s.address, s.city, BIKE_TYPES[s.type].label,
+    ...Object.keys(s.prices).map((k) => SERVICES[k]),
+    ...s.authorized, ...s.dealer, ...(s.suspension ? s.suspension.brands : [])
+  ].join(" "))]));
+  const matchesQuery = (shop) => normalizeText(state.q).split(/\s+/).filter(Boolean)
+    .every((word) => haystack[shop.id].includes(word));
+
+  /* ---- filtrowanie i sortowanie ---- */
   const priceKey = () => state.service || "przeglad";
 
   function filtered() {
     const res = SHOPS.filter((s) =>
+      (!state.q || matchesQuery(s)) &&
       (!state.city || s.city === state.city) &&
       (!state.service || s.prices[state.service] != null) &&
       (!state.open || isOpenNow(s)) &&
@@ -100,6 +140,20 @@
     return `<li><button type="button" class="filter-chip-active" data-clear="${clear}" aria-label="Usuń filtr: ${label}">${label}${ICONS.close}</button></li>`;
   }
 
+  /* pusty wynik: co konkretnie można zdjąć, żeby coś się pokazało */
+  function emptyState() {
+    const hints = [];
+    if (state.q) hints.push(`zmień hasło „${state.q}”`);
+    if (state.open) hints.push("wyłącz „Otwarte teraz”");
+    if (state.today) hints.push("wyłącz „Wolne dziś”");
+    if (state.auth) hints.push("wyłącz „Autoryzowany serwis lub dealer”");
+    if (state.city || state.service) hints.push("wybierz inne miasto lub naprawę");
+    const text = hints.join(", ").replace(/^./, (c) => c.toUpperCase());
+    return `<li class="empty-state"><h3>Nie ma serwisu, który spełnia wszystkie warunki</h3>
+      ${text ? `<p>${text}.</p>` : ""}
+      <button type="button" class="btn btn-primary-ink" id="reset">Wyczyść filtry</button></li>`;
+  }
+
   function render() {
     const res = filtered();
     const k = priceKey();
@@ -107,14 +161,11 @@
       cheapest: res.length > 1 ? [...res].sort((a, b) => a.prices[k] - b.prices[k])[0].id : null,
       best: res.length > 1 ? [...res].sort((a, b) => b.rating - a.rating)[0].id : null
     };
-    list.innerHTML = res.length
-      ? res.map((s) => row(s, ctx)).join("")
-      : `<li class="empty-state"><h3>Nie ma serwisu, który spełnia wszystkie filtry</h3>
-           <p>Usuń „Otwarte teraz” lub „Wolne dziś” albo wybierz inne miasto.</p>
-           <button type="button" class="btn btn-primary-ink" id="reset">Wyczyść filtry</button></li>`;
+    list.innerHTML = res.length ? res.map((s) => row(s, ctx)).join("") : emptyState();
 
-    const where = state.city ? `w mieście ${state.city}` : `w ${cities.length} miastach`;
-    count.textContent = `${res.length} ${res.length === 1 ? "serwis" : "serwisów"} ${where}`;
+    const noun = plural(res.length, "serwis", "serwisy", "serwisów");
+    const where = state.city ? CITY_IN[state.city] : state.q ? "" : `w ${cities.length} miastach`;
+    count.textContent = [res.length, noun, state.q ? `dla „${state.q}”` : "", where].filter(Boolean).join(" ");
 
     rail.querySelectorAll(".rail-item").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.service === state.service)));
     $("#f-open").setAttribute("aria-pressed", state.open);
@@ -122,6 +173,7 @@
     $("#f-auth").setAttribute("aria-pressed", state.auth);
 
     $("#active-filters").innerHTML =
+      (state.q ? activeChip(`„${state.q}”`, "q") : "") +
       (state.city ? activeChip(state.city, "city") : "") +
       (state.service ? activeChip(SERVICES[state.service], "service") : "");
 
@@ -130,16 +182,13 @@
       res.forEach((s) => markers[s.id].addTo(map));
       if (res.length) map.fitBounds(res.map((s) => [s.lat, s.lng]), { padding: [40, 40], maxZoom: 14 });
     }
-
-    const p = new URLSearchParams();
-    if (state.city) p.set("miasto", state.city);
-    if (state.service) p.set("usluga", state.service);
-    history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+    writeUrl();
   }
 
   /* ---- zdarzenia ---- */
   $("#search-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    state.q = queryInput.value.trim();
     state.city = citySelect.value;
     state.service = serviceSelect.value;
     render();
@@ -158,22 +207,25 @@
   $("#f-open").addEventListener("click", () => { state.open = !state.open; render(); });
   $("#f-today").addEventListener("click", () => { state.today = !state.today; render(); });
   $("#f-auth").addEventListener("click", () => { state.auth = !state.auth; render(); });
-  $("#f-sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  sortSelect.addEventListener("change", () => { state.sort = sortSelect.value; render(); });
 
   $("#active-filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-clear]");
     if (!b) return;
-    if (b.dataset.clear === "city") { state.city = ""; citySelect.value = ""; }
-    else { state.service = ""; serviceSelect.value = ""; }
+    const key = b.dataset.clear;
+    state[key] = DEFAULTS[key];
+    syncForm();
     render();
+    /* fokus nie ginie razem z usuniętym przyciskiem */
+    ($("#active-filters .filter-chip-active") || $("#f-open")).focus();
   });
 
   list.addEventListener("click", (e) => {
-    if (e.target.id === "reset") {
-      Object.assign(state, { city: "", service: "", open: false, today: false, auth: false });
-      citySelect.value = serviceSelect.value = "";
-      render();
-    }
+    if (e.target.id !== "reset") return;
+    Object.assign(state, DEFAULTS);
+    syncForm();
+    render();
+    $("#wyniki-title").focus();
   });
 
   list.addEventListener("mouseover", (e) => {
@@ -222,5 +274,7 @@
     </tr>`;
   }).join("");
 
+  readUrl();
+  syncForm();
   render();
 })();

@@ -74,11 +74,20 @@ function slotText(shop) {
   return slotDate(shop).toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
 }
 
-function reviewsWord(n) {
-  if (n === 1) return "opinia";
+/* polska liczba mnoga: 1 serwis, 2–4 serwisy (ale 12–14 serwisów), 5+ serwisów */
+function plural(n, one, few, many) {
+  if (n === 1) return one;
   const last = n % 10, lastTwo = n % 100;
-  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return "opinie";
-  return "opinii";
+  return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? few : many;
+}
+
+function reviewsWord(n) {
+  return plural(n, "opinia", "opinie", "opinii");
+}
+
+/* tekst bez wielkich liter i polskich znaków — do porównywania z wpisanym zapytaniem */
+function normalizeText(text) {
+  return text.toLocaleLowerCase("pl").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
 }
 
 /* gwiazdki: wypełnione atramentem, puste w kolorze linii włosowej */
