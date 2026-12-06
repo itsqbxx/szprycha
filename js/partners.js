@@ -1,28 +1,28 @@
-/* Dla serwisów: lista usług w formularzu + walidacja */
+/* Dla serwisów: walidacja formularza zgłoszenia (lista usług jest w HTML) */
 (function () {
   const form = document.getElementById("signup-form");
   const box = document.getElementById("s-services");
   const err = document.getElementById("s-services-error");
   const ok = document.getElementById("signup-success");
+  const anyService = () => box.querySelector("input:checked") !== null;
 
-  box.innerHTML = Object.entries(SERVICES).map(([key, label]) => `
-    <div class="form-check">
-      <input class="form-check-input" type="checkbox" id="sv-${key}" name="services" value="${key}">
-      <label class="form-check-label" for="sv-${key}">${label}</label>
-    </div>`).join("");
+  /* komunikat znika, gdy tylko ktoś zaznaczy usługę */
+  box.addEventListener("change", () => { if (anyService()) err.textContent = ""; });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const anyService = form.querySelectorAll('input[name="services"]:checked').length > 0;
-    err.classList.toggle("d-none", anyService);
+    const servicesOk = anyService();
+    err.textContent = servicesOk ? "" : "Zaznacz co najmniej jedną usługę.";
     form.classList.add("was-validated");
 
-    if (!form.checkValidity() || !anyService) {
-      const firstBad = form.querySelector(":invalid") || box.querySelector("input");
-      firstBad.focus();
+    if (!form.checkValidity() || !servicesOk) {
+      /* fokus na pierwszym błędzie w kolejności formularza */
+      const firstInvalid = form.querySelector(":invalid");
+      const servicesFirst = !servicesOk && (!firstInvalid || (box.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING));
+      (servicesFirst ? box.querySelector("input") : firstInvalid).focus();
       return;
     }
-    const name = document.getElementById("s-name").value;
+    const name = document.getElementById("s-name").value.trim();
     ok.textContent = `Dziękujemy! Zgłoszenie serwisu „${name}” wysłane. Oddzwonimy w ciągu dwóch dni roboczych.`;
     ok.classList.remove("d-none");
     ok.focus();

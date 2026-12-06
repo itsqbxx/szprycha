@@ -150,6 +150,9 @@ a:active { opacity: .68; }
 .eyebrow { font-size: 12px; line-height: 12px; font-weight: 700; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
 .text-subtle { color: var(--subtle); }
 
+/* komunikat dla przeglądarki bez JavaScriptu */
+.noscript-note { max-width: none; margin: 16px 0 0; padding: 16px 20px; background: var(--surface-subtle); border-radius: var(--r-lg); color: var(--ink); }
+
 @media (max-width: 767.98px) {
   h2 { font-size: 20px; line-height: 24px; }
 }
@@ -200,6 +203,19 @@ a:active { opacity: .68; }
   --bs-btn-hover-border-color: var(--surface-hover);
   --bs-btn-active-bg: var(--surface-press);
   --bs-btn-active-color: var(--ink);
+}
+
+/* obrys na ciemnym paśmie — druga akcja obok białej pigułki */
+.btn-ghost-light {
+  --bs-btn-bg: transparent;
+  --bs-btn-color: var(--on-primary);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: rgba(249, 248, 245, .12);
+  --bs-btn-hover-color: var(--on-primary);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: rgba(249, 248, 245, .2);
+  --bs-btn-active-color: var(--on-primary);
+  box-shadow: inset 0 0 0 1px rgba(249, 248, 245, .4);
 }
 
 .icon-btn {
@@ -365,6 +381,7 @@ a:active { opacity: .68; }
   max-width: 20ch; margin: 0 auto 12px;
 }
 .hero-band__copy p { color: var(--on-primary); opacity: .8; margin: 0 auto; }
+.hero-band__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 .search-hero {
   display: flex; align-items: center; gap: 12px;
@@ -797,6 +814,7 @@ a:active { opacity: .68; }
 .crumbs a { color: var(--subtle); }
 
 .shop-top { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; }
+.not-found > p { margin-bottom: 24px; }
 
 .image-panel {
   position: relative; margin: 0;
@@ -986,6 +1004,8 @@ textarea.form-control { border-radius: var(--r-lg); }
 .services-check .form-check-input:checked + .form-check-label { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 .services-check .form-check-input:checked + .form-check-label::before { content: "✓"; }
 .services-check .form-check-input:focus-visible + .form-check-label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.services-error { margin: 8px 0 0; color: var(--negative); font-size: 14px; }
+.services-error:empty { margin: 0; } /* pusty region aria-live zostaje w drzewie dostępności */
 
 .faq { padding-top: 64px; }
 /* węższa treść, ale sekcja zostaje w kontenerze (wyrównanie na szerokich ekranach) */

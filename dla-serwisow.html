@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body data-page="partners">
   <a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -38,6 +38,9 @@
   </header>
 
   <main id="tresc">
+    <noscript>
+      <div class="container-wide"><p class="noscript-note">Formularz zgłoszenia sprawdza dane w JavaScripcie. Włącz go albo napisz do nas na serwisy@szprycha.example.</p></div>
+    </noscript>
     <section class="container-wide" aria-labelledby="partner-title">
       <div class="hero-band hero-band--split">
         <div class="hero-band__copy">
@@ -104,10 +107,18 @@
             </div>
           </fieldset>
 
-          <fieldset>
+          <fieldset aria-describedby="s-services-error">
             <legend>Jakie usługi wykonujesz?</legend>
-            <div class="services-check" id="s-services"></div>
-            <p class="form-text text-danger d-none" id="s-services-error">Zaznacz co najmniej jedną usługę.</p>
+            <div class="services-check" id="s-services">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="sv-przeglad" name="services" value="przeglad"><label class="form-check-label" for="sv-przeglad">Przegląd ogólny</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="sv-detka" name="services" value="detka"><label class="form-check-label" for="sv-detka">Wymiana dętki / opony</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="sv-hamulce" name="services" value="hamulce"><label class="form-check-label" for="sv-hamulce">Regulacja hamulców</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="sv-naped" name="services" value="naped"><label class="form-check-label" for="sv-naped">Wymiana napędu</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="sv-kola" name="services" value="kola"><label class="form-check-label" for="sv-kola">Centrowanie koła</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="sv-amortyzator" name="services" value="amortyzator"><label class="form-check-label" for="sv-amortyzator">Serwis amortyzatora</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="sv-ebike" name="services" value="ebike"><label class="form-check-label" for="sv-ebike">Diagnostyka e-bike</label></div>
+            </div>
+            <p class="services-error" id="s-services-error" aria-live="polite"></p>
           </fieldset>
 
           <fieldset>
@@ -207,7 +218,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js?v=7"></script>
-  <script src="js/common.js?v=7"></script>
-  <script src="js/partners.js?v=7"></script>
+  <script src="js/common.js?v=17"></script>
+  <script src="js/partners.js?v=17"></script>
 </body>
 </html>
