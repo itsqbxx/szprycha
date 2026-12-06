@@ -1,6 +1,8 @@
 /* Funkcje wspólne dla podstron */
 
 const DAYS = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
+/* „otwiera we wtorek”, „w środę” — biernik z przyimkiem */
+const DAYS_AT = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
 
 /* ikony liniowe 24px (dekoracyjne, aria-hidden) */
 const svg = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -27,6 +29,20 @@ function isOpenNow(shop, now = new Date()) {
   if (!today) return false;
   const h = now.getHours() + now.getMinutes() / 60;
   return h >= today[0] && h < today[1];
+}
+
+/* stan otwarcia słowami: „Otwarte do 18:00” albo „Zamknięte, otwiera jutro o 9:00” */
+function openStatus(shop, now = new Date()) {
+  const today = shop.hours[now.getDay()];
+  const h = now.getHours() + now.getMinutes() / 60;
+  if (isOpenNow(shop, now)) return { open: true, text: `Otwarte do ${today[1]}:00` };
+  if (today && h < today[0]) return { open: false, text: `Zamknięte, otwiera dziś o ${today[0]}:00` };
+  for (let i = 1; i <= 7; i++) {
+    const day = (now.getDay() + i) % 7;
+    const range = shop.hours[day];
+    if (range) return { open: false, text: `Zamknięte, otwiera ${i === 1 ? "jutro" : DAYS_AT[day]} o ${range[0]}:00` };
+  }
+  return { open: false, text: "Zamknięte" };
 }
 
 function hoursText(range) {
@@ -83,6 +99,23 @@ function ratingHtml(shop, withCount = true) {
 function bikeImg(shop, size = "") {
   const t = BIKE_TYPES[shop.type];
   return `<img src="${t.img}" alt="Specjalizacja: ${t.label}" ${size} loading="lazy">`;
+}
+
+/* karta serwisu w karuzeli (strona główna, „inne serwisy”, strona 404) */
+function productCard(shop, ribbon = "") {
+  return `<li class="product-card">
+    <div class="product-card__tile">
+      ${bikeImg(shop, 'width="200" height="138"')}
+      ${ribbon}
+      ${Saved.button(shop, "icon-btn--card product-card__save")}
+    </div>
+    <div class="product-card__head">
+      <h3><a class="stretched-link" href="serwis.html?id=${shop.id}">${shop.name}</a></h3>
+      <span class="product-card__rating"><strong>${shop.rating.toFixed(1).replace(".", ",")}</strong> <span aria-hidden="true">★</span><span class="visually-hidden">na 5</span></span>
+    </div>
+    <p class="product-card__price">Przegląd od ${formatPrice(shop.prices.przeglad)}</p>
+    <p class="product-card__meta">${shop.city}, ${shop.reviews} ${reviewsWord(shop.reviews)}</p>
+  </li>`;
 }
 
 function shopIcon(L) {

@@ -195,21 +195,10 @@
 
   /* ---- karuzela najlepiej ocenianych ---- */
   const carousel = $("#top-carousel");
-  carousel.innerHTML = [...SHOPS].sort((a, b) => b.rating - a.rating).map((s, i) => `
-    <li class="product-card">
-      <div class="product-card__tile">
-        ${bikeImg(s, 'width="200" height="138"')}
-        ${i < 3 ? `<span class="ribbon ribbon--top product-card__ribbon">Top ${i + 1}</span>`
-                : slotOffset(s) === 0 ? `<span class="ribbon ribbon--today product-card__ribbon">Wolne dziś</span>` : ""}
-        ${Saved.button(s, "icon-btn--card product-card__save")}
-      </div>
-      <div class="product-card__head">
-        <h3><a class="stretched-link" href="serwis.html?id=${s.id}">${s.name}</a></h3>
-        <span class="product-card__rating"><strong>${s.rating.toFixed(1).replace(".", ",")}</strong> <span aria-hidden="true">★</span><span class="visually-hidden">na 5</span></span>
-      </div>
-      <p class="product-card__price">Przegląd od ${formatPrice(s.prices.przeglad)}</p>
-      <p class="product-card__meta">${s.city}, ${s.reviews} ${reviewsWord(s.reviews)}</p>
-    </li>`).join("");
+  carousel.innerHTML = [...SHOPS].sort((a, b) => b.rating - a.rating).map((s, i) => productCard(s,
+    i < 3 ? `<span class="ribbon ribbon--top product-card__ribbon">Top ${i + 1}</span>`
+          : slotOffset(s) === 0 ? `<span class="ribbon ribbon--today product-card__ribbon">Wolne dziś</span>` : ""
+  )).join("");
 
   document.querySelectorAll(".carousel-arrow").forEach((b) =>
     b.addEventListener("click", () => carousel.scrollBy({ left: Number(b.dataset.dir) * carousel.clientWidth * 0.8, behavior: "smooth" }))
