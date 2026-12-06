@@ -98,7 +98,7 @@
               </div>
               <div class="col-12">
                 <label for="s-address" class="form-label">Adres</label>
-                <input id="s-address" class="form-control" autocomplete="street-address" required>
+                <input id="s-address" class="form-control" autocomplete="address-line1" required>
                 <div class="invalid-feedback">Podaj ulicę i numer.</div>
               </div>
             </div>
@@ -144,12 +144,12 @@
     <section id="faq" class="container-wide faq" aria-labelledby="faq-title">
       <p class="section-intro__line">Nie ma tu Twojego pytania? Napisz na serwisy@szprycha.example</p>
       <h2 id="faq-title" class="mb-4">Częste pytania</h2>
-      <div class="accordion" id="faq">
+      <div class="accordion" id="faq-lista">
         <div class="accordion-item">
           <h3 class="accordion-header">
             <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Ile to kosztuje?</button>
           </h3>
-          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq-lista">
             <div class="accordion-body">Profil serwisu i rezerwacje są bezpłatne. Nie pobieramy prowizji od napraw.</div>
           </div>
         </div>
@@ -157,7 +157,7 @@
           <h3 class="accordion-header">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Czy mogę zmienić cennik w trakcie sezonu?</button>
           </h3>
-          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq-lista">
             <div class="accordion-body">Tak, w dowolnej chwili. Klienci z już potwierdzoną rezerwacją płacą cenę z dnia rezerwacji.</div>
           </div>
         </div>
@@ -165,7 +165,7 @@
           <h3 class="accordion-header">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Co, jeśli klient nie przyjdzie?</button>
           </h3>
-          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq-lista">
             <div class="accordion-body">Oznaczasz wizytę jako nieodbytą. Po dwóch takich wizytach klient musi potwierdzać rezerwacje telefonicznie.</div>
           </div>
         </div>
@@ -196,10 +196,10 @@
             <li><a href="dla-serwisow.html#faq">Częste pytania</a></li>
           </ul>
         </nav>
-        <address>
+        <div>
           <h2 class="footer__title">Kontakt</h2>
-          <a href="mailto:kontakt@szprycha.example">kontakt@szprycha.example</a>
-        </address>
+          <address><a href="mailto:kontakt@szprycha.example">kontakt@szprycha.example</a></address>
+        </div>
       </div>
       <p class="footer__legal">© 2026 Szprycha. Projekt na przedmiot Techniki WWW.</p>
     </div>

@@ -49,12 +49,11 @@
       </nav>
 
       <section class="shop-top" aria-labelledby="shop-name">
-        <figure class="image-panel">
+        <div class="image-panel">
           <img id="shop-img" src="assets/img/rower-miejski.svg" alt="" width="340" height="234">
-          <figcaption class="visually-hidden" id="shop-img-cap"></figcaption>
           <span class="ribbon ribbon--today image-panel__ribbon d-none" id="shop-today">Wolne dziś</span>
           <div class="image-panel__actions" id="shop-actions"></div>
-        </figure>
+        </div>
 
         <div class="shop-top__info">
           <h1 id="shop-name" class="product-title">Serwis</h1>
@@ -120,7 +119,7 @@
   </main>
 
   <!-- Modal rezerwacji (Bootstrap) -->
-  <div class="modal fade" id="booking-modal" tabindex="-1" aria-labelledby="booking-modal-title" aria-hidden="true">
+  <div class="modal fade" id="booking-modal" role="dialog" tabindex="-1" aria-labelledby="booking-modal-title" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <form id="booking-form" novalidate>
@@ -212,10 +211,10 @@
             <li><a href="dla-serwisow.html#faq">Częste pytania</a></li>
           </ul>
         </nav>
-        <address>
+        <div>
           <h2 class="footer__title">Kontakt</h2>
-          <a href="mailto:kontakt@szprycha.example">kontakt@szprycha.example</a>
-        </address>
+          <address><a href="mailto:kontakt@szprycha.example">kontakt@szprycha.example</a></address>
+        </div>
       </div>
       <p class="footer__legal">© 2026 Szprycha. Projekt na przedmiot Techniki WWW.</p>
     </div>
