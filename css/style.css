@@ -695,7 +695,8 @@ a:active { opacity: .68; }
 .filter-chip--static { cursor: default; }
 .filter-chip--static:hover { background: var(--canvas); }
 
-.offer-row--price { grid-template-columns: 44px minmax(160px, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr) auto auto; }
+/* kolumna ceny ma stałą minimalną szerokość, więc kolumny wierszy układają się w jednej linii */
+.offer-row--price { grid-template-columns: 44px minmax(160px, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(72px, auto) auto; }
 .offer-row__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-full); background: var(--surface-subtle); color: var(--ink); }
 .offer-row__icon svg { width: 22px; height: 22px; }
 .offer-row--price .offer-row__badges { right: 140px; }
@@ -833,7 +834,9 @@ textarea.form-control { border-radius: var(--r-lg); }
 .services-check .form-check-input:focus-visible + .form-check-label { outline: 2px solid var(--ink); outline-offset: 2px; }
 .alert-success { background: var(--positive-subtle); border: 0; border-radius: var(--r-lg); color: var(--ink); }
 
-.faq { padding-top: 64px; max-width: 880px; margin-left: 0; }
+.faq { padding-top: 64px; }
+/* węższa treść, ale sekcja zostaje w kontenerze (wyrównanie na szerokich ekranach) */
+.faq > * { max-width: 880px; }
 .accordion {
   --bs-accordion-border-color: var(--hairline);
   --bs-accordion-border-radius: var(--r-lg);
@@ -977,10 +980,11 @@ textarea.form-control { border-radius: var(--r-lg); }
 .brand-chip:hover { background: var(--surface-hover); }
 .brand-chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 .brand-chip[aria-pressed="true"] span { color: var(--footer-link-hover); }
-.auth-note { margin-top: 20px; color: var(--subtle); font-size: 14px; }
+.auth-note { margin-top: 20px; color: var(--subtle); font-size: 14px; line-height: 24px; }
+.auth-note .badge-auth { margin: 0 4px 0 0; vertical-align: 1px; }
 
 @media (min-width: 1200px) {
-  .offer-row--susp { grid-template-columns: 44px minmax(200px, 1.2fr) minmax(0, 1.6fr) minmax(0, .9fr) auto auto; }
+  .offer-row--susp { grid-template-columns: 44px minmax(200px, 1.2fr) minmax(0, 1.6fr) minmax(0, .9fr) minmax(72px, auto) auto; }
 }
 .offer-row__sub--wrap { display: block; -webkit-line-clamp: unset; }
 .susp-more { margin: 20px 0 0; font-weight: 500; }
