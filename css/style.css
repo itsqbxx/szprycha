@@ -837,6 +837,7 @@ a:active { opacity: .68; }
 .shop-facts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 24px 0; }
 .shop-facts dt { font-size: 14px; font-weight: 400; color: var(--subtle); }
 .shop-facts dd { margin: 0; font-weight: 500; color: var(--ink); }
+.shop-facts dd.is-open { color: var(--positive); }
 #shop-slot::first-letter { text-transform: uppercase; }
 .shop-top__cta { display: flex; gap: 8px; flex-wrap: wrap; }
 

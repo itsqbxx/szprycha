@@ -63,7 +63,7 @@
   /* wiersz oferty — sygnały tylko kolorem odznak */
   function row(shop, ctx) {
     const k = priceKey();
-    const open = isOpenNow(shop);
+    const status = openStatus(shop);
     const badges = [];
     if (shop.id === ctx.cheapest) badges.push(`<span class="badge-tab badge-tab--lowest">Najniższa cena</span>`);
     if (shop.id === ctx.best) badges.push(`<span class="badge-tab badge-tab--top">Najwyżej oceniany</span>`);
@@ -85,7 +85,7 @@
       </div>
       <div class="offer-row__when">
         ${today ? `<span class="ribbon ribbon--today">Wolne dziś</span>` : `<span>Termin: ${slotText(shop)}</span>`}
-        <span class="offer-row__open ${open ? "is-open" : ""}">${open ? "Otwarte teraz" : "Teraz zamknięte"}</span>
+        <span class="offer-row__open ${status.open ? "is-open" : ""}">${status.text}</span>
       </div>
       <div class="offer-row__price">
         <span class="visually-hidden">${SERVICES[k]}:</span>

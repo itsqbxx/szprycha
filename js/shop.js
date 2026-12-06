@@ -53,6 +53,9 @@
   $("#shop-phone").href = tel;
   $("#shop-call").href = tel;
   $("#shop-slot").textContent = slotText(shop);
+  const status = openStatus(shop);
+  $("#shop-open").textContent = status.text;
+  $("#shop-open").classList.toggle("is-open", status.open);
   $("#shop-count").textContent = SHOPS.length;
 
   /* cennik: wiersze z porównaniem do średniej */
