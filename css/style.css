@@ -930,16 +930,20 @@ textarea.form-control { border-radius: var(--r-lg); }
    Karta-odnośnik do amortyzacji (strona główna)
    ========================================================= */
 .promo-card {
+  position: relative; /* cała karta klikalna przez .stretched-link w tytule */
   display: flex; align-items: center; gap: 24px;
   margin-top: 48px; padding: 24px 32px;
   background: var(--surface-container); border-radius: var(--r-xl);
-  color: var(--body); text-decoration: none;
+  color: var(--body);
   transition: background-color .15s;
 }
-.promo-card:hover { background: var(--surface-subtle); color: var(--body); opacity: 1; }
+.promo-card:hover { background: var(--surface-subtle); }
 .promo-card img { width: 96px; height: auto; flex: none; }
 .promo-card__text { flex: 1; display: grid; gap: 4px; }
-.promo-card__title { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--ink); }
+.promo-card__text p { margin: 0; }
+.promo-card__title { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--ink); margin: 0; }
+.promo-card__title a { color: inherit; text-decoration: none; }
+.promo-card__title a:hover { color: inherit; opacity: 1; text-decoration: underline; }
 .promo-card .icon-btn { flex: none; }
 .promo-card:hover .icon-btn { background: var(--primary-hover); }
 
