@@ -55,6 +55,36 @@
     sortSelect.value = state.sort;
   }
 
+  /* ---- lokalizacja: tylko w pamięci tej strony, nigdzie nie wysyłana ani zapisywana ---- */
+  let here = null;
+  let hereMarker = null;
+  const geoStatus = $("#geo-status");
+
+  function locate() {
+    sortSelect.value = state.sort; /* do czasu odpowiedzi zostaje poprzednie sortowanie */
+    if (!navigator.geolocation) {
+      geoStatus.textContent = "Ta przeglądarka nie udostępnia lokalizacji. Wybierz miasto z listy.";
+      return;
+    }
+    geoStatus.textContent = "Sprawdzamy, gdzie jesteś…";
+    navigator.geolocation.getCurrentPosition((pos) => {
+      here = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      geoStatus.textContent = "Od najbliższego serwisu. Odległości w linii prostej od miejsca, w którym jesteś.";
+      state.sort = "distance";
+      sortSelect.value = "distance";
+      if (map) {
+        hereMarker?.remove();
+        hereMarker = L.circleMarker([here.lat, here.lng], { radius: 8, color: "#FFFFFF", weight: 3, fillColor: "#0B051D", fillOpacity: 1 })
+          .bindTooltip("Tu jesteś").addTo(map);
+      }
+      render();
+    }, (err) => {
+      geoStatus.textContent = err.code === err.PERMISSION_DENIED
+        ? "Bez zgody na lokalizację nie policzymy odległości. Wybierz miasto z listy albo zezwól na lokalizację w ustawieniach strony."
+        : "Nie udało się ustalić lokalizacji. Spróbuj jeszcze raz albo wybierz miasto z listy.";
+    }, { timeout: 10000, maximumAge: 300000 });
+  }
+
   /* ---- mapa ---- */
   let map = null;
   const markers = {};
@@ -95,7 +125,8 @@
     const sorters = {
       rating: (a, b) => b.rating - a.rating,
       price: (a, b) => (a.prices[k] ?? 1e9) - (b.prices[k] ?? 1e9),
-      slot: (a, b) => slotOffset(a) - slotOffset(b) || b.rating - a.rating
+      slot: (a, b) => slotOffset(a) - slotOffset(b) || b.rating - a.rating,
+      distance: (a, b) => distanceKm(here, a) - distanceKm(here, b)
     };
     return res.sort(sorters[state.sort]);
   }
@@ -118,7 +149,7 @@
         ${ratingHtml(shop)}
       </div>
       <div class="offer-row__meta">
-        <p class="offer-row__title">${shop.address}, ${shop.city}</p>
+        <p class="offer-row__title">${shop.address}, ${shop.city}${here ? ` <span class="distance">${formatKm(distanceKm(here, shop))}</span>` : ""}</p>
         ${shop.authorized.length || shop.dealer.length
           ? `<p class="offer-row__auth">${shop.authorized.map((a) => `<span class="badge-auth">${a}</span>`).join(" ")} ${shop.dealer.map((d) => `<span class="badge-dealer">Dealer ${d}</span>`).join(" ")}</p>`
           : `<p class="offer-row__sub">${services}</p>`}
@@ -180,7 +211,11 @@
     if (map) {
       Object.values(markers).forEach((m) => m.remove());
       res.forEach((s) => markers[s.id].addTo(map));
-      if (res.length) map.fitBounds(res.map((s) => [s.lat, s.lng]), { padding: [40, 40], maxZoom: 14 });
+      /* przy sortowaniu po odległości mapa pokazuje Ciebie i trzy najbliższe serwisy */
+      const points = state.sort === "distance" && here
+        ? [[here.lat, here.lng], ...res.slice(0, 3).map((s) => [s.lat, s.lng])]
+        : res.map((s) => [s.lat, s.lng]);
+      if (res.length) map.fitBounds(points, { padding: [40, 40], maxZoom: 14 });
     }
     writeUrl();
   }
@@ -207,7 +242,12 @@
   $("#f-open").addEventListener("click", () => { state.open = !state.open; render(); });
   $("#f-today").addEventListener("click", () => { state.today = !state.today; render(); });
   $("#f-auth").addEventListener("click", () => { state.auth = !state.auth; render(); });
-  sortSelect.addEventListener("change", () => { state.sort = sortSelect.value; render(); });
+  sortSelect.addEventListener("change", () => {
+    if (sortSelect.value === "distance" && !here) return locate();
+    if (sortSelect.value !== "distance") geoStatus.textContent = "";
+    state.sort = sortSelect.value;
+    render();
+  });
 
   $("#active-filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-clear]");

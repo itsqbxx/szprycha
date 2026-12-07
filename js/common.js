@@ -76,6 +76,18 @@ function slotText(shop) {
   return slotDate(shop).toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
 }
 
+/* odległość w linii prostej między dwoma punktami { lat, lng } (wzór haversine), w km */
+function distanceKm(a, b) {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+function formatKm(km) {
+  return (km < 10 ? km.toFixed(1).replace(".", ",") : Math.round(km).toLocaleString("pl-PL")) + " km";
+}
+
 /* „czwartek, 10 grudnia” z daty w formacie RRRR-MM-DD */
 function longDate(iso) {
   return new Date(`${iso}T12:00`).toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
