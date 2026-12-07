@@ -414,8 +414,9 @@
     const c = chosen();
     const time = checked("b-time");
     const when = pickedDay && time ? `${longDate(pickedDay)}, ${time}` : "";
+    const bike = Bike.get();
     $("#b-summary").innerHTML = c
-      ? `<span>${c.label}${when ? `<br><span class="text-subtle">${when}</span>` : ""}</span><strong>${formatPrice(c.price)}</strong>`
+      ? `<span>${c.label}${when ? `<br><span class="text-subtle">${when}</span>` : ""}${bike ? `<br><span class="text-subtle">Rower: ${escapeHtml(Bike.label(bike))}</span>` : ""}</span><strong>${formatPrice(c.price)}</strong>`
       : `<span class="text-subtle">Wybierz naprawę, a pokażemy cenę z cennika serwisu.</span>`;
   }
 
@@ -452,7 +453,7 @@
       return;
     }
     const c = chosen();
-    const visit = Visits.add({ shop: shop.id, service: c.label, keys: c.keys, price: c.price, date: pickedDay, time });
+    const visit = Visits.add({ shop: shop.id, service: c.label, keys: c.keys, price: c.price, date: pickedDay, time, bike: Bike.label() || undefined });
     const ics = $("#booking-ics"); /* „Dodaj do kalendarza” w powiadomieniu dotyczy tej wizyty */
     ics.dataset.icsVisit = visit.id;
     ics.textContent = "Dodaj do kalendarza";
@@ -463,6 +464,18 @@
     form.reset();
     form.classList.remove("was-validated");
     refreshWhen();
+  });
+
+  /* ---- Mój rower: czy ten serwis go zna (dealer marki, amortyzacja, specjalizacja) ---- */
+  function renderBikeFit() {
+    const el = $("#bike-fit");
+    el.hidden = !Bike.fits(shop);
+    el.innerHTML = el.hidden ? "" : `<span class="badge-tab badge-tab--match">Pasuje do Twojego roweru</span><span>${escapeHtml(capitalize(Bike.match(shop).join(", ")))}</span>`;
+  }
+  renderBikeFit();
+  document.addEventListener("szprycha:bike", () => {
+    renderBikeFit();
+    summary();
   });
 
   /* ---- Twoja opinia: zapis w tej przeglądarce, zwykle po konkretnej wizycie ---- */
