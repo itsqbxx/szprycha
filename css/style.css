@@ -927,7 +927,7 @@ a:active { opacity: .68; }
 .is-due { color: var(--negative); font-weight: 500; }
 .bike-intro { margin: 0 0 16px; font-size: 14px; line-height: 20px; color: var(--subtle); }
 .badge-tab--match { background: var(--ink); color: var(--on-primary); }
-.bike-fit { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+.bike-fit { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: -8px 0 24px; font-size: 14px; line-height: 20px; color: var(--ink); }
 .bike-fit[hidden] { display: none; }
 .filter-chip--add::before { content: "+"; font-size: 18px; font-weight: 400; }
 .calc-bike { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 20px; color: var(--ink); max-width: none; }
