@@ -252,8 +252,6 @@
   /* ---- rezerwacja ---- */
   const form = $("#booking-form");
   const serviceSel = $("#b-service");
-  const dateInput = $("#b-date");
-  const timeSel = $("#b-time");
   const modalEl = $("#booking-modal");
   const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -309,85 +307,159 @@
     modal.show(b);
   });
 
-  /* zakres dat: od najbliższego wolnego dnia do 60 dni naprzód */
-  const first = slotDate(shop);
-  const last = new Date();
-  last.setDate(last.getDate() + 60);
-  dateInput.min = iso(first);
-  dateInput.max = iso(last);
-  dateInput.value = iso(first);
+  /* ---- termin: kalendarz dwóch tygodni i wolne godziny wybranego dnia ---- */
+  const dayCells = $("#b-days");
+  const timeCells = $("#b-times");
+  const noon = (d) => { const x = new Date(d); x.setHours(12, 0, 0, 0); return x; };
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const todayIso = () => iso(new Date());
+  const firstFree = iso(slotDate(shop));
+  const monday = addDays(noon(new Date()), -((new Date().getDay() + 6) % 7)); /* kalendarz zaczyna się w poniedziałek */
+  const lastDay = iso(addDays(noon(new Date()), 60)); /* rezerwacje do 60 dni naprzód */
+  const checked = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || "";
+  let page = 0;
+  let pickedDay = firstFree;
 
-  /* wolne godziny: dziś tylko późniejsze niż za godzinę, bez godzin już zarezerwowanych w tej przeglądarce */
-  function hoursFor(day) {
+  /* zajętość godzin: pseudolosowa, ale zawsze taka sama dla serwisu i dnia (skrót FNV-1a) */
+  const hash = (text) => {
+    let h = 2166136261;
+    for (const c of text) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  };
+  const busy = 25 + Math.round((shop.rating - 3.9) * 30); /* lepiej oceniane serwisy mają mniej wolnych godzin */
+
+  /* godziny dnia: wolne, zajęte i Twoje wizyty; dziś tylko późniejsze niż za godzinę */
+  function slotsFor(day) {
     const range = shop.hours[new Date(`${day}T12:00`).getDay()];
-    if (!range) return [];
-    const from = day === iso(new Date()) ? Math.max(range[0], new Date().getHours() + 1) : range[0];
-    const taken = Visits.upcoming().filter((v) => v.shop === shop.id && v.date === day).map((v) => v.time);
-    const free = [];
-    for (let h = from; h < range[1]; h++) if (!taken.includes(`${h}:00`)) free.push(`${h}:00`);
-    return free;
+    if (!range) return null;
+    const from = day === todayIso() ? Math.max(range[0], new Date().getHours() + 1) : range[0];
+    const mine = Visits.upcoming().filter((v) => v.shop === shop.id && v.date === day).map((v) => v.time);
+    const slots = [];
+    for (let h = from; h < range[1]; h++) {
+      const t = `${h}:00`;
+      const state = mine.includes(t) ? "mine" : day < firstFree || hash(`${shop.id}|${day}|${h}`) % 100 < busy ? "taken" : "free";
+      slots.push({ t, state });
+    }
+    /* od najbliższego wolnego dnia zostaje choć jedna wolna godzina — zgodnie z „Najbliższy termin” */
+    if (day >= firstFree && !slots.some((x) => x.state === "free")) {
+      const lastTaken = [...slots].reverse().find((x) => x.state === "taken");
+      if (lastTaken) lastTaken.state = "free";
+    }
+    return slots;
   }
 
-  /* komunikat mówi, co konkretnie jest nie tak z dniem */
-  function dateProblem() {
-    const day = dateInput.value;
-    if (!day) return "Wybierz dzień wizyty.";
-    if (day < dateInput.min) return `Najbliższy wolny termin to ${slotText(shop)}. Wybierz ten dzień albo późniejszy.`;
-    if (day > dateInput.max) return "Rezerwujemy do 60 dni naprzód. Wybierz wcześniejszy dzień.";
-    if (!shop.hours[new Date(`${day}T12:00`).getDay()]) return "W ten dzień serwis jest zamknięty. Wybierz inny dzień.";
-    if (!hoursFor(day).length) return "W ten dzień nie ma już wolnych godzin. Wybierz inny dzień.";
+  function dayInfo(day) {
+    if (day < todayIso()) return { state: "past", text: "termin minął" };
+    if (day > lastDay) return { state: "far", text: "poza zakresem rezerwacji" };
+    const slots = slotsFor(day);
+    if (!slots) return { state: "closed", text: "serwis nieczynny" };
+    const free = slots.filter((x) => x.state === "free").length;
+    return free
+      ? { state: "free", text: `${free} ${plural(free, "wolna godzina", "wolne godziny", "wolnych godzin")}` }
+      : { state: "full", text: "brak wolnych godzin" };
+  }
+
+  /* „7–20 grudnia” albo „28 grudnia – 10 stycznia 2027” */
+  const dayMonth = (d) => d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" });
+  function rangeText(a, b) {
+    const year = b.getFullYear() !== new Date().getFullYear() ? ` ${b.getFullYear()}` : "";
+    return a.getMonth() === b.getMonth() ? `${a.getDate()}–${dayMonth(b)}${year}` : `${dayMonth(a)} – ${dayMonth(b)}${year}`;
+  }
+
+  function renderDays() {
+    const start = addDays(monday, page * 14);
+    const days = Array.from({ length: 14 }, (_, i) => addDays(start, i));
+    $("#b-range").textContent = rangeText(days[0], days[13]);
+    $("#b-prev").disabled = page === 0;
+    $("#b-next").disabled = iso(days[13]) >= lastDay;
+    dayCells.innerHTML = days.map((d) => {
+      const day = iso(d);
+      const info = dayInfo(day);
+      const off = info.state !== "free";
+      const today = day === todayIso();
+      return `<input type="radio" class="slot-input" name="b-day" id="day-${day}" value="${day}"${off ? " disabled" : ""}${day === pickedDay && !off ? " checked" : ""}>
+        <label class="slot-day slot-day--${info.state}${today ? " is-today" : ""}" for="day-${day}"><span aria-hidden="true">${d.getDate()}</span><span class="visually-hidden">${DAYS[d.getDay()]}, ${dayMonth(d)}${today ? " (dziś)" : ""}: ${info.text}</span></label>`;
+    }).join("");
+  }
+
+  function renderTimes() {
+    const keep = checked("b-time");
+    const slots = (pickedDay && slotsFor(pickedDay)) || [];
+    $("#b-times-legend").textContent = pickedDay ? `Godzina: ${longDate(pickedDay)}` : "Godzina";
+    timeCells.innerHTML = slots.length
+      ? slots.map((x) => {
+          const id = `time-${x.t.replace(":", "")}`;
+          const off = x.state !== "free";
+          const note = x.state === "mine" ? ", Twoja wizyta" : x.state === "taken" ? ", zajęte" : "";
+          return `<input type="radio" class="slot-input" name="b-time" id="${id}" value="${x.t}" required${off ? " disabled" : ""}${x.t === keep && !off ? " checked" : ""}>
+            <label class="slot-time slot-time--${x.state}" for="${id}">${x.t}${note ? `<span class="visually-hidden">${note}</span>` : ""}</label>`;
+        }).join("")
+      : `<p class="slot-times__empty">Wybierz w kalendarzu dzień z wolnymi godzinami.</p>`;
+  }
+
+  /* pierwszy dzień z wolną godziną (od dziś) i strona kalendarza, na której leży */
+  function firstFreeDay() {
+    for (let d = noon(new Date()); iso(d) <= lastDay; d = addDays(d, 1)) if (dayInfo(iso(d)).state === "free") return iso(d);
     return "";
   }
-
-  function fillHours() {
-    const keep = timeSel.value;
-    timeSel.length = 1;
-    const problem = dateProblem();
-    dateInput.setCustomValidity(problem);
-    $("#b-date-error").textContent = problem || "Wybierz dzień wizyty.";
-    if (!problem) hoursFor(dateInput.value).forEach((t) => timeSel.add(new Option(t, t)));
-    if ([...timeSel.options].some((o) => o.value === keep)) timeSel.value = keep;
+  function refreshWhen() {
+    if (!pickedDay || dayInfo(pickedDay).state !== "free") pickedDay = firstFreeDay();
+    if (pickedDay) page = Math.max(0, Math.floor((noon(`${pickedDay}T12:00`) - monday) / (14 * 864e5)));
+    renderDays();
+    renderTimes();
     summary();
   }
 
   function summary() {
     const c = chosen();
-    const when = dateInput.validity.valid && timeSel.value ? `${longDate(dateInput.value)}, ${timeSel.value}` : "";
+    const time = checked("b-time");
+    const when = pickedDay && time ? `${longDate(pickedDay)}, ${time}` : "";
     $("#b-summary").innerHTML = c
       ? `<span>${c.label}${when ? `<br><span class="text-subtle">${when}</span>` : ""}</span><strong>${formatPrice(c.price)}</strong>`
       : `<span class="text-subtle">Wybierz naprawę, a pokażemy cenę z cennika serwisu.</span>`;
   }
 
-  dateInput.addEventListener("change", fillHours);
+  dayCells.addEventListener("change", (e) => {
+    pickedDay = e.target.value;
+    renderTimes();
+    summary();
+  });
+  timeCells.addEventListener("change", () => {
+    $("#b-when-time").classList.remove("is-invalid");
+    summary();
+  });
+  $("#b-prev").addEventListener("click", () => { page = Math.max(0, page - 1); renderDays(); });
+  $("#b-next").addEventListener("click", () => { page += 1; renderDays(); });
   serviceSel.addEventListener("change", summary);
-  timeSel.addEventListener("change", summary);
-  /* godziny liczone od nowa przy każdym otwarciu — czas płynie, wizyty mogły się zmienić;
+  /* wolne godziny liczone od nowa przy każdym otwarciu — czas płynie, wizyty mogły się zmienić;
      „Zarezerwuj wizytę” bez wybranej naprawy podpowiada kosztorys */
   modalEl.addEventListener("show.bs.modal", () => {
     if (!serviceSel.value && quoteGroup.isConnected) serviceSel.value = "quote";
-    fillHours();
+    refreshWhen();
   });
-  fillHours();
+  refreshWhen();
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    fillHours();
+    renderTimes(); /* wybrana godzina mogła właśnie minąć */
+    const time = checked("b-time");
+    const whenOk = Boolean(pickedDay && time);
+    $("#b-when-time").classList.toggle("is-invalid", !whenOk);
     form.classList.add("was-validated");
-    if (!form.checkValidity()) {
-      form.querySelector("input:invalid, select:invalid, textarea:invalid").focus();
+    if (!form.checkValidity() || !whenOk) {
+      (form.querySelector("input:invalid, select:invalid, textarea:invalid") || $("#b-next")).focus();
+      summary();
       return;
     }
     const c = chosen();
-    const visit = { shop: shop.id, service: c.label, keys: c.keys, price: c.price, date: dateInput.value, time: timeSel.value };
-    Visits.add(visit);
+    const visit = Visits.add({ shop: shop.id, service: c.label, keys: c.keys, price: c.price, date: pickedDay, time });
     $("#booking-toast-body").textContent =
       `${c.label} w ${shop.name}: ${longDate(visit.date)}, ${visit.time}. Potwierdzenie przyjdzie SMS-em.`;
     modal.hide();
     bootstrap.Toast.getOrCreateInstance($("#booking-toast")).show();
     form.reset();
     form.classList.remove("was-validated");
-    dateInput.value = iso(first);
-    fillHours();
+    refreshWhen();
   });
 
   /* ---- kosztorys ze strony głównej: ceny wybranych napraw w tym serwisie i suma ---- */
@@ -407,6 +479,7 @@
         ? `<span class="badge-tab badge-tab--lowest">Najtaniej</span> spośród ${others.length + 1} serwisów, które zrobią wszystkie naprawy`
         : `W innych serwisach od ${formatPrice(Math.min(...others))}`;
     }
+    quoteBox.setAttribute("aria-labelledby", "quote-title"); /* nagłówek powstaje razem z treścią ramki */
     quoteBox.innerHTML = `
       <div class="quote-box__head">
         <h3 id="quote-title">Twój kosztorys</h3>

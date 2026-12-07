@@ -226,7 +226,11 @@ const Visits = {
     const now = Date.now();
     return this.all().filter((v) => visitTime(v) > now).sort((a, b) => visitTime(a) - visitTime(b));
   },
-  add(visit) { this.save([...this.upcoming(), { id: String(Date.now()), ...visit }]); },
+  add(visit) {
+    const saved = { id: String(Date.now()), ...visit };
+    this.save([...this.upcoming(), saved]);
+    return saved;
+  },
   cancel(id) { this.save(this.upcoming().filter((v) => v.id !== id)); },
   save(list) { localStorage.setItem(this.key, JSON.stringify(list)); Saved.refresh(); }
 };

@@ -1133,6 +1133,38 @@ textarea.form-control { border-radius: var(--r-lg); }
 .alert-success { background: var(--positive-subtle); border: 0; border-radius: var(--r-lg); color: var(--ink); }
 
 
+/* termin wizyty: kalendarz dwóch tygodni i godziny jako pigułki (ukryte radio + :checked + sąsiad) */
+.icon-btn--outline { box-shadow: inset 0 0 0 1px var(--hairline); }
+.icon-btn:disabled { opacity: .35; pointer-events: none; }
+.slot-cal__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.slot-cal__range { margin: 0; font-weight: 500; color: var(--ink); text-align: center; }
+.slot-cal__week, .slot-cal__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.slot-cal__week { margin-bottom: 4px; font-size: 12px; line-height: 16px; color: var(--subtle); text-align: center; }
+.slot-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.slot-day, .slot-time {
+  position: relative; display: grid; place-items: center;
+  border: 1px solid var(--hairline); border-radius: var(--r-full);
+  font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink);
+  cursor: pointer; transition: background-color .15s, color .15s, border-color .15s;
+}
+.slot-day { height: 44px; }
+.slot-day:hover, .slot-time:hover { background: var(--surface-hover); }
+/* pseudoelement: kropka pod dzisiejszą datą */
+.slot-day.is-today::after { content: ""; position: absolute; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+/* dni bez wolnych godzin: bez obwódki, przekreślone, nieklikalne */
+.slot-day--past, .slot-day--closed, .slot-day--far, .slot-day--full { border-color: transparent; color: var(--placeholder); cursor: default; }
+.slot-day--past:hover, .slot-day--closed:hover, .slot-day--far:hover, .slot-day--full:hover { background: none; }
+.slot-day--full, .slot-day--closed { text-decoration: line-through; }
+.slot-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.slot-time { height: 40px; }
+.slot-time--taken, .slot-time--mine { border-style: dashed; color: var(--placeholder); text-decoration: line-through; cursor: default; }
+.slot-time--taken:hover, .slot-time--mine:hover { background: none; }
+.slot-input:checked + .slot-day, .slot-input:checked + .slot-time { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.slot-input:checked + .slot-time::before { content: "✓\00a0"; }
+.slot-input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.slot-times__empty { margin: 0; font-size: 14px; line-height: 20px; color: var(--subtle); }
+.slot-picker.is-invalid .invalid-feedback { display: block; }
+
 /* podsumowanie rezerwacji: co, kiedy, ile */
 .booking-summary {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
