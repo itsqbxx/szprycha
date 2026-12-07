@@ -315,7 +315,7 @@ a:active { opacity: .68; }
 /* szara pigułka wyszukiwania na podstronach (strona główna ma wyszukiwarkę w hero) */
 .search-header {
   display: none; align-items: center; gap: 8px;
-  width: 300px; height: 44px; padding: 0 16px; margin-left: auto;
+  flex: 0 1 300px; min-width: 220px; height: 44px; padding: 0 16px; margin-left: auto;
   background: var(--surface-subtle); border-radius: var(--r-full);
   transition: background-color .15s, box-shadow .15s;
 }
@@ -327,14 +327,14 @@ a:active { opacity: .68; }
 .search-header input::placeholder { color: var(--placeholder); }
 .search-header input:focus-visible { outline: none; }
 
-/* pole mieści się obok pięciu linków menu dopiero od ok. 1360 px;
+/* pole mieści się obok sześciu linków menu od ok. 1360 px (tuż nad progiem zwęża się do 220 px);
    węższe ekrany szukają w hero strony głównej albo w rozwiniętym menu */
 @media (min-width: 1360px) {
   .search-header { display: flex; }
   .search-header + .btn { margin-left: 8px; }
 }
 
-/* poniżej 1200 px pięć linków menu nie mieści się w jednym wierszu — menu zwija się pod hamburgera */
+/* poniżej 1200 px sześć linków menu nie mieści się w jednym wierszu — menu zwija się pod hamburgera */
 @media (max-width: 1199.98px) {
   /* hamburger po lewej, logo na środku, serduszko (dok) po prawej */
   .site-header .navbar { min-height: 56px; display: grid; grid-template-columns: 44px 1fr 44px; }
