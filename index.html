@@ -45,7 +45,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/style.css?v=45">
+  <link rel="stylesheet" href="css/style.css?v=46">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -164,6 +164,17 @@
       </div>
     </section>
 
+    <section class="container-wide carousel-section" id="recent" aria-labelledby="recent-title" hidden>
+      <div class="section-intro">
+        <div>
+          <p class="section-intro__line">Zapamiętane w tej przeglądarce</p>
+          <h2 id="recent-title">Ostatnio oglądane</h2>
+        </div>
+        <button type="button" class="btn btn-secondary-ink" id="recent-clear">Wyczyść<span class="visually-hidden"> ostatnio oglądane</span></button>
+      </div>
+      <ul class="card-carousel" id="recent-list"></ul>
+    </section>
+
     <section class="container-wide" aria-labelledby="promo-title">
       <div class="promo-card">
         <img src="assets/img/amortyzator.svg?v=10" alt="" width="96" height="120">
@@ -179,7 +190,7 @@
       <div class="section-intro">
         <div>
           <p class="section-intro__line">Według ocen rowerzystów z ostatnich 12 miesięcy</p>
-          <h2 id="top-title">Najlepiej oceniane serwisy</h2>
+          <h2 id="top-title" tabindex="-1">Najlepiej oceniane serwisy</h2>
         </div>
         <div class="carousel-arrows">
           <button type="button" class="icon-btn carousel-arrow" data-dir="-1" aria-label="Poprzednie serwisy">
@@ -274,6 +285,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script src="js/data.js?v=25"></script>
   <script src="js/common.js?v=36"></script>
-  <script src="js/home.js?v=32"></script>
+  <script src="js/home.js?v=33"></script>
 </body>
 </html>

@@ -1019,6 +1019,8 @@ a:active { opacity: .68; }
 .suggest__label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); }
 .suggest__sub { font-size: 12px; line-height: 16px; color: var(--subtle); }
 
+#top-title:focus { outline: none; }
+
 /* Mój rower: sekcja w panelu, odznaka i linia dopasowania */
 .bike-box__name { margin: 0; font-weight: 500; color: var(--ink); }
 .bike-box__next { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; line-height: 20px; }

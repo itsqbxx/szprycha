@@ -369,6 +369,31 @@
     b.addEventListener("click", () => carousel.scrollBy({ left: Number(b.dataset.dir) * carousel.clientWidth * 0.8, behavior: "smooth" }))
   );
 
+  /* ---- ostatnio oglądane: karty serwisów otwierane w tej przeglądarce ---- */
+  function renderRecent() {
+    const ids = Recent.get();
+    $("#recent").hidden = !ids.length;
+    $("#recent-list").innerHTML = ids.map((id) => productCard(SHOPS.find((s) => s.id === id))).join("");
+  }
+  $("#recent-clear").addEventListener("click", () => {
+    Recent.clear();
+    renderRecent();
+    $("#top-title").focus(); /* sekcja znika — fokus przechodzi do następnej */
+  });
+  renderRecent();
+
+  /* ---- podpowiedzi w wyszukiwarce: serwis otwiera kartę, reszta ustawia filtr i szuka ---- */
+  Suggest.attach(queryInput, (it) => {
+    if (it.shop) {
+      location.href = Suggest.href(it);
+      return;
+    }
+    queryInput.value = it.q || "";
+    if (it.city) citySelect.value = it.city;
+    if (it.service) serviceSelect.value = it.service;
+    $("#search-form").requestSubmit();
+  });
+
   /* ---- tabela cen ---- */
   const tbody = document.querySelector("#price-table tbody");
   const maxAll = Math.max(...SHOPS.flatMap((s) => Object.values(s.prices)));
