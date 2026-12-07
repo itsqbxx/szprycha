@@ -163,8 +163,76 @@ const SHOPS = [
   }
 ];
 
-const REVIEWS = [
-  { author: "Marta K.", rating: 5, date: "2026-11-12", text: "Zostawiłam rower rano, po południu był gotowy. Cena dokładnie taka jak w cenniku." },
-  { author: "Paweł", rating: 4, date: "2026-10-28", text: "Porządnie wyregulowane przerzutki. Trochę trzeba było poczekać na odbiór." },
-  { author: "Ola S.", rating: 5, date: "2026-10-03", text: "Mechanik wytłumaczył, co było nie tak z hamulcami i co mogę zrobić sama." }
-];
+/* opinie: po trzy najnowsze na serwis (dane przykładowe) */
+const REVIEWS = {
+  "dynamo-praga": [
+    { author: "Kuba W.", rating: 5, date: "2026-11-28", text: "Przyjechałem z pękniętą szprychą w ostrym kole. Wymienili ją i wycentrowali koło od ręki, zanim skończyłem kawę obok." },
+    { author: "Agnieszka", rating: 5, date: "2026-11-02", text: "Rower miejski po trzech latach bez przeglądu. Wycenili wszystko przed naprawą i przy odbiorze nie było żadnej dopłaty." },
+    { author: "Tomasz R.", rating: 4, date: "2026-10-15", text: "Hamulce działają jak nowe. W sobotę długa kolejka, lepiej przyjść w tygodniu." }
+  ],
+  "szybka-zebatka": [
+    { author: "Michał P.", rating: 5, date: "2026-11-20", text: "Bikefitting przed sezonem na trenażerze. Po zmianie wysokości siodła przestały mnie boleć kolana." },
+    { author: "Ewa D.", rating: 4, date: "2026-10-30", text: "Serwis 50 h widelca Fox zrobiony w dwa dni. Szkoda tylko, że nikt nie zadzwonił, kiedy rower był gotowy." },
+    { author: "Grzegorz", rating: 4, date: "2026-09-18", text: "Koła po centrowaniu na stojaku są idealnie proste. Drożej niż w osiedlowym serwisie, ale widać różnicę." }
+  ],
+  "volt-rower": [
+    { author: "Barbara N.", rating: 5, date: "2026-11-25", text: "Silnik Bosch zgłaszał błąd czujnika prędkości. Diagnostyka i aktualizacja oprogramowania zajęły godzinę." },
+    { author: "Krzysztof", rating: 4, date: "2026-11-06", text: "Znają się na rowerach elektrycznych, ale na zastępczą baterię czekałem dwa tygodnie." },
+    { author: "Joanna L.", rating: 3, date: "2026-10-11", text: "Sama naprawa w porządku, tylko termin przesuwał się dwa razy. Warto dzwonić i dopytywać." }
+  ],
+  "kazimierz-cycles": [
+    { author: "Piotr Z.", rating: 5, date: "2026-11-30", text: "Na termin czekałem tydzień, ale rower wrócił lepszy niż z salonu. Każda śruba dokręcona momentem z instrukcji." },
+    { author: "Natalia", rating: 5, date: "2026-11-14", text: "Pełny serwis amortyzatora RockShox. Dostałam zdjęcia zużytych uszczelek i krótkie wyjaśnienie, co wymienili." },
+    { author: "Adam K.", rating: 5, date: "2026-10-22", text: "Ustawili napęd SRAM tak, że wreszcie nic nie przeskakuje na najmniejszej zębatce." }
+  ],
+  "wawelski-trybik": [
+    { author: "Magda", rating: 5, date: "2026-11-26", text: "Złapałam gumę na bulwarach. Po kwadransie jechałam dalej na nowej dętce." },
+    { author: "Łukasz B.", rating: 4, date: "2026-11-08", text: "Przegląd w dniu zgłoszenia, tak jak obiecali. Przy odbiorze było trochę zamieszania z kolejnością rowerów." },
+    { author: "Irena", rating: 3, date: "2026-10-05", text: "Szybko i tanio, ale tylny hamulec trzeba było potem dociągnąć jeszcze raz." }
+  ],
+  "odra-bike": [
+    { author: "Karolina M.", rating: 5, date: "2026-11-22", text: "Serwisują rowery całej naszej rodziny, łącznie z cargo, w którym wozimy dzieci. Zawsze cierpliwie tłumaczą, co zrobili." },
+    { author: "Robert", rating: 5, date: "2026-10-31", text: "Trekkingowa Merida po przeglądzie jeździ cicho. Wymienili tylko to, co faktycznie było zużyte." },
+    { author: "Hanna W.", rating: 4, date: "2026-10-09", text: "Rowerek córki gotowy na drugi dzień. Miejsca parkingowe pod serwisem często zajęte." }
+  ],
+  "krasnal-mtb": [
+    { author: "Bartek S.", rating: 5, date: "2026-11-27", text: "Serwis 200 h widelca Fox 36 i odpowietrzenie hamulców. Na zjazdach w Sudetach rower pracuje jak nowy." },
+    { author: "Ania G.", rating: 5, date: "2026-11-10", text: "Ustawili zawieszenie pod moją wagę i zabrali mnie na krótką jazdę testową. Pierwszy raz rozumiem, do czego służy SAG." },
+    { author: "Marcin", rating: 4, date: "2026-10-19", text: "Bardzo dobra robota przy przejściu na tubeless. Najbliższy wolny termin był dopiero za cztery dni." }
+  ],
+  "koziolek": [
+    { author: "Jacek F.", rating: 5, date: "2026-11-24", text: "Część do napędu mieli na półce, więc rower był gotowy tego samego dnia." },
+    { author: "Dorota", rating: 4, date: "2026-11-03", text: "Diagnostyka Boscha sprawna i dokładna. W poniedziałek rano spora kolejka przy ladzie." },
+    { author: "Wojtek T.", rating: 4, date: "2026-10-14", text: "Serwis amortyzatora SR Suntour w rozsądnej cenie. Przy odbiorze rama była trochę ubrudzona smarem." }
+  ],
+  "jezyce-pedal": [
+    { author: "Zuza", rating: 5, date: "2026-11-19", text: "Wymieniłam łańcuch sama przy stanowisku, a mechanik pokazał mi, jak sprawdzić jego zużycie." },
+    { author: "Kamil", rating: 4, date: "2026-10-27", text: "Dobra atmosfera i uczciwe ceny. Godziny otwarcia krótkie, trzeba się do nich dopasować." },
+    { author: "Paulina R.", rating: 3, date: "2026-10-01", text: "Przegląd zrobiony porządnie, ale na rower czekałam dłużej, niż mówili przy przyjęciu." }
+  ],
+  "baltyk-cycle": [
+    { author: "Sebastian", rating: 5, date: "2026-11-21", text: "Po sezonie nad morzem napęd był rudy od soli. Wyczyścili go, wymienili łańcuch i przerzutki znowu pracują cicho." },
+    { author: "Monika J.", rating: 5, date: "2026-11-05", text: "Przegląd przed zimą w dobrej cenie. Doradzili, jak dbać o rower, który stoi na balkonie." },
+    { author: "Artur", rating: 4, date: "2026-10-16", text: "Szybki serwis widelca RockShox. Na odbiór trzeba było poczekać do popołudnia." }
+  ],
+  "stocznia-velo": [
+    { author: "Igor", rating: 5, date: "2026-11-23", text: "Pospawali pękniętą stalową ramę, której nikt inny nie chciał ruszyć. Malowanie proszkowe wyszło równo." },
+    { author: "Klaudia", rating: 3, date: "2026-10-29", text: "Zwykły przegląd trwał prawie tydzień. Widać, że wolą projekty custom niż drobne naprawy." },
+    { author: "Filip N.", rating: 2, date: "2026-10-07", text: "Na wymianę dętki czekałem dwa dni, bo wszyscy byli zajęci malowaniem ram. Do drobnych napraw wybrałbym inny serwis." }
+  ]
+};
+
+/* liczba ocen od 5 do 1 gwiazdki: suma to liczba opinii, średnia daje ocenę serwisu */
+const STAR_COUNTS = {
+  "dynamo-praga": [186, 20, 4, 2, 2],
+  "szybka-zebatka": [72, 14, 5, 3, 4],
+  "volt-rower": [34, 11, 5, 3, 4],
+  "kazimierz-cycles": [304, 22, 3, 1, 1],
+  "wawelski-trybik": [49, 13, 6, 4, 4],
+  "odra-bike": [111, 17, 6, 4, 4],
+  "krasnal-mtb": [73, 8, 3, 2, 2],
+  "koziolek": [82, 19, 8, 5, 5],
+  "jezyce-pedal": [18, 9, 3, 2, 2],
+  "baltyk-cycle": [130, 21, 7, 4, 5],
+  "stocznia-velo": [19, 10, 5, 3, 4]
+};
