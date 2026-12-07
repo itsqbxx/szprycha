@@ -436,6 +436,10 @@
      „Zarezerwuj wizytę” bez wybranej naprawy podpowiada kosztorys */
   modalEl.addEventListener("show.bs.modal", () => {
     if (!serviceSel.value && quoteGroup.isConnected) serviceSel.value = "quote";
+    /* opis objawów z diagnozy trafia do pola dla mechanika (tylko gdy pole jest puste) */
+    const note = $("#b-note");
+    const described = sessionStorage.getItem("szprycha-opis");
+    if (!note.value && described) note.value = described;
     refreshWhen();
   });
   refreshWhen();
