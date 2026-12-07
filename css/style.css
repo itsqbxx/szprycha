@@ -1098,6 +1098,38 @@ a:active { opacity: .68; }
   .diag-section { padding-top: 40px; }
 }
 
+/* ruch w czacie: wiadomość wjeżdża, odpowiedź pojawia się słowo po słowie, potem karty;
+   koło w awatarze kręci się i kropki skaczą, kiedy mechanik „pisze” */
+.msg { animation: msg-in .34s cubic-bezier(.2, .8, .2, 1) both; }
+.msg--bot { transform-origin: 0 0; }
+.msg--user { transform-origin: 100% 100%; }
+.w { animation: word-in .4s ease-out both; animation-delay: var(--d, 0ms); }
+.rise { animation: rise .42s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
+.typing span { animation: typing 1.2s ease-in-out infinite; }
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+.chat.is-busy .chat-avatar svg, .msg--typing .msg__avatar svg { animation: wheel-spin 1.2s linear infinite; }
+.chat.is-busy .chat__dot { animation: dot-blink 1s ease-in-out infinite; }
+.chat-btn--mic[aria-pressed="true"] { animation: mic-ring 1.4s ease-out infinite; }
+.chat-quick .filter-chip { transition: background-color .15s, transform .15s; }
+.chat-quick .filter-chip:hover { transform: translateY(-1px); }
+/* odtworzona rozmowa (po powrocie na stronę) bez animacji */
+.msg--still, .msg--still * { animation: none !important; }
+
+@keyframes msg-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes word-in { from { opacity: 0; filter: blur(4px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes typing { 0%, 60%, 100% { transform: none; opacity: .35; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes wheel-spin { to { transform: rotate(360deg); } }
+@keyframes dot-blink { 50% { opacity: .3; } }
+@keyframes mic-ring { from { box-shadow: 0 0 0 0 rgba(174, 29, 29, .45); } to { box-shadow: 0 0 0 12px rgba(174, 29, 29, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .msg, .w, .rise, .typing span, .chat-btn--mic[aria-pressed="true"],
+  .chat.is-busy .chat-avatar svg, .msg--typing .msg__avatar svg, .chat.is-busy .chat__dot { animation: none; }
+  .chat-quick .filter-chip:hover { transform: none; }
+}
+
 /* podpowiedzi wyszukiwania (combobox): lista pod polem, aktywna pozycja na szarym tle */
 .search-hero, .search-header { position: relative; }
 .suggest {
