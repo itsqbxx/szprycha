@@ -947,7 +947,7 @@ a:active { opacity: .68; }
 .map--mini { height: 360px; }
 
 .reviews-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 12px; align-items: start; }
-.reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 
 /* podsumowanie ocen: średnia i lista pasków (jeden kolor — atrament, tor o krok jaśniejszy) */
 .rating-summary { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 20px; }
