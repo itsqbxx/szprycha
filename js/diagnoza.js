@@ -351,7 +351,8 @@ Zasady:
       res = await fetch(AI_PROXY || AI_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(AI_PROXY ? {} : { Authorization: `Bearer ${key}` }) },
-        body: JSON.stringify(body),
+        /* serwer pośredniczący sam buduje polecenie dla modelu — dostaje tylko opis i rower */
+        body: JSON.stringify(AI_PROXY ? { opis: description, rower: bike ? Bike.label(bike) : "" } : body),
         signal: ctrl.signal
       });
     } catch (e) {
