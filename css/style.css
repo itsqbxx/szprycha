@@ -25,6 +25,7 @@
    18. Autoryzacje i dealerstwo
    19. Amortyzacja: karta na stronie głównej, porównanie, marki
    20. Ograniczony ruch
+   21. Druk
 
    Media queries stoją przy swoich komponentach, od najszerszego
    progu do najwęższego: 1199.98 / 991.98 / 767.98 / 575.98 px
@@ -1255,4 +1256,31 @@ textarea.form-control { border-radius: var(--r-lg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
   html { scroll-behavior: auto; }
+}
+
+
+/* =========================================================
+   21. Druk: sama treść — cennik, godziny, adres, opinie
+   ========================================================= */
+@media print {
+  .site-header, .site-footer, .saved-dock, .offcanvas, .modal, .toast-container, .skip-link,
+  .image-panel__actions, .shop-top__cta, .offer-row__book, .save-btn, .tabs, .map, .map-panel,
+  .rail, .search-hero, .filter-row, .geo-status, .carousel-section, .carousel-arrows, .noscript-note { display: none !important; }
+
+  body { background: #fff; color: #000; font-size: 11pt; }
+  a { color: #000; text-decoration: none; }
+  .hero-band { background: none; color: #000; padding: 0; border-radius: 0; }
+  .hero-band *, .hero-band--split .hero-band__copy p { color: #000 !important; opacity: 1; }
+  .offers-band, .tab-content.offers-band { background: none; padding: 0; }
+
+  /* wszystkie zakładki karty serwisu jedna pod drugą, z nagłówkami */
+  .tab-content > .tab-pane { display: block !important; opacity: 1 !important; }
+  .tab-pane > h2.visually-hidden {
+    position: static !important; width: auto !important; height: auto !important;
+    margin: 24px 0 8px !important; overflow: visible !important; clip: auto !important; white-space: normal !important;
+  }
+  #panel-amort:has(#amort-list:empty) { display: none !important; }
+
+  .offer-row, .review, .rating-summary, .hours-card { break-inside: avoid; box-shadow: none; border-color: #999; }
+  h1, h2, h3 { break-after: avoid; }
 }
