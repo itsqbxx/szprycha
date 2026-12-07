@@ -186,6 +186,30 @@ function shopIcon(L) {
 }
 
 /* =========================================================
+   Kosztorys: kilka napraw naraz, zapamiętany między stronami
+   (strona główna -> karta serwisu -> okno porównania)
+   ========================================================= */
+const Quote = {
+  key: "szprycha-kosztorys",
+  /* klucze usług w stałej kolejności cennika; kosztorys to co najmniej dwie naprawy */
+  get() {
+    try {
+      const keys = JSON.parse(localStorage.getItem(this.key)) || [];
+      return Object.keys(SERVICES).filter((k) => keys.includes(k));
+    } catch { return []; }
+  },
+  set(keys) {
+    if (keys.length > 1) localStorage.setItem(this.key, JSON.stringify(keys));
+    else localStorage.removeItem(this.key);
+  },
+  covers: (shop, keys) => keys.every((k) => shop.prices[k] != null),
+  total: (shop, keys) => keys.reduce((sum, k) => sum + (shop.prices[k] ?? 0), 0),
+  /* „przegląd 199 zł + napęd 130 zł” */
+  breakdown: (shop, keys) => keys.map((k) => `${SERVICE_SHORT[k]} ${formatPrice(shop.prices[k])}`).join(" + "),
+  count: (n) => `${n} ${plural(n, "naprawę", "naprawy", "napraw")}`
+};
+
+/* =========================================================
    Wizyty zarezerwowane w tej przeglądarce (localStorage)
    ========================================================= */
 const visitTime = (v) => new Date(`${v.date}T${v.time.padStart(5, "0")}`).getTime();

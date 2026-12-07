@@ -475,6 +475,8 @@ a:active { opacity: .68; }
 }
 .rail-item[aria-pressed="true"] { font-weight: 500; }
 .rail-item[aria-pressed="true"]::after { transform: scaleX(1); }
+/* podpowiedź pod szyną: można zaznaczyć kilka napraw (kosztorys) */
+.rail-hint { margin: 10px auto 0; max-width: none; text-align: center; font-size: 14px; line-height: 20px; color: var(--subtle); }
 
 @media (max-width: 991.98px) {
   /* szare pigułki przewijane palcem */
@@ -486,6 +488,7 @@ a:active { opacity: .68; }
   .rail-item svg { width: 20px; height: 20px; }
   .rail-item::after { display: none; }
   .rail-item[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+  .rail-hint { text-align: left; margin-top: 8px; }
 }
 
 
@@ -518,6 +521,19 @@ a:active { opacity: .68; }
 .filter-chip[aria-pressed="true"]::before { content: "✓"; }
 .filter-chip--select { padding-right: 32px; appearance: none; cursor: pointer;
   background: var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%230B051D' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center / 16px; }
+/* „Więcej filtrów”: strzałka obraca się po rozwinięciu paska, licznik włączonych filtrów w kółku */
+.filter-chip--more::after {
+  content: ""; width: 16px; height: 16px; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%230B051D' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 16px;
+  transition: transform .2s ease;
+}
+.filter-chip--more[aria-expanded="true"]::after { transform: rotate(180deg); }
+.filter-chip__count {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: var(--r-full); background: var(--primary); color: var(--on-primary);
+  font-size: 12px; line-height: 1;
+}
+.filter-chip__count:empty { display: none; }
 /* etykieta informacyjna, nie przycisk */
 .filter-chip--static { cursor: default; }
 .filter-chip--static:hover { background: var(--canvas); }
@@ -1303,7 +1319,7 @@ textarea.form-control { border-radius: var(--r-lg); }
 @media print {
   .site-header, .site-footer, .saved-dock, .offcanvas, .modal, .toast-container, .skip-link,
   .image-panel, .shop-top__cta, .offer-row__book, .save-btn, .tabs, .map, .map-panel,
-  .rail, .search-hero, .filter-row, .geo-status, .carousel-section, .carousel-arrows, .noscript-note { display: none !important; }
+  .category-rail, .search-hero, .filter-row, .geo-status, .carousel-section, .carousel-arrows, .noscript-note { display: none !important; }
 
   body { background: #fff; color: #000; font-size: 11pt; }
   a { color: #000; text-decoration: none; }
