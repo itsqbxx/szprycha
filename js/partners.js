@@ -17,7 +17,8 @@
 
     if (!form.checkValidity() || !servicesOk) {
       /* fokus na pierwszym błędzie w kolejności formularza */
-      const firstInvalid = form.querySelector(":invalid");
+      /* sam :invalid łapie też <fieldset> z błędnym polem, a fieldsetu nie da się sfokusować */
+      const firstInvalid = form.querySelector("input:invalid, select:invalid, textarea:invalid");
       const servicesFirst = !servicesOk && (!firstInvalid || (box.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING));
       (servicesFirst ? box.querySelector("input") : firstInvalid).focus();
       return;

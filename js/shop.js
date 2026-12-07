@@ -345,7 +345,7 @@
     fillHours();
     form.classList.add("was-validated");
     if (!form.checkValidity()) {
-      form.querySelector(":invalid").focus();
+      form.querySelector("input:invalid, select:invalid, textarea:invalid").focus();
       return;
     }
     const c = chosen();
