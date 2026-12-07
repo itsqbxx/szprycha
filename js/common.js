@@ -269,6 +269,239 @@ const Reviews = {
 };
 
 /* =========================================================
+   Mój rower (localStorage): rodzaj, marka, amortyzacja i godziny jazdy.
+   Serwisy, które go znają, dostają odznakę „Pasuje do Twojego roweru”.
+   ========================================================= */
+const Bike = {
+  key: "szprycha-rower",
+  kinds: { miejski: "Miejski", szosowy: "Szosowy lub gravel", gorski: "Górski", elektryczny: "Elektryczny" },
+  fromPanel: false,
+  get() {
+    try {
+      const b = JSON.parse(localStorage.getItem(this.key));
+      return b && this.kinds[b.type] ? b : null;
+    } catch { return null; }
+  },
+  set(bike) { localStorage.setItem(this.key, JSON.stringify(bike)); this.changed(); },
+  remove() { localStorage.removeItem(this.key); this.changed(); },
+  /* panel i bieżąca strona odświeżają się same */
+  changed() {
+    Saved.refresh();
+    document.dispatchEvent(new CustomEvent("szprycha:bike"));
+  },
+  /* „Kross Level 5.0, górski, amortyzacja RockShox” — tekst od użytkownika: do HTML tylko przez escapeHtml */
+  label(b = this.get()) {
+    if (!b) return "";
+    const name = [b.brand, b.model].filter(Boolean).join(" ") || "Twój rower";
+    return [name, this.kinds[b.type].toLowerCase(), b.fork ? `amortyzacja ${b.fork}` : ""].filter(Boolean).join(", ");
+  },
+  /* dlaczego serwis pasuje — najmocniejsze powody najpierw */
+  match(shop, b = this.get()) {
+    if (!b) return [];
+    const why = [];
+    const brand = (b.brand || "").trim().toLowerCase();
+    const dealer = shop.dealer.find((d) => d.toLowerCase() === brand);
+    if (dealer) why.push(`dealer ${dealer}`);
+    if (b.fork && shop.authorized.some((a) => a.includes(b.fork))) why.push(`autoryzowany serwis ${b.fork}`);
+    else if (b.fork && shop.suspension?.brands.includes(b.fork)) why.push(`serwis amortyzacji ${b.fork}`);
+    if (b.type === "elektryczny" && shop.prices.ebike != null) why.push("diagnostyka e-bike");
+    if (shop.type === b.type) why.push(`specjalizacja: ${BIKE_TYPES[b.type].label}`);
+    return why;
+  },
+  /* e-bike pasuje tylko tam, gdzie serwis robi diagnostykę e-bike */
+  fits(shop, b = this.get()) {
+    if (!b || (b.type === "elektryczny" && shop.prices.ebike == null)) return false;
+    return this.match(shop, b).length > 0;
+  },
+  /* następny serwis amortyzacji: od ostatniego, co 50 i 200 godzin jazdy, najpóźniej po roku */
+  next(b = this.get()) {
+    if (!b?.fork || !b.forkService || !b.hours) return null;
+    const at = (h) => {
+      const d = new Date(`${b.forkService}T12:00`);
+      d.setDate(d.getDate() + Math.min(365, Math.round((h / b.hours) * 7)));
+      return d;
+    };
+    return { 50: at(50), 200: at(200) };
+  },
+  remind(hours) {
+    const b = this.get();
+    const date = this.next(b)?.[hours];
+    if (!date) return false;
+    const url = new URL(`amortyzacja.html?marka=${encodeURIComponent(b.fork)}#porownanie`, location.href).href;
+    Calendar.reminder({
+      date, url,
+      name: `szprycha-serwis-${hours}h.ics`,
+      title: `Serwis ${hours} h amortyzacji ${b.fork}`,
+      description: `${this.label(b)}. Przy ${b.hours} h jazdy w tygodniu od serwisu ${longDate(b.forkService)} wypada serwis ${hours} h. Porównaj ceny: ${url}`
+    });
+    return true;
+  },
+
+  /* okno „Mój rower” — na każdej stronie, razem z panelem zapisanych */
+  modalHtml() {
+    const brands = [...new Set([...SHOPS.flatMap((s) => s.dealer), "Cube", "Canyon", "Scott", "Romet", "Unibike", "Orbea"])]
+      .sort((a, b) => a.localeCompare(b, "pl"));
+    const optional = `<span class="text-subtle fw-normal">(opcjonalnie)</span>`;
+    return `<div class="modal fade" id="bike-modal" role="dialog" tabindex="-1" aria-labelledby="bike-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="bike-form" novalidate>
+            <div class="modal-header">
+              <h2 class="modal-title" id="bike-title">Mój rower</h2>
+              <button type="button" class="icon-btn icon-btn--small" data-bs-dismiss="modal" aria-label="Zamknij">${ICONS.close}</button>
+            </div>
+            <div class="modal-body">
+              <p class="bike-intro">Oznaczymy serwisy, które znają Twój rower, i policzymy, kiedy wypada serwis amortyzacji. Dane zostają w tej przeglądarce.</p>
+              <fieldset class="mb-3" id="bk-type-field" aria-describedby="bk-type-error">
+                <legend class="form-label">Rodzaj roweru</legend>
+                <div class="services-check">
+                  ${Object.entries(this.kinds).map(([k, v]) => `<div class="form-check"><input class="form-check-input" type="radio" name="bk-type" id="bk-${k}" value="${k}" required><label class="form-check-label" for="bk-${k}">${v}</label></div>`).join("")}
+                </div>
+                <div class="invalid-feedback" id="bk-type-error">Wybierz rodzaj roweru.</div>
+              </fieldset>
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="bk-brand">Marka ${optional}</label>
+                  <input class="form-control" id="bk-brand" list="bk-brands" maxlength="30" autocomplete="off" placeholder="np. Kross">
+                  <datalist id="bk-brands">${brands.map((b) => `<option value="${b}"></option>`).join("")}</datalist>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="bk-model">Model ${optional}</label>
+                  <input class="form-control" id="bk-model" maxlength="40" autocomplete="off" placeholder="np. Level 5.0">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="bk-fork">Amortyzacja</label>
+                <select class="form-select" id="bk-fork">
+                  <option value="">Bez amortyzacji</option>
+                  ${SUSPENSION_BRANDS.map((b) => `<option value="${b}">${b}</option>`).join("")}
+                </select>
+              </div>
+              <div class="row g-3" id="bk-fork-more" hidden>
+                <div class="col-sm-6">
+                  <label class="form-label" for="bk-hours">Godzin jazdy w tygodniu</label>
+                  <input class="form-control" id="bk-hours" type="number" min="1" max="40" step="1" inputmode="numeric" value="4" required>
+                  <div class="invalid-feedback">Wpisz liczbę od 1 do 40.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="bk-service">Ostatni serwis amortyzacji ${optional}</label>
+                  <input class="form-control" id="bk-service" type="date">
+                  <div class="invalid-feedback">Podaj dzisiejszą albo wcześniejszą datę.</div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="link-btn me-auto" id="bk-remove" hidden>Usuń rower</button>
+              <button type="button" class="btn btn-secondary-ink" data-bs-dismiss="modal">Anuluj</button>
+              <button type="submit" class="btn btn-primary-ink">Zapisz rower</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  /* z panelu: panel zamyka się przed otwarciem okna (Bootstrap nie łączy dwóch pułapek fokusu), a potem wraca */
+  open(opener) {
+    const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("bike-modal"));
+    const panel = document.getElementById("saved-panel");
+    this.fromPanel = panel.classList.contains("show");
+    if (!this.fromPanel) return modal.show(opener);
+    panel.addEventListener("hidden.bs.offcanvas", () => modal.show(), { once: true });
+    bootstrap.Offcanvas.getOrCreateInstance(panel).hide();
+  },
+
+  initForm() {
+    const $id = (id) => document.getElementById(id);
+    const modalEl = $id("bike-modal");
+    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    const form = $id("bike-form");
+    const fork = $id("bk-fork");
+    const hours = $id("bk-hours");
+    const service = $id("bk-service");
+    const panel = $id("saved-panel");
+    const today = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+    let opener = null;
+    let message = "";
+
+    /* godziny i ostatni serwis mają sens tylko przy amortyzacji; wyłączone pola nie przechodzą walidacji */
+    const syncFork = () => {
+      $id("bk-fork-more").hidden = !fork.value;
+      hours.disabled = service.disabled = !fork.value;
+    };
+    fork.addEventListener("change", syncFork);
+    form.addEventListener("change", (e) => {
+      if (e.target.name === "bk-type") $id("bk-type-field").classList.remove("is-invalid");
+    });
+
+    modalEl.addEventListener("show.bs.modal", (e) => {
+      opener = e.relatedTarget || document.activeElement;
+      message = "";
+      const b = this.get();
+      form.reset();
+      form.classList.remove("was-validated");
+      $id("bk-type-field").classList.remove("is-invalid");
+      service.max = today();
+      if (b) {
+        form.querySelector(`input[name="bk-type"][value="${b.type}"]`).checked = true;
+        $id("bk-brand").value = b.brand || "";
+        $id("bk-model").value = b.model || "";
+        fork.value = b.fork || "";
+        hours.value = b.hours || 4;
+        service.value = b.forkService || "";
+      }
+      $id("bk-remove").hidden = !b;
+      syncFork();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = form.querySelector('input[name="bk-type"]:checked')?.value;
+      $id("bk-type-field").classList.toggle("is-invalid", !type);
+      service.setCustomValidity(service.value && service.value > today() ? "Podaj dzisiejszą albo wcześniejszą datę." : "");
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.querySelector("input:invalid, select:invalid").focus();
+        return;
+      }
+      this.set({
+        type,
+        brand: $id("bk-brand").value.trim(),
+        model: $id("bk-model").value.trim(),
+        fork: fork.value,
+        hours: fork.value ? Number(hours.value) : null,
+        forkService: fork.value ? service.value : ""
+      });
+      message = "Rower zapisany.";
+      modal.hide();
+    });
+    $id("bk-remove").addEventListener("click", () => {
+      this.remove();
+      message = "Rower usunięty.";
+      modal.hide();
+    });
+
+    /* fokus: z powrotem do panelu, do przycisku, który otworzył okno, albo do tego, co go zastąpiło */
+    modalEl.addEventListener("hidden.bs.modal", () => {
+      if (this.fromPanel) {
+        this.fromPanel = false;
+        panel.addEventListener("shown.bs.offcanvas", () => {
+          $id("bike-box-title").focus();
+          $id("saved-status").textContent = message;
+        }, { once: true });
+        bootstrap.Offcanvas.getOrCreateInstance(panel).show();
+        return;
+      }
+      const visible = (el) => el?.isConnected && el.getClientRects().length > 0;
+      (visible(opener) ? opener : document.querySelector("[data-bike-focus]:not([hidden])") || document.querySelector(".saved-dock")).focus();
+    });
+  }
+};
+
+/* =========================================================
    Plik kalendarza (.ics, RFC 5545): wizyta albo przypomnienie o serwisie.
    Powstaje w przeglądarce i od razu się pobiera — nic nie trafia na serwer.
    ========================================================= */
@@ -446,6 +679,10 @@ const Saved = {
             <h3 class="visits__title" id="past-title">Minione wizyty</h3>
             <ul class="saved-list" id="past-list"></ul>
           </div>
+          <div class="visits bike-box">
+            <h3 class="visits__title" id="bike-box-title" tabindex="-1">Mój rower</h3>
+            <div id="bike-box"></div>
+          </div>
           <p class="visually-hidden" id="saved-status" role="status"></p>
         </div>
       </div>
@@ -459,7 +696,9 @@ const Saved = {
             <div class="modal-body"><div class="table-shell" id="compare-body"></div></div>
           </div>
         </div>
-      </div>`);
+      </div>
+      ${Bike.modalHtml()}`);
+    Bike.initForm();
 
     const panel = document.getElementById("saved-panel");
     const status = document.getElementById("saved-status");
@@ -469,6 +708,16 @@ const Saved = {
       if (btn) {
         e.preventDefault();
         this.toggle(btn.dataset.save);
+        return;
+      }
+      const bikeOpen = e.target.closest("[data-bike-open]");
+      if (bikeOpen) {
+        Bike.open(bikeOpen);
+        return;
+      }
+      const remind = e.target.closest("[data-bike-remind]");
+      if (remind && panel.contains(remind)) {
+        if (Bike.remind(remind.dataset.bikeRemind)) status.textContent = "Plik przypomnienia pobrany. Otwórz go, żeby dodać do kalendarza.";
         return;
       }
       const ics = e.target.closest("[data-ics-visit]");
@@ -572,6 +821,25 @@ const Saved = {
             : `<a class="btn btn-primary-ink btn-sm" href="${href}">Oceń wizytę<span class="visually-hidden"> w ${shop.name}, ${longDate(v.date)}</span></a>`}</span></span>
       </li>`;
     }).join("");
+
+    /* Mój rower: opis, następny serwis amortyzacji z przypomnieniem, pasujące serwisy */
+    const bike = Bike.get();
+    const next = Bike.next(bike);
+    const fullDate = (d) => d.toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
+    const nextLine = (h) => next[h] < new Date()
+      ? `<li><span class="is-due">Serwis ${h} h: zaległy od ${fullDate(next[h])}</span></li>`
+      : `<li><span>Serwis ${h} h: ok. ${fullDate(next[h])}</span><button type="button" class="link-btn" data-bike-remind="${h}">${ICONS.niedziela}Do kalendarza<span class="visually-hidden">: serwis ${h} h amortyzacji</span></button></li>`;
+    document.getElementById("bike-box").innerHTML = bike
+      ? `<p class="bike-box__name">${escapeHtml(Bike.label(bike))}</p>
+        ${next ? `<ul class="bike-box__next">${nextLine(50)}${nextLine(200)}</ul>`
+          : bike.fork ? `<p class="saved-hint mt-2">Dodaj datę ostatniego serwisu amortyzacji, a policzymy, kiedy wypada następny.</p>` : ""}
+        <div class="saved-item__actions">
+          <a class="btn btn-primary-ink btn-sm" href="index.html?rower=1#wyniki">Pasujące serwisy</a>
+          ${bike.fork ? `<a class="btn btn-secondary-ink btn-sm" href="amortyzacja.html?marka=${encodeURIComponent(bike.fork)}#porownanie">Serwis amortyzacji ${bike.fork}</a>` : ""}
+          <button type="button" class="link-btn" data-bike-open>Zmień<span class="visually-hidden"> dane roweru</span></button>
+        </div>`
+      : `<p class="saved-hint mt-0">Dodaj swój rower, a oznaczymy serwisy, które go znają, i przypomnimy o serwisie amortyzacji.</p>
+        <button type="button" class="btn btn-secondary-ink btn-sm mt-3" data-bike-open>Dodaj rower</button>`;
   }
 };
 

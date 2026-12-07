@@ -918,6 +918,21 @@ a:active { opacity: .68; }
 }
 .visit-date strong { font-size: 20px; line-height: 22px; color: var(--ink); }
 .visit-date--past { background: none; box-shadow: inset 0 0 0 1px var(--hairline); }
+
+/* Mój rower: sekcja w panelu, odznaka i linia dopasowania */
+.bike-box__name { margin: 0; font-weight: 500; color: var(--ink); }
+.bike-box__next { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; line-height: 20px; }
+.bike-box__next li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.bike-box__next .link-btn { display: inline-flex; align-items: center; gap: 4px; }
+.is-due { color: var(--negative); font-weight: 500; }
+.bike-intro { margin: 0 0 16px; font-size: 14px; line-height: 20px; color: var(--subtle); }
+.badge-tab--match { background: var(--ink); color: var(--on-primary); }
+.bike-fit { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+.bike-fit[hidden] { display: none; }
+.filter-chip--add::before { content: "+"; font-size: 18px; font-weight: 400; }
+.calc-bike { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 20px; color: var(--ink); max-width: none; }
+.calc-bike:focus { outline: none; }
+fieldset.is-invalid > .invalid-feedback { display: block; }
 .saved-item .btn-sm { flex: none; }
 .saved-item--visit { align-items: flex-start; }
 .saved-item__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
