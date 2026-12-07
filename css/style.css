@@ -840,6 +840,13 @@ a:active { opacity: .68; }
 .compare-table tbody tr:hover > th { background: var(--surface-hover); }
 .compare-table .badge-tab { vertical-align: 1px; }
 .compare-table .is-open { color: var(--positive); }
+/* druga linijka komórki: czas naprawy pod ceną */
+.compare-note { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--subtle); }
+.compare-note .ready svg { width: 14px; height: 14px; }
+/* wiersz kosztorysu: suma za wybrane naprawy, pod nazwą — co obejmuje */
+.compare-quote > * { border-bottom-width: 2px !important; }
+.compare-table .compare-quote th { color: var(--ink); font-weight: 700; }
+.compare-quote th span { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: var(--subtle); }
 @media (max-width: 575.98px) {
   /* na telefonie przyklejona kolumna zajmuje mniej miejsca, nazwy cech łamią się w dwie linie */
   .compare-table tbody th { min-width: 112px; max-width: 112px; padding-inline: 12px; }

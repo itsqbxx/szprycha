@@ -234,25 +234,36 @@ const Compare = {
   table(shops) {
     const cells = (fn) => shops.map((s) => `<td>${fn(s)}</td>`).join("");
     const none = `<span class="text-subtle">brak</span>`;
+    const lowest = (price, min, n) => n > 1 && price === min
+      ? `<strong>${formatPrice(price)}</strong> <span class="badge-tab badge-tab--lowest">Najtaniej</span>`
+      : formatPrice(price);
+    const ready = (days) => `<span class="compare-note">${readyHtml(days)}</span>`;
     const priceRow = ([key, label]) => {
       const offered = shops.filter((s) => s.prices[key] != null);
       const min = Math.min(...offered.map((s) => s.prices[key]));
-      return `<tr><th scope="row">${label}</th>${cells((s) => {
-        const p = s.prices[key];
-        if (p == null) return `<span class="text-subtle">nie wykonuje</span>`;
-        return p === min && offered.length > 1
-          ? `<strong>${formatPrice(p)}</strong> <span class="badge-tab badge-tab--lowest">Najtaniej</span>`
-          : formatPrice(p);
-      })}</tr>`;
+      return `<tr><th scope="row">${label}</th>${cells((s) => s.prices[key] == null
+        ? `<span class="text-subtle">nie wykonuje</span>`
+        : lowest(s.prices[key], min, offered.length) + ready(s.turnaround[key]))}</tr>`;
+    };
+    /* kosztorys ze strony głównej: suma za wszystkie wybrane naprawy */
+    const quote = Quote.get();
+    const quoteRow = () => {
+      const full = shops.filter((s) => Quote.covers(s, quote));
+      const min = Math.min(...full.map((s) => Quote.total(s, quote)));
+      return `<tr class="compare-quote"><th scope="row">Twój kosztorys<span>${quote.map((k) => SERVICE_SHORT[k]).join(" + ")}</span></th>${cells((s) => Quote.covers(s, quote)
+        ? lowest(Quote.total(s, quote), min, full.length) + ready(readyDays(s, quote))
+        : `<span class="text-subtle">nie wykonuje wszystkich</span>`)}</tr>`;
     };
     return `<table class="price-table compare-table">
-      <caption class="visually-hidden">Porównanie serwisów: ocena, termin, godziny i ceny napraw</caption>
+      <caption class="visually-hidden">Porównanie serwisów: ocena, termin, godziny, ceny i czas napraw, udogodnienia</caption>
       <thead><tr><td></td>${shops.map((s) => `<th scope="col"><a href="serwis.html?id=${s.id}">${s.name}</a><span>${s.address}, ${s.city}</span></th>`).join("")}</tr></thead>
       <tbody>
         <tr><th scope="row">Ocena</th>${cells((s) => ratingHtml(s))}</tr>
         <tr><th scope="row">Najbliższy termin</th>${cells((s) => slotText(s))}</tr>
         <tr><th scope="row">Teraz</th>${cells((s) => { const st = openStatus(s); return `<span class="${st.open ? "is-open" : ""}">${st.text}</span>`; })}</tr>
+        ${quote.length > 1 ? quoteRow() : ""}
         ${Object.entries(SERVICES).map(priceRow).join("")}
+        <tr><th scope="row">Udogodnienia</th>${cells((s) => amenitiesOf(s).map((a) => a.label).join(", ") || none)}</tr>
         <tr><th scope="row">Autoryzowany serwis</th>${cells((s) => s.authorized.join(", ") || none)}</tr>
         <tr><th scope="row">Dealer rowerów</th>${cells((s) => s.dealer.join(", ") || none)}</tr>
       </tbody>
