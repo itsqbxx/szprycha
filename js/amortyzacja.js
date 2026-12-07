@@ -22,6 +22,8 @@
   /* stan z adresu, np. amortyzacja.html?marka=Fox */
   const params = new URLSearchParams(location.search);
   if (params.get("marka")) state.brand = params.get("marka");
+  /* bez marki w adresie — marka amortyzacji z profilu „Mój rower” */
+  else if (SUSPENSION_BRANDS.includes(Bike.get()?.fork)) state.brand = Bike.get().fork;
   if (SUSPENSION_SERVICES[params.get("usluga")]) state.service = params.get("usluga");
   serviceSel.value = state.service;
   brandSel.value = state.brand;
@@ -145,10 +147,41 @@
     document.getElementById("next-200").textContent = every(200, h);
   }
   range.addEventListener("input", updateCalc);
+  /* suwak startuje od godzin jazdy z profilu roweru */
+  if (Bike.get()?.hours) range.value = Math.min(Number(range.max), Math.max(Number(range.min), Bike.get().hours));
   updateCalc();
+
+  /* Twój rower: kiedy wypada następny serwis, licząc od ostatniego */
+  const fullDate = (d) => d.toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
+  function renderCalcBike() {
+    const b = Bike.get();
+    const el = document.getElementById("calc-bike");
+    el.hidden = !b?.fork;
+    if (el.hidden) return;
+    const next = Bike.next(b);
+    const name = escapeHtml(Bike.label(b));
+    if (!next) {
+      el.innerHTML = `Twój rower: ${name}. Dodaj datę ostatniego serwisu amortyzacji, a policzymy, kiedy wypada następny. <button type="button" class="link-btn" data-bike-open>Uzupełnij</button>`;
+      return;
+    }
+    const now = new Date();
+    const when = (h) => (next[h] < now ? `<strong class="is-due">zaległy od ${fullDate(next[h])}</strong>` : `ok. ${fullDate(next[h])}`);
+    const upcoming = [50, 200].find((h) => next[h] >= now);
+    el.innerHTML = `Twój rower: ${name}. Serwis 50 h ${when(50)}, serwis 200 h ${when(200)}.
+      ${upcoming ? `<button type="button" class="link-btn" data-bike-remind="${upcoming}">Przypomnij o serwisie ${upcoming} h</button>` : ""}`;
+  }
+  renderCalcBike();
+  document.addEventListener("szprycha:bike", renderCalcBike);
 
   /* przypomnienie w kalendarzu: dzień, w którym przy tej liczbie godzin wypada serwis (najpóźniej za rok) */
   document.querySelector(".interval-calc").addEventListener("click", (e) => {
+    const own = e.target.closest("[data-bike-remind]");
+    if (own) {
+      if (Bike.remind(own.dataset.bikeRemind)) {
+        document.getElementById("calc-status").textContent = "Plik przypomnienia pobrany. Otwórz go, żeby dodać do kalendarza.";
+      }
+      return;
+    }
     const b = e.target.closest("[data-remind]");
     if (!b) return;
     const service = Number(b.dataset.remind);
