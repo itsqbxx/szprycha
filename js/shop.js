@@ -465,6 +465,142 @@
     refreshWhen();
   });
 
+  /* ---- Twoja opinia: zapis w tej przeglądarce, zwykle po konkretnej wizycie ---- */
+  const reviewModalEl = $("#review-modal");
+  const reviewModal = bootstrap.Modal.getOrCreateInstance(reviewModalEl);
+  const reviewForm = $("#review-form");
+  const rText = $("#r-text");
+  const myReview = $("#my-review");
+  const fullDate = (day) => new Date(`${day}T12:00`).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
+  let reviewVisit = null; /* { id, date, service } wizyty, której dotyczy opinia */
+  let reviewOpener = null;
+  let reviewSaved = false;
+
+  function renderMyReview() {
+    const r = Reviews.get(shop.id);
+    const last = Visits.past().find((v) => v.shop === shop.id);
+    if (r) {
+      const when = r.visitDate ? `Po wizycie ${fullDate(r.visitDate)}${r.service ? `: ${escapeHtml(r.service)}` : ""}` : `Napisana ${fullDate(r.date)}`;
+      myReview.innerHTML = `
+        <article class="review review--mine">
+          <header>
+            <p class="review__meta">${starsHtml(r.stars)}<span>${r.stars} na 5, ${Reviews.words[r.stars]}</span></p>
+            <p class="review__meta">${when}</p>
+          </header>
+          <blockquote><p>${escapeHtml(r.text)}</p></blockquote>
+          ${r.name ? `<p class="review__by">${escapeHtml(r.name)}</p>` : ""}
+          <div class="review__actions">
+            <button type="button" class="link-btn" data-review="edit">Edytuj<span class="visually-hidden"> swoją opinię</span></button>
+            <button type="button" class="link-btn" data-review="remove">Usuń<span class="visually-hidden"> swoją opinię</span></button>
+          </div>
+        </article>
+        <p class="my-review__note">Widzisz ją tylko Ty: zostaje w tej przeglądarce i nie zmienia średniej.</p>`;
+    } else if (last) {
+      myReview.innerHTML = `<div class="my-review__cta">
+        <p>Wizyta ${fullDate(last.date)}: ${escapeHtml(last.service)}. Jak poszło?</p>
+        <button type="button" class="btn btn-primary-ink" data-review="visit" data-visit="${last.id}">Oceń wizytę</button></div>`;
+    } else {
+      myReview.innerHTML = `<div class="my-review__cta">
+        <p>Masz za sobą wizytę w tym serwisie? Napisz, jak poszło, a pomożesz innym wybrać.</p>
+        <button type="button" class="btn btn-secondary-ink" data-review="new">Napisz opinię</button></div>`;
+    }
+  }
+
+  const starsWord = () => {
+    const n = Number(reviewForm.querySelector('input[name="r-stars"]:checked')?.value || 0);
+    $("#r-stars-word").textContent = n ? `${n} na 5, ${Reviews.words[n]}` : "Wybierz od 1 do 5 gwiazdek";
+    return n;
+  };
+  /* licznik znaków do minimum; trim, żeby same spacje nie przeszły */
+  const textCheck = () => {
+    const left = 20 - rText.value.trim().length;
+    rText.setCustomValidity(left > 0 ? "Napisz co najmniej 20 znaków." : "");
+    $("#r-text-hint").textContent = left > 0 ? `Co najmniej 20 znaków, brakuje jeszcze ${left}.` : `${rText.value.trim().length} z 600 znaków.`;
+  };
+
+  function openReview(visit, opener) {
+    const r = Reviews.get(shop.id);
+    reviewVisit = visit || (r?.visit ? { id: r.visit, date: r.visitDate, service: r.service } : null);
+    reviewOpener = opener || null;
+    reviewSaved = false;
+    reviewForm.reset();
+    reviewForm.classList.remove("was-validated");
+    $("#r-stars-field").classList.remove("is-invalid");
+    if (r) {
+      reviewForm.querySelector(`input[name="r-stars"][value="${r.stars}"]`).checked = true;
+      rText.value = r.text;
+      $("#r-name").value = r.name || "";
+    }
+    $("#review-modal-title").textContent = `${r ? "Twoja opinia: " : "Oceń serwis "}${shop.name}`;
+    $("#review-for").textContent = reviewVisit ? `Wizyta ${fullDate(reviewVisit.date)}: ${reviewVisit.service}` : "";
+    $("#review-for").hidden = !reviewVisit;
+    starsWord();
+    textCheck();
+    reviewModal.show();
+  }
+
+  myReview.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-review]");
+    if (!b) return;
+    if (b.dataset.review === "remove") {
+      Reviews.remove(shop.id);
+      renderMyReview();
+      $("#my-review-title").focus(); /* fokus nie ginie razem z usuniętym przyciskiem */
+      $("#my-review-status").textContent = "Opinia usunięta.";
+      return;
+    }
+    const v = b.dataset.visit && Visits.past().find((x) => x.id === b.dataset.visit);
+    openReview(v ? { id: v.id, date: v.date, service: v.service } : null, b);
+  });
+  reviewForm.addEventListener("change", (e) => {
+    if (e.target.name !== "r-stars") return;
+    starsWord();
+    $("#r-stars-field").classList.remove("is-invalid");
+  });
+  rText.addEventListener("input", textCheck);
+  reviewForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    textCheck();
+    const stars = starsWord();
+    $("#r-stars-field").classList.toggle("is-invalid", !stars);
+    reviewForm.classList.add("was-validated");
+    if (!reviewForm.checkValidity()) {
+      reviewForm.querySelector("input:invalid, textarea:invalid").focus();
+      return;
+    }
+    Reviews.set(shop.id, {
+      stars,
+      text: rText.value.trim(),
+      name: $("#r-name").value.trim(),
+      date: iso(new Date()),
+      ...(reviewVisit ? { visit: reviewVisit.id, visitDate: reviewVisit.date, service: reviewVisit.service } : {})
+    });
+    reviewSaved = true;
+    renderMyReview();
+    reviewModal.hide();
+  });
+  /* po zamknięciu fokus wraca na przycisk, który okno otworzył, a po zapisie — na nagłówek opinii */
+  reviewModalEl.addEventListener("hidden.bs.modal", () => {
+    if (reviewSaved) {
+      $("#my-review-title").focus();
+      $("#my-review-status").textContent = "Opinia zapisana.";
+    } else if (reviewOpener?.isConnected) {
+      reviewOpener.focus();
+    }
+  });
+  renderMyReview();
+
+  /* „Oceń wizytę” z panelu wizyt: serwis.html?id=…&ocen=<id wizyty>#opinie */
+  const askReview = new URLSearchParams(location.search).get("ocen");
+  if (askReview || location.hash === "#opinie") bootstrap.Tab.getOrCreateInstance($("#tab-opinie")).show();
+  if (askReview) {
+    const v = Visits.past().find((x) => x.id === askReview && x.shop === shop.id);
+    openReview(v ? { id: v.id, date: v.date, service: v.service } : null, null);
+    const url = new URL(location.href);
+    url.searchParams.delete("ocen"); /* odświeżenie strony nie otwiera okna drugi raz */
+    history.replaceState(null, "", url);
+  }
+
   /* ---- kosztorys ze strony głównej: ceny wybranych napraw w tym serwisie i suma ---- */
   const quoteBox = $("#quote-box");
   function renderQuote() {
