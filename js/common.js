@@ -236,6 +236,93 @@ const Visits = {
 };
 
 /* =========================================================
+   Plik kalendarza (.ics, RFC 5545): wizyta albo przypomnienie o serwisie.
+   Powstaje w przeglądarce i od razu się pobiera — nic nie trafia na serwer.
+   ========================================================= */
+const Calendar = {
+  /* strefa czasowa godzin otwarcia serwisów */
+  zone: [
+    "BEGIN:VTIMEZONE", "TZID:Europe/Warsaw",
+    "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+    "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
+    "END:VTIMEZONE"
+  ],
+  /* znaki specjalne w treści: \ ; , i nowe linie */
+  text: (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"),
+  /* linie dłuższe niż 75 bajtów łamane na kontynuacje zaczynające się spacją */
+  fold(line) {
+    const enc = new TextEncoder();
+    const parts = [];
+    let cur = "", bytes = 0;
+    for (const ch of line) {
+      const b = enc.encode(ch).length;
+      if (bytes + b > (parts.length ? 74 : 75)) { parts.push(cur); cur = ""; bytes = 0; }
+      cur += ch;
+      bytes += b;
+    }
+    parts.push(cur);
+    return parts.join("\r\n ");
+  },
+  stamp: () => new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
+  date: (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`,
+  /* „2026-12-11” + „9:00” -> 20261211T090000 (czas lokalny serwisu) */
+  local: (iso, time) => `${iso.replace(/-/g, "")}T${time.padStart(5, "0").replace(":", "")}00`,
+
+  build(events) {
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Szprycha//Serwisy rowerowe//PL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      ...this.zone, ...events.flat(), "END:VCALENDAR"].map((l) => this.fold(l)).join("\r\n") + "\r\n";
+  },
+  download(name, events) {
+    const url = URL.createObjectURL(new Blob([this.build(events)], { type: "text/calendar;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
+
+  /* wizyta: godzina w serwisie, adres, telefon, link do karty i przypomnienie godzinę wcześniej */
+  visit(v) {
+    const shop = SHOPS.find((s) => s.id === v.shop);
+    if (!shop) return;
+    const page = new URL(`serwis.html?id=${shop.id}`, location.href).href;
+    const end = `${Number(v.time.split(":")[0]) + 1}:00`;
+    this.download(`szprycha-wizyta-${v.date}.ics`, [[
+      "BEGIN:VEVENT",
+      `UID:wizyta-${v.id}@szprycha`,
+      `DTSTAMP:${this.stamp()}`,
+      `DTSTART;TZID=Europe/Warsaw:${this.local(v.date, v.time)}`,
+      `DTEND;TZID=Europe/Warsaw:${this.local(v.date, end)}`,
+      `SUMMARY:${this.text(`Serwis roweru: ${shop.name}`)}`,
+      `LOCATION:${this.text(`${shop.name}, ${shop.address}, ${shop.city}`)}`,
+      `GEO:${shop.lat};${shop.lng}`,
+      `DESCRIPTION:${this.text(`${v.service}, ${formatPrice(v.price)}\nTelefon: ${shop.phone}\n${page}`)}`,
+      `URL:${page}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${this.text(`Za godzinę wizyta w ${shop.name}`)}`, "TRIGGER:-PT1H", "END:VALARM",
+      "END:VEVENT"
+    ]]);
+  },
+
+  /* przypomnienie: wydarzenie na cały dzień z powiadomieniem o 9:00 */
+  reminder({ date, title, description, url, name }) {
+    const next = new Date(date);
+    next.setDate(next.getDate() + 1);
+    this.download(name, [[
+      "BEGIN:VEVENT",
+      `UID:przypomnienie-${Date.now()}@szprycha`,
+      `DTSTAMP:${this.stamp()}`,
+      `DTSTART;VALUE=DATE:${this.date(date)}`,
+      `DTEND;VALUE=DATE:${this.date(next)}`,
+      `SUMMARY:${this.text(title)}`,
+      `DESCRIPTION:${this.text(description)}`,
+      ...(url ? [`URL:${url}`] : []),
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${this.text(title)}`, "TRIGGER:PT9H", "END:VALARM",
+      "END:VEVENT"
+    ]]);
+  }
+};
+
+/* =========================================================
    Porównanie serwisów w oknie (Bootstrap modal)
    ========================================================= */
 const Compare = {
@@ -347,6 +434,16 @@ const Saved = {
         this.toggle(btn.dataset.save);
         return;
       }
+      const ics = e.target.closest("[data-ics-visit]");
+      if (ics) {
+        const visit = Visits.all().find((v) => v.id === ics.dataset.icsVisit);
+        if (!visit) return;
+        Calendar.visit(visit);
+        /* w panelu komunikat czyta czytnik ekranu; w powiadomieniu po rezerwacji zmienia się sam przycisk */
+        if (panel.contains(ics)) status.textContent = "Plik kalendarza pobrany. Otwórz go, żeby dodać wizytę do kalendarza.";
+        else ics.textContent = "Pobrano plik kalendarza";
+        return;
+      }
       const cancel = e.target.closest("[data-cancel-visit]");
       if (cancel) {
         Visits.cancel(cancel.dataset.cancelVisit);
@@ -407,12 +504,16 @@ const Saved = {
     document.getElementById("visits-list").innerHTML = visits.map((v) => {
       const shop = SHOPS.find((s) => s.id === v.shop);
       const d = new Date(`${v.date}T12:00`);
-      return `<li class="saved-item">
+      const what = `wizyta w ${shop.name}, ${longDate(v.date)}, ${v.time}`;
+      return `<li class="saved-item saved-item--visit">
         <span class="visit-date" aria-hidden="true"><strong>${d.getDate()}</strong>${d.toLocaleDateString("pl-PL", { month: "short" })}</span>
         <span class="saved-item__text"><a href="serwis.html?id=${shop.id}">${shop.name}</a>
           <span class="saved-item__line">${longDate(v.date)}, ${v.time}</span>
-          <span class="saved-item__line text-subtle">${v.service}, ${formatPrice(v.price)}</span></span>
-        <button type="button" class="btn btn-secondary-ink btn-sm" data-cancel-visit="${v.id}">Odwołaj<span class="visually-hidden"> wizytę w ${shop.name}, ${longDate(v.date)}, ${v.time}</span></button>
+          <span class="saved-item__line text-subtle">${v.service}, ${formatPrice(v.price)}</span>
+          <span class="saved-item__actions">
+            <button type="button" class="link-btn" data-ics-visit="${v.id}">${ICONS.niedziela}Do kalendarza<span class="visually-hidden">: ${what}</span></button>
+            <button type="button" class="btn btn-secondary-ink btn-sm" data-cancel-visit="${v.id}">Odwołaj<span class="visually-hidden">: ${what}</span></button>
+          </span></span>
       </li>`;
     }).join("");
   }

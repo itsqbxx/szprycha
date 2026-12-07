@@ -146,4 +146,23 @@
   }
   range.addEventListener("input", updateCalc);
   updateCalc();
+
+  /* przypomnienie w kalendarzu: dzień, w którym przy tej liczbie godzin wypada serwis (najpóźniej za rok) */
+  document.querySelector(".interval-calc").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-remind]");
+    if (!b) return;
+    const service = Number(b.dataset.remind);
+    const h = Number(range.value);
+    const date = new Date();
+    date.setDate(date.getDate() + Math.min(365, Math.round((service / h) * 7)));
+    const url = new URL("amortyzacja.html#porownanie", location.href).href;
+    Calendar.reminder({
+      date, url,
+      name: `szprycha-serwis-${service}h.ics`,
+      title: `Pora na serwis ${service} h zawieszenia`,
+      description: `Przy ${h} h jazdy w tygodniu serwis ${service} h wypada ${every(service, h)}. Porównaj ceny: ${url}`
+    });
+    document.getElementById("calc-status").textContent =
+      `Plik przypomnienia na ${date.toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" })} pobrany. Otwórz go, żeby dodać do kalendarza.`;
+  });
 })();

@@ -453,6 +453,9 @@
     }
     const c = chosen();
     const visit = Visits.add({ shop: shop.id, service: c.label, keys: c.keys, price: c.price, date: pickedDay, time });
+    const ics = $("#booking-ics"); /* „Dodaj do kalendarza” w powiadomieniu dotyczy tej wizyty */
+    ics.dataset.icsVisit = visit.id;
+    ics.textContent = "Dodaj do kalendarza";
     $("#booking-toast-body").textContent =
       `${c.label} w ${shop.name}: ${longDate(visit.date)}, ${visit.time}. Potwierdzenie przyjdzie SMS-em.`;
     modal.hide();

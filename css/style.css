@@ -772,6 +772,7 @@ a:active { opacity: .68; }
 .interval-calc__result { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
 .interval-calc__result dt { font-size: 14px; font-weight: 400; color: var(--subtle); }
 .interval-calc__result dd { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: var(--ink); }
+.calc-remind { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; }
 .interval-calc__note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--subtle); max-width: none; }
 /* suwak w kolorze atramentu zamiast niebieskiego Bootstrapa */
 .form-range::-webkit-slider-thumb { background: var(--ink); }
@@ -917,6 +918,10 @@ a:active { opacity: .68; }
 }
 .visit-date strong { font-size: 20px; line-height: 22px; color: var(--ink); }
 .saved-item .btn-sm { flex: none; }
+.saved-item--visit { align-items: flex-start; }
+.saved-item__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
+.saved-item__actions .link-btn { display: inline-flex; align-items: center; gap: 4px; }
+.link-btn svg { width: 16px; height: 16px; flex: none; }
 .saved-item__line { display: block; }
 
 @media (max-width: 1199.98px) {
@@ -1173,7 +1178,7 @@ textarea.form-control { border-radius: var(--r-lg); }
   font-size: 14px; line-height: 20px;
 }
 .booking-summary strong { font-size: 16px; white-space: nowrap; }
-.toast-body .btn { margin-top: 12px; }
+.toast-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 /* powiadomienia pod nagłówkiem, nie na nim */
 .toast-container.position-fixed { padding-top: 88px !important; }
 @media (max-width: 1199.98px) {

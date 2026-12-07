@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/style.css?v=37">
+  <link rel="stylesheet" href="css/style.css?v=38">
 </head>
 <body data-page="suspension">
   <a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -104,9 +104,12 @@
           <output id="hours-week-value" for="hours-week" aria-hidden="true">4 h tygodniowo</output>
         </div>
         <dl class="interval-calc__result">
-          <div><dt>Serwis 50 h</dt><dd><output id="next-50" for="hours-week">co ok. 3 miesiące</output></dd></div>
-          <div><dt>Serwis 200 h</dt><dd><output id="next-200" for="hours-week">raz w roku</output></dd></div>
+          <div><dt>Serwis 50 h</dt><dd><output id="next-50" for="hours-week">co ok. 3 miesiące</output>
+            <button type="button" class="link-btn calc-remind" data-remind="50">Przypomnij w kalendarzu<span class="visually-hidden"> o serwisie 50 h</span></button></dd></div>
+          <div><dt>Serwis 200 h</dt><dd><output id="next-200" for="hours-week">raz w roku</output>
+            <button type="button" class="link-btn calc-remind" data-remind="200">Przypomnij w kalendarzu<span class="visually-hidden"> o serwisie 200 h</span></button></dd></div>
         </dl>
+        <p class="visually-hidden" id="calc-status" role="status"></p>
         <p class="interval-calc__note">Liczymy od godzin jazdy. Błoto, deszcz i częste zjazdy skracają te odstępy. <a href="#porownanie">Porównaj ceny serwisu</a></p>
       </div>
     </section>
@@ -207,7 +210,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/data.js?v=25"></script>
-  <script src="js/common.js?v=31"></script>
-  <script src="js/amortyzacja.js?v=33"></script>
+  <script src="js/common.js?v=32"></script>
+  <script src="js/amortyzacja.js?v=34"></script>
 </body>
 </html>
