@@ -254,7 +254,8 @@
     const job = multi()
       ? `${plural(n, "wykonuje", "wykonują", "wykonuje")} ${state.services.length === 2 ? "obie naprawy" : `wszystkie ${Quote.count(state.services.length)}`}`
       : "";
-    count.textContent = [n, plural(n, "serwis", "serwisy", "serwisów"), state.q ? `dla „${state.q}”` : "", where, job].filter(Boolean).join(" ");
+    /* String(n): zero też trafia do zdania („0 serwisów”), filter(Boolean) zdejmuje tylko puste części */
+    count.textContent = [String(n), plural(n, "serwis", "serwisy", "serwisów"), state.q ? `dla „${state.q}”` : "", where, job].filter(Boolean).join(" ");
 
     rail.querySelectorAll(".rail-item").forEach((b) => {
       const k = b.dataset.service;
