@@ -1005,6 +1005,20 @@ a:active { opacity: .68; }
   .diag-section { padding-top: 32px; }
 }
 
+/* podpowiedzi wyszukiwania (combobox): lista pod polem, aktywna pozycja na szarym tle */
+.search-hero, .search-header { position: relative; }
+.suggest {
+  position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; right: 0;
+  max-height: 360px; overflow-y: auto; margin: 0; padding: 8px; list-style: none;
+  background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg);
+  box-shadow: 0 8px 24px rgba(11, 5, 29, .12); text-align: left;
+}
+.suggest[hidden] { display: none; }
+.suggest li { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: var(--r-sm); cursor: pointer; }
+.suggest li:hover, .suggest li[aria-selected="true"] { background: var(--surface-subtle); }
+.suggest__label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); }
+.suggest__sub { font-size: 12px; line-height: 16px; color: var(--subtle); }
+
 /* Mój rower: sekcja w panelu, odznaka i linia dopasowania */
 .bike-box__name { margin: 0; font-weight: 500; color: var(--ink); }
 .bike-box__next { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; line-height: 20px; }

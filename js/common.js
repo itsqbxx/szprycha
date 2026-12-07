@@ -502,6 +502,134 @@ const Bike = {
 };
 
 /* =========================================================
+   Ostatnio oglądane serwisy (localStorage): najnowszy pierwszy, najwyżej 8
+   ========================================================= */
+const Recent = {
+  key: "szprycha-ostatnie",
+  get() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(this.key));
+      return Array.isArray(ids) ? ids.filter((id) => SHOPS.some((s) => s.id === id)) : [];
+    } catch { return []; }
+  },
+  add(id) { localStorage.setItem(this.key, JSON.stringify([id, ...this.get().filter((x) => x !== id)].slice(0, 8))); },
+  clear() { localStorage.removeItem(this.key); }
+};
+
+/* =========================================================
+   Podpowiedzi w polu wyszukiwania (wzorzec combobox z ARIA 1.2):
+   serwisy, miasta, naprawy, ulice i marki; strzałki, Enter, Escape
+   ========================================================= */
+const Suggest = {
+  items: null,
+  /* wszystko, czego da się szukać — budowane raz, z danych serwisów */
+  all() {
+    if (this.items) return this.items;
+    const count = (n) => `${n} ${plural(n, "serwis", "serwisy", "serwisów")}`;
+    const brandsOf = (s) => [...s.authorized, ...s.dealer, ...(s.suspension?.brands || [])];
+    const cities = [...new Set(SHOPS.map((s) => s.city))];
+    const brands = [...new Set(SHOPS.flatMap(brandsOf))];
+    const streets = [...new Map(SHOPS.map((s) => [s.address.replace(/\s+\d.*$/, ""), s.city])).entries()];
+    this.items = [
+      ...SHOPS.map((s) => ({ kind: "Serwis", label: s.name, sub: `${s.address}, ${s.city}`, shop: s.id })),
+      ...cities.map((c) => ({ kind: "Miasto", label: c, sub: count(SHOPS.filter((s) => s.city === c).length), city: c })),
+      ...Object.entries(SERVICES).map(([k, v]) => ({ kind: "Naprawa", label: v, service: k,
+        sub: `od ${formatPrice(Math.min(...SHOPS.filter((s) => s.prices[k] != null).map((s) => s.prices[k])))}` })),
+      ...streets.map(([street, city]) => ({ kind: "Ulica", label: street, sub: city, q: street })),
+      ...brands.map((b) => ({ kind: "Marka", label: b, sub: count(SHOPS.filter((s) => brandsOf(s).includes(b)).length), q: b }))
+    ].map((it) => ({ ...it, norm: normalizeText(it.label) }));
+    return this.items;
+  },
+  /* najpierw początek nazwy, potem początek słowa, potem dowolne miejsce */
+  find(query) {
+    const q = normalizeText(query.trim());
+    if (!q) return [];
+    const score = (n) => (n.startsWith(q) ? 0 : n.split(/[\s./-]+/).some((w) => w.startsWith(q)) ? 1 : n.includes(q) ? 2 : 3);
+    return this.all().map((it) => ({ it, s: score(it.norm) })).filter((x) => x.s < 3)
+      .sort((a, b) => a.s - b.s).slice(0, 8).map((x) => x.it);
+  },
+  /* z podstron: karta serwisu albo strona główna z filtrem */
+  href(it) {
+    if (it.shop) return `serwis.html?id=${it.shop}`;
+    if (it.city) return `index.html?miasto=${encodeURIComponent(it.city)}#wyniki`;
+    if (it.service) return `index.html?usluga=${it.service}#wyniki`;
+    return `index.html?q=${encodeURIComponent(it.q)}#wyniki`;
+  },
+  attach(input, onPick) {
+    const id = `${input.id}-podpowiedzi`;
+    const list = document.createElement("ul");
+    Object.assign(list, { id, className: "suggest", hidden: true });
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Podpowiedzi");
+    input.closest("form").append(list);
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "false");
+    input.setAttribute("aria-controls", id);
+    let found = [];
+    let active = -1;
+
+    const close = () => {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+      active = -1;
+    };
+    const mark = (i) => {
+      active = i;
+      [...list.children].forEach((li, n) => li.setAttribute("aria-selected", String(n === i)));
+      if (i < 0) return input.removeAttribute("aria-activedescendant");
+      input.setAttribute("aria-activedescendant", `${id}-${i}`);
+      list.children[i].scrollIntoView({ block: "nearest" });
+    };
+    const open = () => {
+      found = this.find(input.value);
+      if (!found.length) return close();
+      list.innerHTML = found.map((it, i) => `<li role="option" id="${id}-${i}" aria-selected="false">
+        <span class="suggest__label">${escapeHtml(it.label)}</span><span class="suggest__sub">${it.kind}: ${escapeHtml(it.sub)}</span></li>`).join("");
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      mark(-1);
+    };
+    const pick = (i) => {
+      const it = found[i];
+      close();
+      if (it) onPick(it);
+    };
+
+    input.addEventListener("input", open);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (list.hidden) open();
+        if (!found.length) return;
+        e.preventDefault();
+        /* -1 = żadna podpowiedź (wraca do tekstu w polu) */
+        let next = active + (e.key === "ArrowDown" ? 1 : -1);
+        if (next >= found.length) next = -1;
+        if (next < -1) next = found.length - 1;
+        mark(next);
+      } else if (e.key === "Enter" && !list.hidden && active >= 0) {
+        e.preventDefault();
+        pick(active);
+      } else if (e.key === "Escape" && !list.hidden) {
+        e.preventDefault(); /* Escape zamyka listę, a nie czyści pola */
+        close();
+      } else if (e.key === "Tab") {
+        close();
+      }
+    });
+    /* mousedown zamiast click: pole nie traci fokusu, zanim wybór się zapisze */
+    list.addEventListener("mousedown", (e) => {
+      const li = e.target.closest("[role=option]");
+      if (!li) return;
+      e.preventDefault();
+      pick([...list.children].indexOf(li));
+    });
+    input.addEventListener("blur", () => setTimeout(close, 120));
+  }
+};
+
+/* =========================================================
    Plik kalendarza (.ics, RFC 5545): wizyta albo przypomnienie o serwisie.
    Powstaje w przeglądarce i od razu się pobiera — nic nie trafia na serwer.
    ========================================================= */
@@ -699,6 +827,33 @@ const Saved = {
       </div>
       ${Bike.modalHtml()}`);
     Bike.initForm();
+
+    /* wyszukiwarka w nagłówku podstron: podpowiedzi prowadzą do karty serwisu albo listy z filtrem */
+    const headerQ = document.getElementById("header-q");
+    if (headerQ) Suggest.attach(headerQ, (it) => { location.href = Suggest.href(it); });
+
+    /* „/” przenosi do wyszukiwarki; nie działa podczas pisania w polach ani przy otwartym oknie */
+    document.querySelectorAll("#f-q, #header-q").forEach((el) => el.setAttribute("aria-keyshortcuts", "/"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+      if (document.querySelector(".modal.show, .offcanvas.show")) return;
+      const visible = (el) => el && el.getClientRects().length > 0;
+      const field = [document.getElementById("f-q"), headerQ].find(visible);
+      if (field) {
+        e.preventDefault();
+        field.focus();
+        field.select();
+        return;
+      }
+      /* menu zwinięte pod hamburgera: rozwiń je i przejdź do pola wyszukiwania */
+      const menu = document.getElementById("menu");
+      if (headerQ && visible(document.querySelector(".navbar-toggler"))) {
+        e.preventDefault();
+        menu.addEventListener("shown.bs.collapse", () => headerQ.focus(), { once: true });
+        bootstrap.Collapse.getOrCreateInstance(menu).show();
+      }
+    });
 
     const panel = document.getElementById("saved-panel");
     const status = document.getElementById("saved-status");
