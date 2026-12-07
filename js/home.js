@@ -21,7 +21,6 @@
   const keys = () => (state.services.length ? state.services : ["przeglad"]);
   const multi = () => state.services.length > 1;
   const priceOf = (shop) => Quote.total(shop, keys());
-  const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   const queryInput = $("#f-q");
   const citySelect = $("#f-city");

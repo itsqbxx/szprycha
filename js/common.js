@@ -34,6 +34,10 @@ function formatPrice(value) {
   return value.toLocaleString("pl-PL") + " zł";
 }
 
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /* tekst z zewnątrz (opinie, odpowiedź AI) wstawiany do HTML */
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

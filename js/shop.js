@@ -271,14 +271,34 @@
       .filter(([k]) => shop.suspension.prices[k] != null)
       .map(([k, v]) => [`susp-${k}`, v.label, shop.suspension.prices[k]]));
   }
+  /* kosztorys ze strony głównej jako jedna pozycja: „Przegląd + napęd + hamulce, 399 zł” */
+  const quoteKeys = () => Quote.get().filter((k) => shop.prices[k] != null);
+  const quoteGroup = document.createElement("optgroup");
+  quoteGroup.label = "Twój kosztorys";
+  function fillQuoteOption() {
+    const ks = quoteKeys();
+    quoteGroup.replaceChildren();
+    if (ks.length > 1) {
+      quoteGroup.append(new Option(`${capitalize(ks.map((k) => SERVICE_SHORT[k]).join(" + "))}, ${formatPrice(Quote.total(shop, ks))}`, "quote"));
+      if (!quoteGroup.isConnected) serviceSel.insertBefore(quoteGroup, serviceSel.querySelector("optgroup"));
+    } else {
+      if (serviceSel.value === "quote") serviceSel.value = "";
+      quoteGroup.remove();
+    }
+  }
+
   function chosen() {
     const v = serviceSel.value;
     if (!v) return null;
+    if (v === "quote") {
+      const ks = quoteKeys();
+      return { label: ks.map((k) => SERVICES[k]).join(" + "), price: Quote.total(shop, ks), keys: ks };
+    }
     if (v.startsWith("susp-")) {
       const k = v.slice(5);
-      return { label: SUSPENSION_SERVICES[k].label, price: shop.suspension.prices[k] };
+      return { label: SUSPENSION_SERVICES[k].label, price: shop.suspension.prices[k], keys: [v] };
     }
-    return { label: SERVICES[v], price: shop.prices[v] };
+    return { label: SERVICES[v], price: shop.prices[v], keys: [v] };
   }
 
   /* przycisk „Zarezerwuj” w wierszu cennika otwiera okno z wybraną naprawą */
@@ -341,8 +361,12 @@
   dateInput.addEventListener("change", fillHours);
   serviceSel.addEventListener("change", summary);
   timeSel.addEventListener("change", summary);
-  /* godziny liczone od nowa przy każdym otwarciu — czas płynie, wizyty mogły się zmienić */
-  modalEl.addEventListener("show.bs.modal", fillHours);
+  /* godziny liczone od nowa przy każdym otwarciu — czas płynie, wizyty mogły się zmienić;
+     „Zarezerwuj wizytę” bez wybranej naprawy podpowiada kosztorys */
+  modalEl.addEventListener("show.bs.modal", () => {
+    if (!serviceSel.value && quoteGroup.isConnected) serviceSel.value = "quote";
+    fillHours();
+  });
   fillHours();
 
   form.addEventListener("submit", (e) => {
@@ -354,7 +378,7 @@
       return;
     }
     const c = chosen();
-    const visit = { shop: shop.id, service: c.label, price: c.price, date: dateInput.value, time: timeSel.value };
+    const visit = { shop: shop.id, service: c.label, keys: c.keys, price: c.price, date: dateInput.value, time: timeSel.value };
     Visits.add(visit);
     $("#booking-toast-body").textContent =
       `${c.label} w ${shop.name}: ${longDate(visit.date)}, ${visit.time}. Potwierdzenie przyjdzie SMS-em.`;
@@ -365,4 +389,54 @@
     dateInput.value = iso(first);
     fillHours();
   });
+
+  /* ---- kosztorys ze strony głównej: ceny wybranych napraw w tym serwisie i suma ---- */
+  const quoteBox = $("#quote-box");
+  function renderQuote() {
+    const quote = Quote.get();
+    fillQuoteOption();
+    quoteBox.hidden = quote.length < 2;
+    if (quoteBox.hidden) return;
+    const offered = quoteKeys();
+    const missing = quote.filter((k) => shop.prices[k] == null);
+    const total = Quote.total(shop, offered);
+    const others = SHOPS.filter((s) => s.id !== shop.id && Quote.covers(s, quote)).map((s) => Quote.total(s, quote));
+    let versus = "";
+    if (!missing.length && others.length) {
+      versus = total <= Math.min(...others)
+        ? `<span class="badge-tab badge-tab--lowest">Najtaniej</span> spośród ${others.length + 1} serwisów, które zrobią wszystkie naprawy`
+        : `W innych serwisach od ${formatPrice(Math.min(...others))}`;
+    }
+    quoteBox.innerHTML = `
+      <div class="quote-box__head">
+        <h3 id="quote-title">Twój kosztorys</h3>
+        <button type="button" class="link-btn" id="quote-clear">Wyczyść<span class="visually-hidden"> kosztorys</span></button>
+      </div>
+      <ul class="quote-box__list">
+        ${quote.map((k) => shop.prices[k] != null
+          ? `<li><span>${SERVICES[k]}</span><span>${formatPrice(shop.prices[k])}</span></li>`
+          : `<li class="is-missing"><span>${SERVICES[k]}</span><span>nie wykonuje</span></li>`).join("")}
+      </ul>
+      ${offered.length
+        ? `<p class="quote-box__total"><span>Razem${missing.length ? " za naprawy, które wykonuje" : ""}</span><strong>${formatPrice(total)}</strong></p>
+           <p class="quote-box__meta">${readyHtml(readyDays(shop, offered))}${versus ? `<span>${versus}</span>` : ""}</p>`
+        : `<p class="quote-box__meta">Ten serwis nie wykonuje żadnej z tych napraw.</p>`}
+      <div class="quote-box__actions">
+        ${offered.length > 1 ? `<button type="button" class="btn btn-primary-ink" id="quote-book">Zarezerwuj ${missing.length ? "te naprawy" : "wszystkie naprawy"}</button>` : ""}
+        <a class="btn btn-secondary-ink" href="index.html?usluga=${quote.join(",")}#wyniki">${missing.length ? "Znajdź serwis, który zrobi wszystko" : "Porównaj w innych serwisach"}</a>
+      </div>`;
+  }
+  quoteBox.addEventListener("click", (e) => {
+    const book = e.target.closest("#quote-book");
+    if (book) {
+      serviceSel.value = "quote";
+      modal.show(book);
+    }
+    if (e.target.closest("#quote-clear")) {
+      Quote.set([]);
+      renderQuote();
+      $("#panel-ceny").focus(); /* fokus nie ginie razem z ramką */
+    }
+  });
+  renderQuote();
 })();

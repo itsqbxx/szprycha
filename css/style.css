@@ -998,6 +998,28 @@ a:active { opacity: .68; }
 .offer-row--price .offer-row__badges { right: 140px; }
 .offer-row__book { position: relative; z-index: 2; }
 
+/* kosztorys na karcie serwisu: naprawy z cenami, suma, czas i porównanie z innymi serwisami */
+.quote-box {
+  display: grid; gap: 12px; max-width: 640px; margin-bottom: 16px; padding: 20px 24px;
+  background: var(--canvas); border: 1px solid var(--ink); border-radius: var(--r-lg);
+}
+.quote-box[hidden] { display: none; }
+.quote-box__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.quote-box__head h3 { font-size: 18px; line-height: 24px; margin: 0; }
+.quote-box__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 20px; }
+.quote-box__list li { display: flex; justify-content: space-between; gap: 16px; }
+.quote-box__list li > span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+.quote-box__list .is-missing, .quote-box__list .is-missing > span:last-child { color: var(--subtle); }
+.quote-box__list .is-missing > span:first-child { text-decoration: line-through; }
+.quote-box__total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; max-width: none; margin: 0; padding-top: 12px; border-top: 1px solid var(--hairline); color: var(--ink); font-weight: 500; }
+.quote-box__total strong { font-size: 20px; line-height: 24px; }
+.quote-box__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; max-width: none; margin: 0; font-size: 14px; line-height: 20px; color: var(--subtle); }
+.quote-box__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* przycisk wyglądający jak link (Wyczyść, Edytuj, Usuń) */
+.link-btn { padding: 0; border: 0; background: none; color: var(--ink); font: 500 14px/20px var(--font-ui); text-decoration: underline; text-underline-offset: 2px; }
+.link-btn:hover { color: var(--link-hover); }
+
 .hours-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; }
 .hours-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 8px 24px; }
 .hours-table { width: 100%; }
