@@ -221,18 +221,51 @@ const visitTime = (v) => new Date(`${v.date}T${v.time.padStart(5, "0")}`).getTim
 const Visits = {
   key: "szprycha-wizyty",
   all() { try { return JSON.parse(localStorage.getItem(this.key)) || []; } catch { return []; } },
-  /* tylko nadchodzące, od najbliższej — minione wypadają przy następnym zapisie */
+  /* nadchodzące, od najbliższej */
   upcoming() {
     const now = Date.now();
     return this.all().filter((v) => visitTime(v) > now).sort((a, b) => visitTime(a) - visitTime(b));
   },
+  /* minione, od najnowszej — można je ocenić */
+  past() {
+    const now = Date.now();
+    return this.all().filter((v) => visitTime(v) <= now).sort((a, b) => visitTime(b) - visitTime(a));
+  },
+  /* przy zapisie wypadają tylko wizyty starsze niż rok */
+  kept() {
+    const limit = Date.now() - 365 * 864e5;
+    return this.all().filter((v) => visitTime(v) > limit);
+  },
   add(visit) {
     const saved = { id: String(Date.now()), ...visit };
-    this.save([...this.upcoming(), saved]);
+    this.save([...this.kept(), saved]);
     return saved;
   },
-  cancel(id) { this.save(this.upcoming().filter((v) => v.id !== id)); },
+  cancel(id) { this.save(this.kept().filter((v) => v.id !== id)); },
   save(list) { localStorage.setItem(this.key, JSON.stringify(list)); Saved.refresh(); }
+};
+
+/* =========================================================
+   Twoje opinie (localStorage): jedna na serwis, zwykle po konkretnej wizycie.
+   To wersja demonstracyjna — opinia zostaje w tej przeglądarce.
+   ========================================================= */
+const Reviews = {
+  key: "szprycha-opinie",
+  words: ["", "źle", "słabo", "przeciętnie", "dobrze", "świetnie"],
+  all() {
+    try {
+      const data = JSON.parse(localStorage.getItem(this.key));
+      return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    } catch { return {}; }
+  },
+  get(shopId) { return this.all()[shopId] || null; },
+  set(shopId, review) { this.save({ ...this.all(), [shopId]: review }); },
+  remove(shopId) {
+    const all = this.all();
+    delete all[shopId];
+    this.save(all);
+  },
+  save(all) { localStorage.setItem(this.key, JSON.stringify(all)); Saved.refresh(); }
 };
 
 /* =========================================================
@@ -409,6 +442,10 @@ const Saved = {
             <h3 class="visits__title" id="visits-title" tabindex="-1">Twoje wizyty</h3>
             <ul class="saved-list" id="visits-list"></ul>
           </div>
+          <div class="visits" id="past-visits" hidden>
+            <h3 class="visits__title" id="past-title">Minione wizyty</h3>
+            <ul class="saved-list" id="past-list"></ul>
+          </div>
           <p class="visually-hidden" id="saved-status" role="status"></p>
         </div>
       </div>
@@ -514,6 +551,25 @@ const Saved = {
             <button type="button" class="link-btn" data-ics-visit="${v.id}">${ICONS.niedziela}Do kalendarza<span class="visually-hidden">: ${what}</span></button>
             <button type="button" class="btn btn-secondary-ink btn-sm" data-cancel-visit="${v.id}">Odwołaj<span class="visually-hidden">: ${what}</span></button>
           </span></span>
+      </li>`;
+    }).join("");
+
+    /* minione wizyty z ostatnich 60 dni: „Oceń wizytę” albo Twoja ocena */
+    const past = Visits.past().filter((v) => SHOPS.some((s) => s.id === v.shop) && Date.now() - visitTime(v) < 60 * 864e5).slice(0, 3);
+    document.getElementById("past-visits").hidden = !past.length;
+    document.getElementById("past-list").innerHTML = past.map((v) => {
+      const shop = SHOPS.find((s) => s.id === v.shop);
+      const review = Reviews.get(shop.id);
+      const d = new Date(`${v.date}T12:00`);
+      const href = `serwis.html?id=${shop.id}&amp;ocen=${v.id}#opinie`;
+      return `<li class="saved-item saved-item--visit">
+        <span class="visit-date visit-date--past" aria-hidden="true"><strong>${d.getDate()}</strong>${d.toLocaleDateString("pl-PL", { month: "short" })}</span>
+        <span class="saved-item__text"><a href="serwis.html?id=${shop.id}">${shop.name}</a>
+          <span class="saved-item__line">${longDate(v.date)}</span>
+          <span class="saved-item__line text-subtle">${v.service}</span>
+          <span class="saved-item__actions">${review
+            ? `<span>Twoja ocena: ${review.stars} na 5</span><a class="link-btn" href="${href}">Zmień opinię<span class="visually-hidden"> o ${shop.name}</span></a>`
+            : `<a class="btn btn-primary-ink btn-sm" href="${href}">Oceń wizytę<span class="visually-hidden"> w ${shop.name}, ${longDate(v.date)}</span></a>`}</span></span>
       </li>`;
     }).join("");
   }
