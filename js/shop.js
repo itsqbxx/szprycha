@@ -470,6 +470,8 @@
     refreshWhen();
   });
 
+  Recent.add(shop.id); /* „Ostatnio oglądane” na stronie głównej */
+
   /* ---- Mój rower: czy ten serwis go zna (dealer marki, amortyzacja, specjalizacja) ---- */
   function renderBikeFit() {
     const el = $("#bike-fit");
