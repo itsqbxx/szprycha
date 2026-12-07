@@ -616,6 +616,11 @@ a:active { opacity: .68; }
 .offer-row__when { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 14px; line-height: 20px; color: var(--subtle); }
 .offer-row__when > span:first-child:not(.ribbon)::first-letter { text-transform: uppercase; }
 .offer-row__open.is-open { color: var(--positive); }
+/* czas naprawy: „od ręki” to sygnał (zielony jak „otwarte”), dni robocze — zwykła informacja */
+.ready { display: inline-flex; align-items: center; gap: 4px; }
+.ready svg { width: 16px; height: 16px; flex: none; }
+.ready--now { color: var(--positive); font-weight: 500; }
+.offer-row__ready { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--subtle); }
 .offer-row__price { display: grid; grid-template-columns: auto 16px; align-items: center; column-gap: 4px; text-align: right; }
 .offer-row__price strong { font-size: 16px; line-height: 20px; color: var(--ink); white-space: nowrap; }
 .offer-row__price svg { width: 16px; height: 16px; color: var(--ink); }
@@ -1203,6 +1208,12 @@ textarea.form-control { border-radius: var(--r-lg); }
 .shop-auth { display: grid; gap: 12px; margin: -8px 0 24px; }
 .shop-auth__label { display: block; font-size: 14px; line-height: 20px; color: var(--subtle); margin-bottom: 4px; }
 .shop-auth .badge-auth, .shop-auth .badge-dealer { height: 28px; font-size: 14px; padding: 0 10px; }
+
+/* udogodnienia na karcie serwisu: ikona i etykieta, bez koloru (informacja, nie sygnał) */
+.amenities { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -8px 0 24px; padding: 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+.amenities:empty { display: none; }
+.amenities li { display: inline-flex; align-items: center; gap: 6px; }
+.amenities svg { width: 18px; height: 18px; flex: none; color: var(--subtle); }
 
 
 /* =========================================================

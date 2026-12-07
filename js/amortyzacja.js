@@ -39,8 +39,6 @@
     ).sort((a, b) => a.suspension.prices[state.service] - b.suspension.prices[state.service]);
   }
 
-  const daysText = (n) => n === 1 ? "1 dzień roboczy" : `${n} dni ${n < 5 ? "robocze" : "roboczych"}`;
-
   function row(shop, cheapestId) {
     const price = shop.suspension.prices[state.service];
     const auth = shop.authorized.filter((a) => SUSPENSION_BRANDS.some((b) => a.includes(b)));
@@ -61,7 +59,7 @@
         ${auth.length ? `<p class="offer-row__auth">${auth.map((a) => `<span class="badge-auth">${a}</span>`).join(" ")}</p>` : ""}
       </div>
       <div class="offer-row__when">
-        <span>Gotowe w ${daysText(shop.suspension.days)}</span>
+        <span>Gotowe w ${workDays(shop.suspension.days)}</span>
         <span>Termin przyjęcia: ${slotText(shop)}</span>
       </div>
       <div class="offer-row__price">

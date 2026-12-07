@@ -19,11 +19,46 @@ const ICONS = {
   chevron:     svg('<path d="m9 5 7 7-7 7"/>'),
   close:       svg('<path d="M6 6l12 12M18 6 6 18"/>'),
   compare:     svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
-  share:       svg('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/>')
+  share:       svg('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/>'),
+  clock:       svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  /* udogodnienia */
+  zastepczy:   svg('<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 10 9h6l2.5 7.5M10 9l2 7.5H5.5M8.5 7h3M16 9V6.5h1.5"/>'),
+  dowoz:       svg('<path d="M2 7h11v9H2zM13 10h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>'),
+  sklep:       svg('<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>'),
+  stanowisko:  svg('<path d="M15.5 3.5a5 5 0 0 0-5.3 6.9l-6.7 6.7a2 2 0 0 0 2.8 2.8l6.7-6.7a5 5 0 0 0 6.9-5.3l-3 3-2.8-.7-.7-2.8z"/>'),
+  karta:       svg('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 9.5h18M7 15h3"/>'),
+  niedziela:   svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>')
 };
 
 function formatPrice(value) {
   return value.toLocaleString("pl-PL") + " zł";
+}
+
+/* tekst z zewnątrz (opinie, odpowiedź AI) wstawiany do HTML */
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+/* czas naprawy w dniach roboczych; 0 = od ręki, podczas wizyty */
+function workDays(n) {
+  return n === 1 ? "1 dzień roboczy" : `${n} dni ${n < 5 ? "robocze" : "roboczych"}`;
+}
+function readyText(days) {
+  return days === 0 ? "od ręki" : `w ${workDays(days)}`;
+}
+/* kilka napraw naraz: rower gotowy, gdy skończy się najdłuższa */
+function readyDays(shop, keys) {
+  return Math.max(0, ...keys.map((k) => shop.turnaround[k] ?? 0));
+}
+function readyHtml(days) {
+  return `<span class="ready ${days === 0 ? "ready--now" : ""}">${ICONS.clock}Gotowe ${readyText(days)}</span>`;
+}
+
+/* udogodnienia z danych plus otwarcie w niedzielę wyliczone z godzin */
+function amenitiesOf(shop) {
+  const list = Object.keys(AMENITIES).filter((k) => shop.amenities.includes(k)).map((k) => ({ key: k, label: AMENITIES[k] }));
+  if (shop.hours[0]) list.push({ key: "niedziela", label: "Otwarte w niedzielę" });
+  return list;
 }
 
 function isOpenNow(shop, now = new Date()) {

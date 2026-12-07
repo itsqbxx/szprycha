@@ -74,6 +74,7 @@
       <div class="offer-row__shop"><h3>${SERVICES[key]}</h3></div>
       <div class="offer-row__meta">
         <p class="offer-row__sub">Średnio ${formatPrice(Math.round(avg))} w ${all.length} serwisach</p>
+        <p class="offer-row__ready">${readyHtml(shop.turnaround[key])}</p>
       </div>
       <div class="offer-row__when">${diff >= 8 ? `<span class="ribbon ribbon--pricier">${note}</span>` : `<span>${note}</span>`}</div>
       <div class="offer-row__price">
@@ -90,13 +91,16 @@
   $("#shop-auth").innerHTML = authHtml.join("");
   $("#shop-auth").hidden = !authHtml.length;
 
+  /* udogodnienia: rower zastępczy, dowóz, części, niedziela… */
+  $("#shop-amenities").innerHTML = amenitiesOf(shop).map((a) => `<li>${ICONS[a.key]}${a.label}</li>`).join("");
+
   /* zakładka „Amortyzacja” — tylko dla serwisów zawieszeń */
   if (shop.suspension) {
     const sp = shop.suspension;
     $("#tab-amort-item").classList.remove("d-none");
     $("#amort-meta").innerHTML =
       `<span class="filter-chip filter-chip--static">Marki: ${sp.brands.join(", ")}</span>
-       <span class="filter-chip filter-chip--static">Gotowe w ${sp.days} ${sp.days === 1 ? "dzień" : sp.days < 5 ? "dni robocze" : "dni roboczych"}</span>`;
+       <span class="filter-chip filter-chip--static">Gotowe w ${workDays(sp.days)}</span>`;
     $("#amort-list").innerHTML = Object.entries(SUSPENSION_SERVICES).filter(([k]) => sp.prices[k] != null).map(([key, v]) => {
       const all = SHOPS.filter((s) => s.suspension?.prices[key] != null).map((s) => s.suspension.prices[key]);
       const lowest = sp.prices[key] === Math.min(...all) && all.length > 1;
@@ -193,6 +197,7 @@
           "opens": hour(range[0]),
           "closes": hour(range[1])
         }).filter(Boolean),
+        "amenityFeature": amenitiesOf(shop).map((a) => ({ "@type": "LocationFeatureSpecification", "name": a.label, "value": true })),
         "aggregateRating": { "@type": "AggregateRating", "ratingValue": shop.rating, "reviewCount": shop.reviews, "bestRating": 5, "worstRating": 1 },
         "review": REVIEWS[shop.id].map((r) => ({
           "@type": "Review",
