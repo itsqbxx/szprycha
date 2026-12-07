@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Co dolega rowerowi? Opisz objawy, a podpowiemy naprawę | Szprycha</title>
-  <meta name="description" content="Opisz objawy własnymi słowami albo powiedz je na głos. Podpowiemy, która naprawa roweru pasuje, ile kosztuje i który serwis zrobi ją najszybciej. Lista kontrolna przed sezonem.">
+  <title>Wirtualny mechanik: zapytaj, co dolega rowerowi | Szprycha</title>
+  <meta name="description" content="Zapytaj wirtualnego mechanika, co mogło się zepsuć w rowerze. Opisz objawy albo powiedz je na głos, a podpowie naprawę, cenę i serwis. Lista kontrolna przed sezonem.">
   <link rel="icon" href="assets/img/logo.svg?v=7" type="image/svg+xml">
   <link rel="canonical" href="https://itsqbxx.github.io/szprycha/diagnoza.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Szprycha">
   <meta property="og:locale" content="pl_PL">
-  <meta property="og:title" content="Co dolega rowerowi? Opisz objawy, a podpowiemy naprawę">
-  <meta property="og:description" content="Opisz objawy własnymi słowami albo powiedz je na głos. Podpowiemy, która naprawa pasuje, ile kosztuje i kto zrobi ją najszybciej.">
+  <meta property="og:title" content="Wirtualny mechanik: zapytaj, co dolega rowerowi">
+  <meta property="og:description" content="Opisz objawy albo powiedz je na głos, a wirtualny mechanik podpowie, co mogło się zepsuć, ile kosztuje naprawa i gdzie ją zrobić.">
   <meta property="og:url" content="https://itsqbxx.github.io/szprycha/diagnoza.html">
   <meta property="og:image" content="https://itsqbxx.github.io/szprycha/assets/img/og-szprycha.png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/style.css?v=46">
+  <link rel="stylesheet" href="css/style.css?v=47">
 </head>
 <body data-page="diagnosis">
   <a class="skip-link" href="#tresc">Przejdź do treści</a>
@@ -61,95 +61,76 @@
 
   <main id="tresc">
     <noscript>
-      <div class="container-wide"><p class="noscript-note">Podpowiedź naprawy działa w JavaScripcie. Włącz go w ustawieniach przeglądarki albo <a href="index.html#ceny">sprawdź ceny napraw</a>.</p></div>
+      <div class="container-wide"><p class="noscript-note">Wirtualny mechanik działa w JavaScripcie. Włącz go w ustawieniach przeglądarki albo <a href="index.html#ceny">sprawdź ceny napraw</a>.</p></div>
     </noscript>
     <section class="container-wide" aria-labelledby="diag-title">
-      <div class="hero-band hero-band--split">
-        <div class="hero-band__copy">
+      <div class="hero-band hero-band--chat">
+        <div class="chat-intro">
           <h1 id="diag-title" class="display-hero">Co dolega rowerowi?</h1>
-          <p>Opisz objawy własnymi słowami albo powiedz je na głos. Podpowiemy, która naprawa pasuje, ile kosztuje i który serwis zrobi ją najszybciej.</p>
-          <a class="btn btn-light-pill" href="#opis">Opisz problem</a>
+          <p class="chat-intro__lead">Zapytaj wirtualnego mechanika. Opisz objawy własnymi słowami albo powiedz je na głos, a podpowie, co mogło się zepsuć, ile kosztuje naprawa i który serwis zrobi ją najtaniej.</p>
+          <p class="chat-intro__note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>To podpowiedź na podstawie opisu, a nie oględziny. Prawdziwa usterka może być zupełnie inna, dlatego pewność da dopiero mechanik w serwisie.</span>
+          </p>
+          <a class="chat-intro__link" href="#lista">Wolisz sprawdzić rower sam? Lista kontrolna przed sezonem</a>
         </div>
-        <figure class="hero-band__art">
-          <img src="assets/img/diagnoza.svg?v=1" alt="Ilustracja: koło roweru z tarczą hamulcową i dymek z falą dźwięku" width="320" height="360">
-        </figure>
+
+        <!-- czat; data-ai-proxy: adres serwera pośredniczącego z katalogu ai-proxy/ (pusty: wbudowana baza objawów) -->
+        <div class="chat" id="czat" data-ai-proxy="">
+          <div class="chat__head">
+            <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/><path d="M24 11v26M11 24h26M14.8 14.8l18.4 18.4M33.2 14.8 14.8 33.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div class="chat__who">
+              <h2 class="chat__name" id="chat-title">Wirtualny mechanik</h2>
+              <p class="chat__presence"><span class="chat__dot" aria-hidden="true"></span><span id="chat-presence">Podpowiada na podstawie opisu</span></p>
+            </div>
+            <button type="button" class="link-btn chat__reset" id="chat-reset" hidden>Nowa rozmowa</button>
+          </div>
+          <div class="chat__log" id="chat-log" role="log" aria-label="Rozmowa z wirtualnym mechanikiem" tabindex="0"></div>
+          <form class="chat__composer" id="chat-form" novalidate>
+            <div class="chat__field">
+              <label class="visually-hidden" for="chat-input">Wiadomość do mechanika</label>
+              <textarea class="chat__input" id="chat-input" rows="1" maxlength="600" placeholder="Opisz, co się dzieje z rowerem" aria-describedby="chat-keys chat-error" enterkeyhint="send"></textarea>
+              <button type="button" class="chat-btn chat-btn--mic" id="chat-mic" aria-pressed="false" aria-describedby="chat-mic-note" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="visually-hidden">Powiedz zamiast pisać</span>
+              </button>
+              <button type="submit" class="chat-btn chat-btn--send" id="chat-send">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="visually-hidden">Wyślij</span>
+              </button>
+            </div>
+            <p class="chat__error" id="chat-error" hidden></p>
+            <p class="chat__note">Mechanik może się mylić. Nie wpisuj danych osobowych.</p>
+            <p class="visually-hidden" id="chat-keys">Enter wysyła wiadomość, Shift z Enterem dodaje nowy wiersz.</p>
+            <p class="visually-hidden" id="chat-mic-note">Dyktowanie w Chrome i Edge przetwarzają serwery Google lub Microsoft.</p>
+            <p class="visually-hidden" id="chat-status" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
 
-    <section class="container-wide diag-section" id="opis" aria-labelledby="opis-title">
-      <h2 id="opis-title" class="visually-hidden">Podpowiedź naprawy</h2>
-      <ul class="nav tabs" id="diag-tabs" role="tablist">
-        <li class="nav-item" role="presentation"><button class="tab active" id="tab-opis" data-bs-toggle="tab" data-bs-target="#panel-opis" type="button" role="tab" aria-controls="panel-opis" aria-selected="true">Opisz problem</button></li>
-        <li class="nav-item" role="presentation"><button class="tab" id="tab-lista" data-bs-toggle="tab" data-bs-target="#panel-lista" type="button" role="tab" aria-controls="panel-lista" aria-selected="false">Lista kontrolna</button></li>
-      </ul>
-
-      <div class="diag-layout">
-        <div class="tab-content">
-          <!-- opis objawów: tekst albo dyktowanie, podpowiedź lokalna albo z DeepSeek -->
-          <div class="tab-pane fade show active" id="panel-opis" role="tabpanel" aria-labelledby="tab-opis" tabindex="0">
-            <form class="diag-card" id="diag-form" novalidate>
-              <label for="diag-text" class="form-label diag-card__label">Co się dzieje z rowerem?</label>
-              <div class="diag-input">
-                <textarea id="diag-text" class="form-control" rows="5" maxlength="600" aria-describedby="diag-hint diag-error" placeholder="np. przy hamowaniu z przodu coś głośno piszczy, a łańcuch przeskakuje na najmniejszej zębatce"></textarea>
-                <button type="button" class="mic-btn" id="diag-mic" aria-describedby="diag-mic-note" hidden>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                  <span id="diag-mic-label">Powiedz</span>
-                </button>
-              </div>
-              <p class="form-text" id="diag-hint">Napisz, co słychać, co czuć i kiedy to się dzieje. <span id="diag-count">Do 600 znaków.</span></p>
-              <p class="invalid-feedback" id="diag-error">Opisz objawy albo wybierz jeden z częstych problemów poniżej.</p>
-              <p class="diag-mic-status" id="diag-mic-status" role="status"></p>
-              <p class="visually-hidden" id="diag-mic-note">Dyktowanie w Chrome i Edge przetwarzają serwery Google lub Microsoft.</p>
-
-              <fieldset class="symptoms">
-                <legend class="form-label">Częste problemy</legend>
-                <div class="symptom-chips" id="diag-chips"></div>
-              </fieldset>
-
-              <div class="diag-buttons">
-                <button type="submit" class="btn btn-primary-ink">Podpowiedz naprawę</button>
-                <button type="button" class="btn btn-secondary-ink" id="diag-ai" aria-describedby="ai-state">Zapytaj AI</button>
-                <p class="diag-buttons__note" id="ai-state"></p>
-              </div>
-
-              <details class="ai-settings" id="ai-settings">
-                <summary>Ustawienia AI (DeepSeek)</summary>
-                <div class="ai-settings__body">
-                  <p>„Zapytaj AI” wysyła opis do modelu DeepSeek, który rozumie też nietypowe objawy. Potrzebny jest Twój klucz API z <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com</a>.</p>
-                  <label for="ai-key" class="form-label">Klucz API DeepSeek</label>
-                  <input id="ai-key" type="password" class="form-control" autocomplete="off" spellcheck="false" aria-describedby="ai-key-note">
-                  <div class="form-check mt-2">
-                    <input class="form-check-input" type="checkbox" id="ai-remember">
-                    <label class="form-check-label" for="ai-remember">Zapamiętaj w tej przeglądarce</label>
-                  </div>
-                  <div class="ai-settings__actions">
-                    <button type="button" class="btn btn-secondary-ink btn-sm" id="ai-save">Zapisz klucz</button>
-                    <button type="button" class="link-btn" id="ai-forget" hidden>Usuń klucz</button>
-                  </div>
-                  <p class="ai-settings__note" id="ai-key-note">Opis trafia wprost do DeepSeek, którego serwery są w Chinach. Nie wpisuj w nim danych osobowych. Klucz zostaje w Twojej przeglądarce i jest wysyłany tylko do api.deepseek.com. Bez „Zapamiętaj” znika po zamknięciu karty.</p>
-                  <p class="ai-settings__status" id="ai-status" role="status"></p>
-                </div>
-              </details>
-            </form>
-          </div>
-
-          <!-- lista kontrolna: każdy punkt „W porządku” albo „Do naprawy” -->
-          <div class="tab-pane fade" id="panel-lista" role="tabpanel" aria-labelledby="tab-lista" tabindex="0">
-            <form class="diag-card" id="check-form">
-              <p class="diag-card__lead">Przed pierwszą jazdą w sezonie sprawdź rower w 10 minut. Zaznacz, co wymaga naprawy, a złożymy z tego kosztorys.</p>
-              <ol class="checklist" id="checklist"></ol>
-              <div class="checklist__foot">
-                <p class="checklist__progress" id="check-progress">Sprawdzono 0 z 9</p>
-                <button type="reset" class="link-btn">Zacznij od nowa</button>
-              </div>
-            </form>
-          </div>
+    <section class="container-wide diag-section" id="lista" aria-labelledby="lista-title">
+      <div class="section-intro">
+        <div>
+          <p class="section-intro__line">10 minut przed pierwszą jazdą w sezonie</p>
+          <h2 id="lista-title">Lista kontrolna przed sezonem</h2>
         </div>
+      </div>
+      <div class="diag-layout">
+        <!-- każdy punkt: „W porządku” albo „Do naprawy”; naprawy składają się w kosztorys obok -->
+        <form class="diag-card" id="check-form">
+          <p class="diag-card__lead">Sprawdź po kolei każdy punkt. Zaznacz, co wymaga naprawy, a złożymy z tego kosztorys.</p>
+          <ol class="checklist" id="checklist"></ol>
+          <div class="checklist__foot">
+            <p class="checklist__progress" id="check-progress">Sprawdzono 0 z 9</p>
+            <button type="reset" class="link-btn">Zacznij od nowa</button>
+          </div>
+        </form>
 
         <aside class="diag-result" aria-labelledby="result-title">
-          <h2 class="diag-result__title" id="result-title" tabindex="-1">Podpowiedź</h2>
+          <h3 class="diag-result__title" id="result-title">Kosztorys z listy</h3>
           <div id="diag-result">
-            <p class="diag-result__empty">Opisz objawy albo zaznacz w liście kontrolnej, co wymaga naprawy. Pokażemy pasujące naprawy, ceny i serwisy, które zrobią je od ręki.</p>
+            <p class="diag-result__empty">Zaznacz „Do naprawy” przy punktach, które wymagają uwagi. Pokażemy naprawy, ceny i serwisy, które zrobią je od ręki.</p>
           </div>
           <p class="visually-hidden" id="diag-status" role="status"></p>
         </aside>
@@ -157,22 +138,22 @@
     </section>
 
     <section class="container-wide value-section" aria-labelledby="jak-title">
-      <h2 id="jak-title" class="mb-4">Skąd bierze się podpowiedź</h2>
+      <h2 id="jak-title" class="mb-4">Jak działa wirtualny mechanik</h2>
       <div class="value-grid value-grid--plain">
         <article class="value-tile value-tile--plain">
-          <h3>Bez AI</h3>
-          <p>„Podpowiedz naprawę” szuka w opisie znanych objawów, takich jak pisk, przeskakiwanie czy bicie koła. Działa w przeglądarce i nic nie wysyła.</p>
+          <h3>Opisz po swojemu</h3>
+          <p>Napisz tak, jak opowiadasz znajomemu: co słychać, co czuć i kiedy. Możesz też kliknąć mikrofon i powiedzieć to na głos.</p>
         </article>
         <article class="value-tile value-tile--plain">
-          <h3>Z AI</h3>
-          <p>„Zapytaj AI” pyta model DeepSeek, który rozumie też opisy nietypowe. Odpowiedź zawsze dotyczy napraw z naszego cennika.</p>
+          <h3>Naprawa, cena i serwis</h3>
+          <p>Mechanik podpowie, które naprawy pasują, ile kosztują w serwisach Szprychy i gdzie zrobisz wszystko najtaniej. O szczegóły dopytasz w kolejnej wiadomości.</p>
         </article>
         <article class="value-tile value-tile--plain">
-          <h3>Głosem</h3>
-          <p>Przycisk „Powiedz” zamienia mowę na tekst. Działa w Chrome i Edge, które przetwarzają nagranie na swoich serwerach.</p>
+          <h3>Podpowiedź, nie wyrok</h3>
+          <p>Odpowiedź opiera się tylko na opisie. Prawdziwa usterka może być zupełnie inna, dlatego ostatnie słowo zawsze należy do serwisu.</p>
         </article>
       </div>
-      <p class="auth-note">To podpowiedź, nie diagnoza mechanika. Jeśli hamulce nie działają albo coś pękło, nie jedź rowerem i umów naprawę.</p>
+      <p class="auth-note">Odpowiedzi pisze model AI DeepSeek, a gdy nie odpowiada, wbudowana baza objawów Szprychy. Pod każdą odpowiedzią widać, skąd pochodzi. Rozmowa trafia na serwery DeepSeek w Chinach, dlatego nie wpisuj w niej danych osobowych. Jeśli hamulce nie działają albo coś pękło, nie jedź rowerem.</p>
     </section>
   </main>
 
@@ -212,6 +193,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/data.js?v=25"></script>
   <script src="js/common.js?v=36"></script>
-  <script src="js/diagnoza.js?v=3"></script>
+  <script src="js/diagnoza.js?v=4"></script>
 </body>
 </html>
