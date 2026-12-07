@@ -126,4 +126,26 @@
   });
 
   render();
+
+  /* ---- kalkulator: co ile wypada serwis przy danej liczbie godzin jazdy w tygodniu ---- */
+  const range = document.getElementById("hours-week");
+  function every(serviceHours, perWeek) {
+    const weeks = serviceHours / perWeek;
+    if (weeks >= 50) return "raz w roku"; /* serwis i tak co najmniej raz w roku */
+    if (weeks < 8) {
+      const n = Math.round(weeks);
+      return `co ok. ${n} ${plural(n, "tydzień", "tygodnie", "tygodni")}`;
+    }
+    const m = Math.round(weeks / 4.345);
+    return m >= 12 ? "raz w roku" : `co ok. ${m} ${plural(m, "miesiąc", "miesiące", "miesięcy")}`;
+  }
+  function updateCalc() {
+    const h = Number(range.value);
+    document.getElementById("hours-week-value").textContent = `${h} h tygodniowo`;
+    range.setAttribute("aria-valuetext", `${h} ${plural(h, "godzina", "godziny", "godzin")} tygodniowo`);
+    document.getElementById("next-50").textContent = every(50, h);
+    document.getElementById("next-200").textContent = every(200, h);
+  }
+  range.addEventListener("input", updateCalc);
+  updateCalc();
 })();
