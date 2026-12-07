@@ -919,6 +919,92 @@ a:active { opacity: .68; }
 .visit-date strong { font-size: 20px; line-height: 22px; color: var(--ink); }
 .visit-date--past { background: none; box-shadow: inset 0 0 0 1px var(--hairline); }
 
+/* =========================================================
+   Diagnoza: opis objawów (tekst albo głos), lista kontrolna, podpowiedź obok
+   ========================================================= */
+.hero-band__aside { margin: 16px 0 0; text-align: center; font-size: 14px; line-height: 20px; color: var(--on-primary); }
+.hero-band__aside a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.hero-band__aside a:hover { color: var(--on-primary); opacity: .8; }
+.diag-section { padding-top: 48px; }
+.diag-section .tabs { margin-bottom: 24px; }
+.diag-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 24px; align-items: start; }
+.diag-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-xl); padding: 24px; }
+.diag-card__label { font-size: 18px; line-height: 24px; font-weight: 700; margin-bottom: 12px; }
+.diag-card__lead { margin: 0 0 20px; max-width: 60ch; }
+.diag-input { position: relative; }
+.diag-input textarea { min-height: 148px; padding-bottom: 64px; resize: vertical; }
+/* dyktowanie: przycisk w rogu pola; w trakcie nagrywania czerwony z migającą kropką */
+.mic-btn {
+  position: absolute; right: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 12px;
+  border: 0; border-radius: var(--r-full); background: var(--primary); color: var(--on-primary);
+  font: 500 14px/16px var(--font-ui);
+}
+.mic-btn:hover { background: var(--primary-hover); }
+.mic-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mic-btn svg { width: 20px; height: 20px; flex: none; }
+.mic-btn.is-recording { background: var(--negative); }
+.mic-btn.is-recording::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: mic-pulse 1s ease-in-out infinite; }
+@keyframes mic-pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .mic-btn.is-recording::before { animation: none; } }
+.diag-mic-status { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+.diag-mic-status:empty { margin: 0; }
+.diag-card .invalid-feedback.is-shown { display: block; }
+.symptoms { margin-top: 20px; }
+.symptom-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.diag-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; }
+.diag-buttons__note { margin: 0; font-size: 14px; line-height: 20px; color: var(--subtle); }
+.diag-buttons__note:empty { display: none; }
+.ai-settings { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+.ai-settings summary { width: max-content; max-width: 100%; font-weight: 500; color: var(--ink); cursor: pointer; }
+.ai-settings__body { max-width: 520px; padding-top: 16px; }
+.ai-settings__body p { font-size: 14px; line-height: 20px; }
+.ai-settings__actions { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.ai-settings__note { margin: 12px 0 0; color: var(--subtle); }
+.ai-settings__status { margin: 8px 0 0; color: var(--ink); font-weight: 500; }
+.ai-settings__status:empty { margin: 0; }
+
+/* podpowiedź: przyklejona obok formularza, na wąskim ekranie pod nim */
+.diag-result { position: sticky; top: 96px; padding: 24px; background: var(--surface-container); border-radius: var(--r-xl); }
+.diag-result__title { margin: 0 0 12px; font-size: 20px; line-height: 28px; }
+.diag-result__title:focus { outline: none; }
+.diag-result__empty { margin: 0; color: var(--subtle); }
+.diag-result__source { margin: 0 0 12px; font-size: 12px; line-height: 16px; color: var(--subtle); }
+.diag-result__ok { margin: 0 0 8px; font-weight: 700; color: var(--positive); }
+.diag-result__error { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--negative); border-radius: var(--r-sm); background: var(--canvas); font-size: 14px; line-height: 20px; color: var(--ink); }
+.diag-result[aria-busy="true"] { opacity: .6; }
+.diag-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.diag-item { padding: 16px; background: var(--canvas); border-radius: var(--r-lg); }
+.diag-item__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.diag-item h3 { margin: 0; font-size: 16px; line-height: 20px; }
+.diag-item p { margin: 6px 0 0; font-size: 14px; line-height: 20px; }
+.diag-item__found { color: var(--subtle); }
+.diag-item__meta { font-weight: 500; color: var(--ink); }
+.badge-tab--urgent { background: var(--discount-badge); }
+.diag-advice { margin: 12px 0 0; font-size: 14px; line-height: 20px; }
+.diag-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; max-width: none; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--border-strong); color: var(--ink); }
+.diag-total strong { font-size: 20px; line-height: 24px; white-space: nowrap; }
+.diag-actions { display: grid; gap: 8px; margin-top: 16px; }
+.diag-note { margin: 12px 0 0; font-size: 12px; line-height: 16px; color: var(--subtle); }
+
+/* lista kontrolna: punkty oddzielone linią, odpowiedzi jako pigułki */
+.checklist { list-style: none; margin: 0; padding: 0; }
+.check-item { padding: 16px 0; border-top: 1px solid var(--hairline); }
+.check-item:first-child { padding-top: 0; border-top: 0; }
+.check-item__title { margin: 0 0 4px; font-size: 16px; line-height: 20px; font-weight: 700; color: var(--ink); }
+.check-item__text { margin: 0 0 12px; font-size: 14px; line-height: 20px; max-width: 60ch; }
+.checklist__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+.checklist__progress { margin: 0; font-weight: 500; color: var(--ink); }
+
+@media (max-width: 991.98px) {
+  .diag-layout { grid-template-columns: 1fr; }
+  .diag-result { position: static; }
+}
+@media (max-width: 575.98px) {
+  .diag-card, .diag-result { padding: 20px 16px; }
+  .diag-section { padding-top: 32px; }
+}
+
 /* Mój rower: sekcja w panelu, odznaka i linia dopasowania */
 .bike-box__name { margin: 0; font-weight: 500; color: var(--ink); }
 .bike-box__next { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; line-height: 20px; }
