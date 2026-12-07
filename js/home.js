@@ -9,6 +9,7 @@
     today:     { id: "f-today",     param: "dzis",         label: "Wolne dziś",                     test: (s) => slotOffset(s) === 0 },
     quick:     { id: "f-quick",     param: "odreki",       label: "Naprawa od ręki",                test: (s) => readyDays(s, keys()) === 0 },
     auth:      { id: "f-auth",      param: "autoryzowane", label: "Autoryzowany serwis lub dealer", test: (s) => s.authorized.length + s.dealer.length > 0 },
+    bike:      { id: "f-bike",      param: "rower",        label: "Pasuje do mojego roweru",        test: (s) => Bike.fits(s) },
     zastepczy: { id: "f-zastepczy", param: "zastepczy",    label: "Rower zastępczy",                test: (s) => s.amenities.includes("zastepczy"), more: true },
     dowoz:     { id: "f-dowoz",     param: "dowoz",        label: "Odbiór i dowóz roweru",          test: (s) => s.amenities.includes("dowoz"), more: true },
     sklep:     { id: "f-sklep",     param: "czesci",       label: "Części na miejscu",              test: (s) => s.amenities.includes("sklep"), more: true },
@@ -185,6 +186,7 @@
     const ks = keys();
     const status = openStatus(shop);
     const badges = [];
+    if (Bike.fits(shop)) badges.push(`<span class="badge-tab badge-tab--match">Pasuje do Twojego roweru<span class="visually-hidden">: ${escapeHtml(Bike.match(shop).join(", "))}</span></span>`);
     if (shop.id === ctx.cheapest) badges.push(`<span class="badge-tab badge-tab--lowest">Najniższa cena</span>`);
     if (shop.id === ctx.best) badges.push(`<span class="badge-tab badge-tab--top">Najwyżej oceniany</span>`);
     const today = slotOffset(shop) === 0;
@@ -241,6 +243,11 @@
   }
 
   function render() {
+    /* filtr „Pasuje do mojego roweru” istnieje tylko wtedy, gdy rower jest zapisany */
+    const hasBike = Boolean(Bike.get());
+    if (!hasBike) state.bike = false;
+    $("#f-bike").hidden = !hasBike;
+    $("#f-bike-add").hidden = hasBike;
     const res = filtered();
     const ctx = {
       cheapest: res.length > 1 ? [...res].sort((a, b) => priceOf(a) - priceOf(b))[0].id : null,
@@ -306,6 +313,7 @@
   Object.entries(TOGGLES).forEach(([k, t]) =>
     $(`#${t.id}`).addEventListener("click", () => { state[k] = !state[k]; render(); })
   );
+  document.addEventListener("szprycha:bike", render);
   sortSelect.addEventListener("change", () => {
     if (sortSelect.value === "distance" && !here) return locate();
     if (sortSelect.value !== "distance") geoStatus.textContent = "";
