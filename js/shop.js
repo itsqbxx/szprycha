@@ -160,6 +160,66 @@
     L.marker([shop.lat, shop.lng], { icon: shopIcon(L), title: shop.name }).addTo(miniMap);
   });
 
+  /* ---- adres kanoniczny, opis i dane strukturalne (schema.org) dla tego serwisu ---- */
+  const pageUrl = new URL(`serwis.html?id=${shop.id}`, location.href).href;
+  const description = `${shop.name}, ${shop.address}, ${shop.city}: przegląd od ${formatPrice(shop.prices.przeglad)}, ocena ${shop.rating.toFixed(1).replace(".", ",")} z ${shop.reviews} ${reviewsWord(shop.reviews)}. Cennik, godziny otwarcia i wolne terminy.`;
+  const head = (html) => document.head.insertAdjacentHTML("beforeend", html);
+  const setMeta = (selector, value) => document.head.querySelector(selector)?.setAttribute("content", value);
+  head(`<link rel="canonical" href="${pageUrl}"><meta property="og:url" content="${pageUrl}">`);
+  setMeta('meta[name="description"]', description);
+  setMeta('meta[property="og:title"]', document.title);
+  setMeta('meta[property="og:description"]', description);
+
+  const schemaDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const hour = (h) => `${String(h).padStart(2, "0")}:00`;
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BikeStore",
+        "name": shop.name,
+        "description": shop.about,
+        "url": pageUrl,
+        "image": new URL(type.img, location.href).href,
+        "telephone": shop.phone.split(" ").join(""),
+        "address": { "@type": "PostalAddress", "streetAddress": shop.address, "addressLocality": shop.city, "addressCountry": "PL" },
+        "geo": { "@type": "GeoCoordinates", "latitude": shop.lat, "longitude": shop.lng },
+        "priceRange": `${Math.min(...prices)}–${Math.max(...prices)} zł`,
+        "openingHoursSpecification": shop.hours.map((range, day) => range && {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": `https://schema.org/${schemaDays[day]}`,
+          "opens": hour(range[0]),
+          "closes": hour(range[1])
+        }).filter(Boolean),
+        "aggregateRating": { "@type": "AggregateRating", "ratingValue": shop.rating, "reviewCount": shop.reviews, "bestRating": 5, "worstRating": 1 },
+        "review": REVIEWS[shop.id].map((r) => ({
+          "@type": "Review",
+          "author": { "@type": "Person", "name": r.author },
+          "datePublished": r.date,
+          "reviewBody": r.text,
+          "reviewRating": { "@type": "Rating", "ratingValue": r.rating, "bestRating": 5, "worstRating": 1 }
+        })),
+        "makesOffer": Object.entries(shop.prices).map(([k, price]) => ({
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": SERVICES[k] },
+          "price": price,
+          "priceCurrency": "PLN"
+        }))
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Strona główna", "item": new URL("index.html", location.href).href },
+          { "@type": "ListItem", "position": 2, "name": shop.city, "item": new URL(`index.html?miasto=${encodeURIComponent(shop.city)}`, location.href).href },
+          { "@type": "ListItem", "position": 3, "name": shop.name, "item": pageUrl }
+        ]
+      }
+    ]
+  });
+  document.head.append(ld);
+
   /* ---- inne serwisy w tym samym mieście ---- */
   const others = SHOPS.filter((s) => s.city === shop.city && s.id !== shop.id).sort((a, b) => b.rating - a.rating);
   $("#others-title").textContent = `Inne serwisy ${CITY_IN[shop.city]}`;
