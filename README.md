@@ -9,8 +9,26 @@ najbliższy wolny termin i od razu zarezerwować wizytę.
 Osobny dział **Amortyzacja** porównuje serwis widelców, amortyzatorów tylnych
 i sztyc regulowanych według marki (Fox, RockShox, SR Suntour…). Przy każdym serwisie
 widać, czy jest **autoryzowanym serwisem** producenta części (np. Fox, Shimano, Bosch eBike)
-i **autoryzowanym dealerem** marek rowerów (np. Trek, Kross). Nazwy serwisów, adresy
-i autoryzacje są fikcyjne — to dane przykładowe.
+i **autoryzowanym dealerem** marek rowerów (np. Trek, Kross). Nazwy serwisów, adresy,
+autoryzacje i opinie są fikcyjne — to dane przykładowe.
+
+**Podgląd na żywo:** https://itsqbxx.github.io/szprycha/
+
+## Co można zrobić
+
+- **Szukać** po nazwie, ulicy, mieście lub marce (pole w hero, a na podstronach szara pigułka w nagłówku),
+  zawęzić wyniki do miasta i naprawy, włączyć filtry „Otwarte teraz”, „Wolne dziś”, „Autoryzowany serwis lub dealer”.
+  Filtry i sortowanie zapisują się w adresie strony, więc link do wyników można wysłać dalej.
+- **Sortować** po ocenie, cenie, terminie albo odległości („Najbliżej mnie” — pozycja zostaje w przeglądarce,
+  odległość liczona w linii prostej).
+- **Zapisywać serwisy** serduszkiem (panel „Zapisane serwisy” na każdej stronie) i **porównać** je w tabeli:
+  ocena, termin, godziny i ceny wszystkich napraw, z najniższą ceną oznaczoną w każdym wierszu.
+- **Zarezerwować wizytę**: tylko dni otwarcia i godziny, które jeszcze nie minęły, podsumowanie z ceną,
+  potwierdzenie w powiadomieniu. Wizyty widać w panelu, można je odwołać.
+- Na **karcie serwisu**: cennik z porównaniem do średniej, godziny i mapa dojazdu, cennik amortyzacji,
+  rozkład ocen i opinie, inne serwisy w tym samym mieście, udostępnianie linku.
+- Na stronie **Amortyzacja**: porównanie cen serwisu zawieszeń z filtrami marki, usługi i miasta.
+- Na stronie **Dla serwisów**: formularz zgłoszenia warsztatu z walidacją i FAQ.
 
 ## Wersje wyglądu
 
@@ -25,39 +43,57 @@ Pierwszą wersję można uruchomić lokalnie poleceniem `git checkout stary-desi
 ## Struktura
 
 ```
-mockups/        makiety (wireframe'y) wykonane przed budową strony
-index.html      wyszukiwarka, lista serwisów z mapą, porównanie cen
-serwis.html     karta pojedynczego serwisu + rezerwacja (modal), autoryzacje, zakładka amortyzacji
-amortyzacja.html  porównanie cen serwisu zawieszeń (50 h / 200 h, amortyzatory tylne, sztyce), marki, autoryzowane serwisy
-dla-serwisow.html  formularz zgłoszenia serwisu, FAQ
-css/            style własne
-js/             dane serwisów i logika wyszukiwarki
-assets/img/     grafiki SVG
+mockups/            makiety (wireframe'y): v1 przed budową strony, v2 dla obecnego wyglądu
+index.html          wyszukiwarka, lista serwisów z mapą, najlepiej oceniane, ceny napraw
+serwis.html         karta serwisu: cennik, godziny, amortyzacja, opinie, rezerwacja, inne serwisy w mieście
+amortyzacja.html    porównanie cen serwisu zawieszeń, marki, autoryzowane serwisy
+dla-serwisow.html   formularz zgłoszenia serwisu, FAQ
+404.html            strona błędu (GitHub Pages podaje ją pod każdym nieistniejącym adresem)
+css/style.css       style własne (spis treści na początku pliku)
+js/data.js          dane przykładowe: serwisy, ceny, godziny, opinie, liczby ocen
+js/common.js        wspólne: ikony, godziny i terminy, zapisane serwisy, wizyty, porównanie
+js/home.js          strona główna: wyszukiwanie, filtry, sortowanie, mapa
+js/shop.js          karta serwisu i rezerwacja
+js/amortyzacja.js   porównanie serwisu zawieszeń
+js/partners.js      formularz dla serwisów
+js/notfound.js      podpowiedzi na stronie 404
+assets/img/         ilustracje SVG, ikony PNG, obrazek podglądu linku
+site.webmanifest    manifest (ikona na ekranie telefonu)
+sitemap.xml         mapa strony dla wyszukiwarek
 ```
 
 ## Technologie
 
 HTML5 (semantyczny), CSS (Grid, Flexbox), Bootstrap 5.3, Leaflet + OpenStreetMap,
 czysty JavaScript. Bez kroku budowania — wystarczy otworzyć `index.html`.
-
-**Podgląd na żywo:** https://itsqbxx.github.io/szprycha/
+Zapisane serwisy i wizyty trzymane są w `localStorage` przeglądarki.
 
 ## Wymagania projektu — gdzie są spełnione
 
 | Wymaganie | Realizacja |
 |---|---|
-| Mock-upy w repozytorium | `mockups/` (desktop + mobile, karta serwisu) |
-| Min. 2 podstrony / sekcje z id | 4 podstrony + sekcje `#wyniki`, `#jak-to-dziala`, `#ceny`, `#porownanie`, `#zgloszenie`, `#faq` |
-| Spójność | wspólny nagłówek, stopka, przyciski, karty i paleta na wszystkich stronach |
-| Responsywność | breakpointy 1200/992/768/576 px; na telefonie mapa chowana pod przyciskiem, kategorie jako przewijane pigułki, dok zapisanych jako okrągły przycisk |
-| Flexbox / Grid | Grid: lista + mapa, wiersze ofert (`grid-template-areas` zmieniane na telefonie), karuzela, kafle, stopka; Flexbox: wyszukiwarka, szyna kategorii, filtry |
-| Dostępność | `lang="pl"`, link „Przejdź do treści”, widoczny fokus, `aria-live` dla liczby wyników, `aria-pressed` w filtrach i serduszkach, etykiety pól, powiększone pole dotyku małych przycisków, `prefers-reduced-motion` |
+| Mock-upy w repozytorium | `mockups/` — v1 (przed budową) i v2 (obecny wygląd): desktop i telefon, karta serwisu |
+| Min. 2 podstrony / sekcje z id | 4 podstrony + strona 404, sekcje `#wyniki`, `#jak-to-dziala`, `#ceny`, `#porownanie`, `#zgloszenie`, `#faq` |
+| Spójność | wspólny nagłówek, stopka, przyciski, karty, panel zapisanych i paleta na wszystkich stronach |
+| Responsywność | progi 1360 (pole wyszukiwania w nagłówku) / 1200 (menu pod hamburgerem) / 992 / 768 / 576 px; na telefonie mapa chowana pod przyciskiem, kategorie jako przewijane pigułki, dok zapisanych jako serce w nagłówku, tabela porównania przewijana w bok z przyklejoną kolumną |
+| Flexbox / Grid | Grid: lista + mapa, wiersze ofert (`grid-template-areas` zmieniane na telefonie), karuzela, kafle, opinie z podsumowaniem, stopka; Flexbox: wyszukiwarka, nagłówek, szyna kategorii, filtry, panel |
+| Dostępność | `lang="pl"`, link „Przejdź do treści”, widoczny fokus, `aria-live`/`role="status"` dla liczby wyników, lokalizacji i odwołanej wizyty, `aria-pressed` w filtrach i serduszkach, etykiety pól i konkretne komunikaty błędów (`aria-describedby`), fokus przenoszony po usunięciu elementu, komunikat `noscript`, `prefers-reduced-motion`; sprawdzane axe-core |
 | Hierarchia nagłówków | jeden `h1` na stronę, dalej `h2` → `h3` |
-| Semantyczny HTML | `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`, `address`, `time`, `blockquote`, `dl` |
-| Dziedziczenie + selektory CSS | kolor/krój dziedziczone z `body`, `color: inherit`; selektory potomka, dziecka `>`, sąsiada `+`, atrybutu `[aria-current]`, `:not()`, `:nth-child()`, `:has()` |
-| Grafiki z `alt` | ilustracje rowerów i warsztatu (SVG) z opisowym `alt`; logo dekoracyjne z `alt=""` |
+| Semantyczny HTML | `header`, `nav`, `main`, `section`, `article`, `aside` (inne serwisy w mieście), `footer`, `figure`, `address`, `time`, `blockquote`, `dl` |
+| Dziedziczenie + selektory CSS | kolor/krój dziedziczone z `body`, `color: inherit`; selektory potomka, dziecka `>`, sąsiada `+`, atrybutu `[aria-current]`, `:not()`, `:nth-child()`, `:has()`, `:empty`, `:focus-within` |
+| Grafiki z `alt` | ilustracje rowerów, widelca i warsztatu (SVG) z opisowym `alt`; logo dekoracyjne z `alt=""` |
 | Paleta kolorów | zmienne w `:root` wg `DESIGN.md` (`--primary`, `--surface-subtle`, `--hairline`, kolory sygnałów `--pop`, `--accent-subtle`, `--positive-badge`) |
-| Pseudoklasy + transition | `:hover`, `:focus-visible`, `:active` (pigułki zmniejszają się do 97%), `:checked`, `:has()`; płynne zmiany tła i kreski aktywnej zakładki |
-| Stylizacja tekstu | Barlow Condensed (tylko nagłówek hero), Inter (logo, okruszki), systemowy krój UI dla reszty; wagi 400/500/700 |
-| Bootstrap | navbar, formularze z walidacją, modal rezerwacji, toast, zakładki (tabs), offcanvas „Zapisane serwisy”, akordeon FAQ |
-| Pseudoelementy | `::before`/`::after`: kreska aktywnej zakładki, ✓ na włączonych filtrach, numery kroków (`counter`), nakładka koloru na ilustracjach, separatory okruszków, cudzysłowy opinii, `::first-letter` |
+| Pseudoklasy + transition | `:hover`, `:focus-visible`, `:focus-within`, `:active` (pigułki zmniejszają się do 97%), `:checked`, `:has()`; płynne zmiany tła i kreski aktywnej zakładki |
+| Stylizacja tekstu | Barlow Condensed (tylko nagłówek hero), Inter (logo, okruszki), systemowy krój UI dla reszty; wagi 400/500/700, cyfry tabelaryczne w cenach |
+| Bootstrap | navbar, formularze z walidacją, modal rezerwacji, modal porównania, toast, zakładki (tabs), offcanvas „Zapisane serwisy”, akordeon FAQ |
+| Pseudoelementy | `::before`/`::after`: kreska aktywnej zakładki, ✓ na włączonych filtrach, numery kroków (`counter`), nakładka koloru na ilustracjach, separatory okruszków, cudzysłowy opinii, `::first-letter`, `::placeholder` |
+
+## Jakość
+
+- **SEO i udostępnianie:** opisy stron, adresy kanoniczne, Open Graph z obrazkiem 1200×630,
+  dane strukturalne schema.org (`WebSite` z wyszukiwarką, `FAQPage`, `BikeStore` z godzinami, ocenami i cennikiem,
+  `BreadcrumbList`), `sitemap.xml`, manifest z ikonami.
+- **Bezpieczeństwo i wydajność:** biblioteki z CDN ze skrótami SRI, mapa tworzona dopiero przy zbliżeniu
+  do ekranu, leniwe ładowanie ilustracji, `preconnect` do CDN.
+- **Druk:** karta serwisu drukuje się jako cennik z godzinami, adresem i opiniami.
+- **Walidacja:** HTML sprawdzany walidatorem W3C (Nu Html Checker), dostępność — axe-core.
