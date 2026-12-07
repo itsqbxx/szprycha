@@ -72,11 +72,7 @@
       geoStatus.textContent = "Od najbliższego serwisu. Odległości w linii prostej od miejsca, w którym jesteś.";
       state.sort = "distance";
       sortSelect.value = "distance";
-      if (map) {
-        hereMarker?.remove();
-        hereMarker = L.circleMarker([here.lat, here.lng], { radius: 8, color: "#FFFFFF", weight: 3, fillColor: "#0B051D", fillOpacity: 1 })
-          .bindTooltip("Tu jesteś").addTo(map);
-      }
+      showHere();
       render();
     }, (err) => {
       geoStatus.textContent = err.code === err.PERMISSION_DENIED
@@ -85,10 +81,14 @@
     }, { timeout: 10000, maximumAge: 300000 });
   }
 
-  /* ---- mapa ---- */
+  /* ---- mapa: tworzona dopiero, gdy panel zbliża się do ekranu (na telefonie po „Pokaż mapę”),
+     więc kafelki OpenStreetMap nie spowalniają pierwszego wczytania strony ---- */
   let map = null;
   const markers = {};
-  if (window.L) {
+  let shown = []; /* serwisy z listy — mapa dogania listę przy pierwszym pokazaniu */
+
+  function initMap() {
+    if (map || !window.L) return;
     map = L.map("map", { scrollWheelZoom: false }).setView([52.0, 19.2], 6);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
@@ -98,6 +98,37 @@
       markers[shop.id] = L.marker([shop.lat, shop.lng], { icon: shopIcon(L), title: shop.name })
         .bindPopup(`<strong>${shop.name}</strong><br>${shop.address}<br><a href="serwis.html?id=${shop.id}">Zobacz serwis</a>`);
     });
+    showHere();
+    updateMap();
+  }
+
+  function showHere() {
+    if (!map || !here) return;
+    hereMarker?.remove();
+    hereMarker = L.circleMarker([here.lat, here.lng], { radius: 8, color: "#FFFFFF", weight: 3, fillColor: "#0B051D", fillOpacity: 1 })
+      .bindTooltip("Tu jesteś").addTo(map);
+  }
+
+  function updateMap() {
+    if (!map) return;
+    Object.values(markers).forEach((m) => m.remove());
+    shown.forEach((s) => markers[s.id].addTo(map));
+    /* przy sortowaniu po odległości mapa pokazuje Ciebie i trzy najbliższe serwisy */
+    const points = state.sort === "distance" && here
+      ? [[here.lat, here.lng], ...shown.slice(0, 3).map((s) => [s.lat, s.lng])]
+      : shown.map((s) => [s.lat, s.lng]);
+    if (shown.length) map.fitBounds(points, { padding: [40, 40], maxZoom: 14 });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const watcher = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      watcher.disconnect();
+      initMap();
+    }, { rootMargin: "400px 0px" });
+    watcher.observe($("#map-panel"));
+  } else {
+    initMap();
   }
 
   /* ---- wyszukiwanie tekstowe: nazwa, ulica, miasto, usługi, autoryzacje, marki ---- */
@@ -208,15 +239,8 @@
       (state.city ? activeChip(state.city, "city") : "") +
       (state.service ? activeChip(SERVICES[state.service], "service") : "");
 
-    if (map) {
-      Object.values(markers).forEach((m) => m.remove());
-      res.forEach((s) => markers[s.id].addTo(map));
-      /* przy sortowaniu po odległości mapa pokazuje Ciebie i trzy najbliższe serwisy */
-      const points = state.sort === "distance" && here
-        ? [[here.lat, here.lng], ...res.slice(0, 3).map((s) => [s.lat, s.lng])]
-        : res.map((s) => [s.lat, s.lng]);
-      if (res.length) map.fitBounds(points, { padding: [40, 40], maxZoom: 14 });
-    }
+    shown = res;
+    updateMap();
     writeUrl();
   }
 
