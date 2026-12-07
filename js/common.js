@@ -384,7 +384,7 @@ const Bike = {
                   <div class="invalid-feedback">Wpisz liczbę od 1 do 40.</div>
                 </div>
                 <div class="col-sm-6">
-                  <label class="form-label" for="bk-service">Ostatni serwis amortyzacji ${optional}</label>
+                  <label class="form-label" for="bk-service">Ostatni serwis ${optional}</label>
                   <input class="form-control" id="bk-service" type="date">
                   <div class="invalid-feedback">Podaj dzisiejszą albo wcześniejszą datę.</div>
                 </div>

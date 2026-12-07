@@ -1177,7 +1177,12 @@ textarea.form-control { border-radius: var(--r-lg); }
 .form-control:hover, .form-select:hover { background-color: var(--surface-subtle-hover); }
 .form-control:focus, .form-select:focus { background-color: var(--canvas); border-color: var(--ink); box-shadow: none; }
 .was-validated .form-control:invalid, .was-validated .form-select:invalid { border-color: var(--negative); }
-.was-validated .form-control:valid, .was-validated .form-select:valid { border-color: transparent; }
+/* walidacja pokazuje tylko błędy — poprawne pola wyglądają zwyczajnie (bez zielonej obwódki, ptaszka i zielonych etykiet) */
+.was-validated .form-control:valid { border-color: transparent; background-image: none; padding-right: 16px; }
+.was-validated textarea.form-control:valid { padding-right: 16px; }
+.was-validated .form-select:valid:not([multiple]):not([size]) { --bs-form-select-bg-icon: none; border-color: transparent; padding-right: 40px; background-position: right 16px center; }
+.was-validated .form-control:valid:focus, .was-validated .form-select:valid:focus { border-color: var(--ink); box-shadow: none; }
+.was-validated .form-check-input:valid ~ .form-check-label { color: var(--ink); }
 .invalid-feedback { color: var(--negative); font-size: 14px; }
 .form-text { color: var(--subtle); font-size: 14px; }
 .form-check-input:checked { background-color: var(--primary); border-color: var(--primary); }
