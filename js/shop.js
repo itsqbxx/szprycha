@@ -38,7 +38,8 @@
   $("#shop-img").src = type.img;
   $("#shop-img").alt = `Ilustracja: ${type.label} — specjalizacja serwisu`;
   $("#shop-today").classList.toggle("d-none", slotOffset(shop) !== 0);
-  $("#shop-actions").innerHTML = Saved.button(shop);
+  $("#shop-actions").innerHTML = Saved.button(shop) +
+    `<button type="button" class="icon-btn" id="shop-share" aria-label="Udostępnij: ${shop.name}">${ICONS.share}</button>`;
 
   const cityShops = SHOPS.filter((s) => s.city === shop.city).sort((a, b) => b.rating - a.rating);
   const rank = cityShops.indexOf(shop) + 1;
@@ -106,7 +107,7 @@
         <div class="offer-row__meta"><p class="offer-row__sub offer-row__sub--wrap">${v.desc}</p></div>
         <div class="offer-row__when"><span>${all.length > 1 ? `Średnio ${formatPrice(Math.round(all.reduce((a, b) => a + b, 0) / all.length))} w ${all.length} serwisach` : "Jedyny serwis w bazie z tą usługą"}</span></div>
         <div class="offer-row__price"><strong>${formatPrice(sp.prices[key])}</strong></div>
-        <button type="button" class="btn btn-secondary-ink btn-sm offer-row__book" data-service="amortyzator" data-note="${v.label}">Zarezerwuj<span class="visually-hidden">: ${v.label}</span></button>
+        <button type="button" class="btn btn-secondary-ink btn-sm offer-row__book" data-service="susp-${key}">Zarezerwuj<span class="visually-hidden">: ${v.label}</span></button>
       </li>`;
     }).join("");
     if (location.hash === "#amortyzacja") bootstrap.Tab.getOrCreateInstance($("#tab-amort")).show();
@@ -140,52 +141,139 @@
     L.marker([shop.lat, shop.lng], { icon: shopIcon(L), title: shop.name }).addTo(miniMap);
   });
 
+  /* ---- inne serwisy w tym samym mieście ---- */
+  const others = SHOPS.filter((s) => s.city === shop.city && s.id !== shop.id).sort((a, b) => b.rating - a.rating);
+  $("#others-title").textContent = `Inne serwisy ${CITY_IN[shop.city]}`;
+  $("#others-list").innerHTML = others.map((s) => productCard(s)).join("");
+  $("#others-compare").addEventListener("click", (e) =>
+    Compare.open([shop, ...others], `${shop.name} i inne serwisy ${CITY_IN[shop.city]}`, e.currentTarget)
+  );
+
+  /* ---- udostępnianie: systemowy arkusz albo kopia linku ---- */
+  const shareToast = bootstrap.Toast.getOrCreateInstance($("#share-toast"));
+  $("#shop-share").addEventListener("click", async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: document.title, url: location.href }); } catch { /* anulowane */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(location.href);
+      $("#share-toast-body").textContent = "Link do serwisu skopiowany. Wklej go w wiadomości.";
+    } catch {
+      $("#share-toast-body").textContent = `Skopiuj adres z paska przeglądarki: ${location.href}`;
+    }
+    shareToast.show();
+  });
+
   /* ---- rezerwacja ---- */
   const form = $("#booking-form");
   const serviceSel = $("#b-service");
   const dateInput = $("#b-date");
   const timeSel = $("#b-time");
-  const modal = bootstrap.Modal.getOrCreateInstance($("#booking-modal"));
+  const modalEl = $("#booking-modal");
+  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-  Object.keys(shop.prices).forEach((k) =>
-    serviceSel.add(new Option(`${SERVICES[k]} — ${formatPrice(shop.prices[k])}`, k))
-  );
+  /* naprawy i — w serwisach zawieszeń — konkretne usługi amortyzacji z ich cenami */
+  const group = (label, items) => {
+    const g = document.createElement("optgroup");
+    g.label = label;
+    items.forEach(([value, text, price]) => g.append(new Option(`${text}, ${formatPrice(price)}`, value)));
+    serviceSel.append(g);
+  };
+  group("Naprawy", Object.keys(shop.prices).map((k) => [k, SERVICES[k], shop.prices[k]]));
+  if (shop.suspension) {
+    group("Serwis amortyzacji", Object.entries(SUSPENSION_SERVICES)
+      .filter(([k]) => shop.suspension.prices[k] != null)
+      .map(([k, v]) => [`susp-${k}`, v.label, shop.suspension.prices[k]]));
+  }
+  function chosen() {
+    const v = serviceSel.value;
+    if (!v) return null;
+    if (v.startsWith("susp-")) {
+      const k = v.slice(5);
+      return { label: SUSPENSION_SERVICES[k].label, price: shop.suspension.prices[k] };
+    }
+    return { label: SERVICES[v], price: shop.prices[v] };
+  }
 
-  /* przycisk „Zarezerwuj” w wierszu cennika otwiera modal z wybraną naprawą */
+  /* przycisk „Zarezerwuj” w wierszu cennika otwiera okno z wybraną naprawą */
   document.querySelector(".tab-content").addEventListener("click", (e) => {
     const b = e.target.closest(".offer-row__book");
     if (!b) return;
     serviceSel.value = b.dataset.service;
-    if (b.dataset.note) $("#b-note").value = `${b.dataset.note}. `;
     modal.show(b);
   });
 
+  /* zakres dat: od najbliższego wolnego dnia do 60 dni naprzód */
   const first = slotDate(shop);
-  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const last = new Date();
+  last.setDate(last.getDate() + 60);
   dateInput.min = iso(first);
+  dateInput.max = iso(last);
   dateInput.value = iso(first);
 
-  function fillHours() {
-    timeSel.length = 1;
-    const d = dateInput.value ? new Date(dateInput.value + "T12:00") : null;
-    const range = d && shop.hours[d.getDay()];
-    dateInput.setCustomValidity(range ? "" : "closed");
-    if (!range) return;
-    for (let h = range[0]; h < range[1]; h++) timeSel.add(new Option(`${h}:00`, `${h}:00`));
+  /* wolne godziny: dziś tylko późniejsze niż za godzinę, bez godzin już zarezerwowanych w tej przeglądarce */
+  function hoursFor(day) {
+    const range = shop.hours[new Date(`${day}T12:00`).getDay()];
+    if (!range) return [];
+    const from = day === iso(new Date()) ? Math.max(range[0], new Date().getHours() + 1) : range[0];
+    const taken = Visits.upcoming().filter((v) => v.shop === shop.id && v.date === day).map((v) => v.time);
+    const free = [];
+    for (let h = from; h < range[1]; h++) if (!taken.includes(`${h}:00`)) free.push(`${h}:00`);
+    return free;
   }
+
+  /* komunikat mówi, co konkretnie jest nie tak z dniem */
+  function dateProblem() {
+    const day = dateInput.value;
+    if (!day) return "Wybierz dzień wizyty.";
+    if (day < dateInput.min) return `Najbliższy wolny termin to ${slotText(shop)}. Wybierz ten dzień albo późniejszy.`;
+    if (day > dateInput.max) return "Rezerwujemy do 60 dni naprzód. Wybierz wcześniejszy dzień.";
+    if (!shop.hours[new Date(`${day}T12:00`).getDay()]) return "W ten dzień serwis jest zamknięty. Wybierz inny dzień.";
+    if (!hoursFor(day).length) return "W ten dzień nie ma już wolnych godzin. Wybierz inny dzień.";
+    return "";
+  }
+
+  function fillHours() {
+    const keep = timeSel.value;
+    timeSel.length = 1;
+    const problem = dateProblem();
+    dateInput.setCustomValidity(problem);
+    $("#b-date-error").textContent = problem || "Wybierz dzień wizyty.";
+    if (!problem) hoursFor(dateInput.value).forEach((t) => timeSel.add(new Option(t, t)));
+    if ([...timeSel.options].some((o) => o.value === keep)) timeSel.value = keep;
+    summary();
+  }
+
+  function summary() {
+    const c = chosen();
+    const when = dateInput.validity.valid && timeSel.value ? `${longDate(dateInput.value)}, ${timeSel.value}` : "";
+    $("#b-summary").innerHTML = c
+      ? `<span>${c.label}${when ? `<br><span class="text-subtle">${when}</span>` : ""}</span><strong>${formatPrice(c.price)}</strong>`
+      : `<span class="text-subtle">Wybierz naprawę, a pokażemy cenę z cennika serwisu.</span>`;
+  }
+
   dateInput.addEventListener("change", fillHours);
+  serviceSel.addEventListener("change", summary);
+  timeSel.addEventListener("change", summary);
+  /* godziny liczone od nowa przy każdym otwarciu — czas płynie, wizyty mogły się zmienić */
+  modalEl.addEventListener("show.bs.modal", fillHours);
   fillHours();
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    fillHours();
     form.classList.add("was-validated");
     if (!form.checkValidity()) {
       form.querySelector(":invalid").focus();
       return;
     }
-    const when = new Date(dateInput.value + "T12:00").toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
+    const c = chosen();
+    const visit = { shop: shop.id, service: c.label, price: c.price, date: dateInput.value, time: timeSel.value };
+    Visits.add(visit);
     $("#booking-toast-body").textContent =
-      `${SERVICES[serviceSel.value]} w ${shop.name}: ${when}, ${timeSel.value}. Potwierdzenie przyjdzie SMS-em.`;
+      `${c.label} w ${shop.name}: ${longDate(visit.date)}, ${visit.time}. Potwierdzenie przyjdzie SMS-em.`;
     modal.hide();
     bootstrap.Toast.getOrCreateInstance($("#booking-toast")).show();
     form.reset();
