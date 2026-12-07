@@ -1264,7 +1264,7 @@ textarea.form-control { border-radius: var(--r-lg); }
    ========================================================= */
 @media print {
   .site-header, .site-footer, .saved-dock, .offcanvas, .modal, .toast-container, .skip-link,
-  .image-panel__actions, .shop-top__cta, .offer-row__book, .save-btn, .tabs, .map, .map-panel,
+  .image-panel, .shop-top__cta, .offer-row__book, .save-btn, .tabs, .map, .map-panel,
   .rail, .search-hero, .filter-row, .geo-status, .carousel-section, .carousel-arrows, .noscript-note { display: none !important; }
 
   body { background: #fff; color: #000; font-size: 11pt; }
