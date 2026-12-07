@@ -275,6 +275,10 @@ const Saved = {
       bootstrap.Offcanvas.getOrCreateInstance(panel).hide();
     });
     document.getElementById("compare-modal").addEventListener("hidden.bs.modal", () => Compare.returnFocus?.focus());
+    /* otwarty panel nie chowa się pod powiadomieniem (toast ma wyższy z-index) */
+    panel.addEventListener("show.bs.offcanvas", () =>
+      document.querySelectorAll(".toast.show").forEach((t) => bootstrap.Toast.getInstance(t)?.hide())
+    );
 
     this.refresh();
   },
@@ -315,8 +319,9 @@ const Saved = {
       const d = new Date(`${v.date}T12:00`);
       return `<li class="saved-item">
         <span class="visit-date" aria-hidden="true"><strong>${d.getDate()}</strong>${d.toLocaleDateString("pl-PL", { month: "short" })}</span>
-        <span class="saved-item__text"><a href="serwis.html?id=${shop.id}">${shop.name}</a><br>
-          <span class="text-subtle">${longDate(v.date)}, ${v.time}. ${v.service}, ${formatPrice(v.price)}</span></span>
+        <span class="saved-item__text"><a href="serwis.html?id=${shop.id}">${shop.name}</a>
+          <span class="saved-item__line">${longDate(v.date)}, ${v.time}</span>
+          <span class="saved-item__line text-subtle">${v.service}, ${formatPrice(v.price)}</span></span>
         <button type="button" class="btn btn-secondary-ink btn-sm" data-cancel-visit="${v.id}">Odwołaj<span class="visually-hidden"> wizytę w ${shop.name}, ${longDate(v.date)}, ${v.time}</span></button>
       </li>`;
     }).join("");

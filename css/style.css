@@ -849,6 +849,7 @@ a:active { opacity: .68; }
 }
 .visit-date strong { font-size: 20px; line-height: 22px; color: var(--ink); }
 .saved-item .btn-sm { flex: none; }
+.saved-item__line { display: block; }
 
 @media (max-width: 1199.98px) {
   /* dok zamienia się w ikonę serca w nagłówku (wolna kolumna po prawej) */
@@ -1033,6 +1034,11 @@ textarea.form-control { border-radius: var(--r-lg); }
 }
 .booking-summary strong { font-size: 16px; white-space: nowrap; }
 .toast-body .btn { margin-top: 12px; }
+/* powiadomienia pod nagłówkiem, nie na nim */
+.toast-container.position-fixed { padding-top: 88px !important; }
+@media (max-width: 1199.98px) {
+  .toast-container.position-fixed { padding-top: 68px !important; }
+}
 
 
 /* =========================================================
