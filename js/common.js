@@ -526,7 +526,8 @@ const Suggest = {
   all() {
     if (this.items) return this.items;
     const count = (n) => `${n} ${plural(n, "serwis", "serwisy", "serwisów")}`;
-    const brandsOf = (s) => [...s.authorized, ...s.dealer, ...(s.suspension?.brands || [])];
+    /* „RockShox / SRAM” to dwie marki */
+    const brandsOf = (s) => [...s.authorized, ...s.dealer, ...(s.suspension?.brands || [])].flatMap((b) => b.split(" / "));
     const cities = [...new Set(SHOPS.map((s) => s.city))];
     const brands = [...new Set(SHOPS.flatMap(brandsOf))];
     const streets = [...new Map(SHOPS.map((s) => [s.address.replace(/\s+\d.*$/, ""), s.city])).entries()];
