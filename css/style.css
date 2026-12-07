@@ -784,6 +784,11 @@ a:active { opacity: .68; }
 .compare-table tbody tr:hover > th { background: var(--surface-hover); }
 .compare-table .badge-tab { vertical-align: 1px; }
 .compare-table .is-open { color: var(--positive); }
+@media (max-width: 575.98px) {
+  /* na telefonie przyklejona kolumna zajmuje mniej miejsca, nazwy cech łamią się w dwie linie */
+  .compare-table tbody th { min-width: 112px; max-width: 112px; padding-inline: 12px; }
+  .compare-table td { min-width: 150px; }
+}
 
 /* pasek „Rozkład cen”: zakres min–max i kropka średniej (zmienne ustawiane w JS) */
 .range-col { width: 32%; min-width: 180px; }
@@ -941,7 +946,21 @@ a:active { opacity: .68; }
 .hours-table tr.is-today > * { font-weight: 700; color: var(--ink); }
 .map--mini { height: 360px; }
 
+.reviews-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 12px; align-items: start; }
 .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+
+/* podsumowanie ocen: średnia i lista pasków (jeden kolor — atrament, tor o krok jaśniejszy) */
+.rating-summary { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 20px; }
+.rating-summary__score { margin: 0; font-size: 44px; line-height: 48px; font-weight: 700; color: var(--ink); }
+.rating-summary__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 16px; font-size: 14px; line-height: 20px; color: var(--subtle); }
+.rating-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rating-bars li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 36px; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; }
+.rating-bars__label { font-weight: 500; color: var(--ink); white-space: nowrap; }
+.rating-bars__track { height: 8px; background: var(--surface-subtle-hover); border-radius: 0 4px 4px 0; overflow: hidden; }
+/* pasek rośnie od lewej krawędzi: prosty początek, zaokrąglony koniec */
+.rating-bars__track > span { display: block; width: var(--w); height: 100%; background: var(--ink); border-radius: 0 4px 4px 0; }
+.rating-bars__value { text-align: right; color: var(--subtle); font-variant-numeric: tabular-nums; }
+.rating-summary__note { margin: 16px 0 0; font-size: 12px; line-height: 16px; color: var(--subtle); }
 .review { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 20px; }
 .review header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .review h3 { font-size: 16px; line-height: 20px; font-weight: 500; margin: 0; }
@@ -951,6 +970,10 @@ a:active { opacity: .68; }
 /* pseudoelementy: polskie cudzysłowy wokół opinii */
 .review blockquote p::before { content: "„"; }
 .review blockquote p::after { content: "”"; }
+
+@media (max-width: 991.98px) {
+  .reviews-layout { grid-template-columns: 1fr; }
+}
 
 @media (min-width: 1200px) {
   .offer-row--susp { grid-template-columns: 44px minmax(200px, 1.2fr) minmax(0, 1.6fr) minmax(0, .9fr) minmax(72px, auto) auto; }

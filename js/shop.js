@@ -119,8 +119,27 @@
     `<tr class="${d === today ? "is-today" : ""}"><th scope="row">${DAYS[d]}${d === today ? " (dziś)" : ""}</th><td>${hoursText(shop.hours[d])}</td></tr>`
   ).join("");
 
-  /* opinie */
-  $("#shop-reviews").innerHTML = REVIEWS.map((r) => `
+  /* rozkład ocen: liczba opinii przy każdej liczbie gwiazdek, pasek = udział w całości */
+  const counts = STAR_COUNTS[shop.id];
+  const most = Math.max(...counts);
+  $("#rating-summary").innerHTML = `
+    <p class="rating-summary__score">${shop.rating.toFixed(1).replace(".", ",")}<span class="visually-hidden"> na 5</span></p>
+    <p class="rating-summary__meta">${starsHtml(shop.rating)}<span>${shop.reviews} ${reviewsWord(shop.reviews)}</span></p>
+    <ul class="rating-bars" aria-label="Rozkład ocen">
+      ${counts.map((n, i) => {
+        const stars = 5 - i;
+        return `<li>
+          <span class="rating-bars__label" aria-hidden="true">${stars} ★</span>
+          <span class="rating-bars__track" aria-hidden="true"><span style="--w:${(n / shop.reviews) * 100}%"></span></span>
+          <span class="rating-bars__value" aria-hidden="true">${n}</span>
+          <span class="visually-hidden">${stars} ${plural(stars, "gwiazdka", "gwiazdki", "gwiazdek")}: ${n} ${reviewsWord(n)}</span>
+        </li>`;
+      }).join("")}
+    </ul>
+    <p class="rating-summary__note">Oceniać mogą tylko osoby, które odebrały rower po wizycie zarezerwowanej przez Szprychę.</p>`;
+
+  /* opinie: trzy najnowsze */
+  $("#shop-reviews").innerHTML = REVIEWS[shop.id].map((r) => `
     <article class="review">
       <header>
         <h3>${r.author}</h3>
