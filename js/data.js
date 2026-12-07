@@ -1,4 +1,5 @@
-/* Przykładowe dane serwisów (fikcyjne nazwy i adresy). */
+/* Przykładowe dane serwisów (fikcyjne nazwy i adresy).
+   turnaround: ile dni roboczych trwa naprawa (0 = od ręki, podczas wizyty) */
 
 const SERVICES = {
   przeglad:    "Przegląd ogólny",
@@ -8,6 +9,22 @@ const SERVICES = {
   kola:        "Centrowanie koła",
   amortyzator: "Serwis amortyzatora",
   ebike:       "Diagnostyka e-bike"
+};
+
+
+/* krótkie nazwy do kosztorysu: „przegląd 199 zł + napęd 130 zł” */
+const SERVICE_SHORT = {
+  przeglad: "przegląd", detka: "dętka", hamulce: "hamulce", naped: "napęd",
+  kola: "centrowanie", amortyzator: "amortyzator", ebike: "e-bike"
+};
+
+/* udogodnienia serwisów (klucz -> etykieta) */
+const AMENITIES = {
+  zastepczy:  "Rower zastępczy",
+  dowoz:      "Odbiór i dowóz roweru",
+  sklep:      "Części na miejscu",
+  stanowisko: "Stanowisko do samodzielnej naprawy",
+  karta:      "Płatność kartą i BLIK"
 };
 
 
@@ -59,7 +76,9 @@ const SHOPS = [
     phone: "+48 600 100 201", rating: 4.8, reviews: 214, slotDays: 0,
     hours: WEEK_LONG,
     about: "Mały warsztat na Pradze, specjalizuje się w rowerach miejskich i ostrych kołach. Drobne naprawy od ręki.",
-    prices: { przeglad: 149, detka: 35, hamulce: 40, naped: 90, kola: 50 }
+    prices: { przeglad: 149, detka: 35, hamulce: 40, naped: 90, kola: 50 },
+    turnaround: { przeglad: 1, detka: 0, hamulce: 0, naped: 1, kola: 0 },
+    amenities: ["karta"]
   },
   {
     id: "szybka-zebatka", type: "szosowy",
@@ -70,7 +89,9 @@ const SHOPS = [
     phone: "+48 600 100 202", rating: 4.5, reviews: 98, slotDays: 2,
     hours: WEEK_STD,
     about: "Serwis szosowy i gravelowy. Bikefitting, centrowanie kół na stojaku, serwis zawieszeń Fox i RockShox.",
-    prices: { przeglad: 189, detka: 45, hamulce: 60, naped: 120, kola: 70, amortyzator: 320 }
+    prices: { przeglad: 189, detka: 45, hamulce: 60, naped: 120, kola: 70, amortyzator: 320 },
+    turnaround: { przeglad: 2, detka: 0, hamulce: 1, naped: 1, kola: 1, amortyzator: 3 },
+    amenities: ["zastepczy", "karta"]
   },
   {
     id: "volt-rower", type: "elektryczny",
@@ -79,7 +100,9 @@ const SHOPS = [
     phone: "+48 600 100 203", rating: 4.2, reviews: 57, slotDays: 1,
     hours: WEEK_LATE,
     about: "Rowery elektryczne: diagnostyka silników Bosch i Shimano Steps, aktualizacje oprogramowania, baterie.",
-    prices: { przeglad: 219, detka: 50, hamulce: 60, ebike: 180, naped: 140 }
+    prices: { przeglad: 219, detka: 50, hamulce: 60, ebike: 180, naped: 140 },
+    turnaround: { przeglad: 2, detka: 0, hamulce: 1, ebike: 1, naped: 2 },
+    amenities: ["zastepczy", "dowoz", "karta"]
   },
   {
     id: "kazimierz-cycles", type: "szosowy",
@@ -90,7 +113,9 @@ const SHOPS = [
     phone: "+48 600 200 301", rating: 4.9, reviews: 331, slotDays: 3,
     hours: WEEK_STD,
     about: "Najwyżej oceniany serwis w Krakowie. Długie terminy, ale robota bez poprawek.",
-    prices: { przeglad: 169, detka: 40, hamulce: 50, naped: 110, kola: 60, amortyzator: 290 }
+    prices: { przeglad: 169, detka: 40, hamulce: 50, naped: 110, kola: 60, amortyzator: 290 },
+    turnaround: { przeglad: 3, detka: 1, hamulce: 1, naped: 2, kola: 2, amortyzator: 5 },
+    amenities: ["dowoz", "karta"]
   },
   {
     id: "wawelski-trybik", type: "miejski",
@@ -99,7 +124,9 @@ const SHOPS = [
     phone: "+48 600 200 302", rating: 4.3, reviews: 76, slotDays: 0,
     hours: WEEK_LONG,
     about: "Serwis ekspresowy przy bulwarach. Wymiana dętki w 15 minut, przeglądy w dniu zgłoszenia.",
-    prices: { przeglad: 129, detka: 30, hamulce: 35, naped: 85 }
+    prices: { przeglad: 129, detka: 30, hamulce: 35, naped: 85 },
+    turnaround: { przeglad: 0, detka: 0, hamulce: 0, naped: 1 },
+    amenities: ["karta"]
   },
   {
     id: "odra-bike", type: "miejski",
@@ -108,7 +135,9 @@ const SHOPS = [
     phone: "+48 600 300 401", rating: 4.6, reviews: 142, slotDays: 1,
     hours: WEEK_STD,
     about: "Rodzinny serwis od 1998 roku. Rowery dziecięce, trekkingowe i cargo.",
-    prices: { przeglad: 139, detka: 35, hamulce: 45, naped: 95, kola: 55 }
+    prices: { przeglad: 139, detka: 35, hamulce: 45, naped: 95, kola: 55 },
+    turnaround: { przeglad: 1, detka: 0, hamulce: 0, naped: 1, kola: 1 },
+    amenities: ["dowoz", "karta"]
   },
   {
     id: "krasnal-mtb", type: "gorski",
@@ -119,7 +148,9 @@ const SHOPS = [
     phone: "+48 600 300 402", rating: 4.7, reviews: 88, slotDays: 4,
     hours: WEEK_LATE,
     about: "Wszystko o zawieszeniach: serwis 50 i 200 godzin, odpowietrzanie hamulców hydraulicznych, tubeless.",
-    prices: { przeglad: 199, detka: 45, hamulce: 70, naped: 130, kola: 65, amortyzator: 270, ebike: 200 }
+    prices: { przeglad: 199, detka: 45, hamulce: 70, naped: 130, kola: 65, amortyzator: 270, ebike: 200 },
+    turnaround: { przeglad: 2, detka: 0, hamulce: 1, naped: 1, kola: 1, amortyzator: 2, ebike: 2 },
+    amenities: ["zastepczy", "karta"]
   },
   {
     id: "koziolek", type: "elektryczny",
@@ -130,7 +161,9 @@ const SHOPS = [
     phone: "+48 600 400 501", rating: 4.4, reviews: 119, slotDays: 0,
     hours: WEEK_LONG,
     about: "Duży warsztat przy dworcu. Sprzedaż części na miejscu, więc naprawy rzadko czekają na dostawę.",
-    prices: { przeglad: 135, detka: 32, hamulce: 40, naped: 89, kola: 50, amortyzator: 280, ebike: 160 }
+    prices: { przeglad: 135, detka: 32, hamulce: 40, naped: 89, kola: 50, amortyzator: 280, ebike: 160 },
+    turnaround: { przeglad: 1, detka: 0, hamulce: 0, naped: 0, kola: 1, amortyzator: 4, ebike: 1 },
+    amenities: ["sklep", "karta"]
   },
   {
     id: "jezyce-pedal", type: "miejski",
@@ -139,7 +172,9 @@ const SHOPS = [
     phone: "+48 600 400 502", rating: 4.1, reviews: 34, slotDays: 2,
     hours: WEEK_STD,
     about: "Kooperatywa rowerowa. Możesz naprawić rower sam przy stanowisku z narzędziami albo zostawić go mechanikowi.",
-    prices: { przeglad: 99, detka: 25, hamulce: 30, naped: 75 }
+    prices: { przeglad: 99, detka: 25, hamulce: 30, naped: 75 },
+    turnaround: { przeglad: 2, detka: 0, hamulce: 1, naped: 1 },
+    amenities: ["stanowisko"]
   },
   {
     id: "baltyk-cycle", type: "szosowy",
@@ -150,7 +185,9 @@ const SHOPS = [
     phone: "+48 600 500 601", rating: 4.6, reviews: 167, slotDays: 1,
     hours: WEEK_LONG,
     about: "Serwis przy ścieżce do Oliwy. Konserwacja po zimie i po jeździe nad morzem — sól to wróg łańcucha.",
-    prices: { przeglad: 159, detka: 38, hamulce: 45, naped: 100, kola: 55, amortyzator: 300 }
+    prices: { przeglad: 159, detka: 38, hamulce: 45, naped: 100, kola: 55, amortyzator: 300 },
+    turnaround: { przeglad: 1, detka: 0, hamulce: 0, naped: 1, kola: 1, amortyzator: 3 },
+    amenities: ["zastepczy", "sklep", "karta"]
   },
   {
     id: "stocznia-velo", type: "gorski",
@@ -159,7 +196,9 @@ const SHOPS = [
     phone: "+48 600 500 602", rating: 3.9, reviews: 41, slotDays: 0,
     hours: WEEK_LATE,
     about: "Warsztat w hali postoczniowej. Rowery custom, spawanie ram stalowych, malowanie proszkowe.",
-    prices: { przeglad: 179, detka: 40, hamulce: 55, naped: 115, kola: 60, ebike: 190 }
+    prices: { przeglad: 179, detka: 40, hamulce: 55, naped: 115, kola: 60, ebike: 190 },
+    turnaround: { przeglad: 5, detka: 2, hamulce: 2, naped: 3, kola: 3, ebike: 4 },
+    amenities: ["karta"]
   }
 ];
 
