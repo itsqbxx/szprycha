@@ -774,6 +774,17 @@ a:active { opacity: .68; }
 .price-table tbody tr { transition: background-color .15s; }
 .price-table tbody tr:hover { background: var(--surface-hover); }
 
+/* porównanie serwisów w oknie: kolumna = serwis, wiersz = cecha; pierwsza kolumna przyklejona przy przewijaniu w bok */
+.compare-table td { white-space: normal; min-width: 180px; vertical-align: top; }
+.compare-table thead th { vertical-align: bottom; color: var(--ink); background: var(--canvas); }
+.compare-table thead th a { display: block; font-size: 16px; font-weight: 700; color: var(--ink); }
+.compare-table thead th span { display: block; font-weight: 400; color: var(--subtle); }
+.compare-table thead td { background: var(--canvas); }
+.compare-table tbody th { position: sticky; left: 0; z-index: 1; min-width: 160px; background: var(--canvas); color: var(--subtle); }
+.compare-table tbody tr:hover > th { background: var(--surface-hover); }
+.compare-table .badge-tab { vertical-align: 1px; }
+.compare-table .is-open { color: var(--positive); }
+
 /* pasek „Rozkład cen”: zakres min–max i kropka średniej (zmienne ustawiane w JS) */
 .range-col { width: 32%; min-width: 180px; }
 .range {
@@ -824,6 +835,20 @@ a:active { opacity: .68; }
 .saved-item__text { flex: 1; }
 .saved-item__text a { font-weight: 500; font-size: 16px; }
 .saved-empty { color: var(--subtle); padding: 24px; background: var(--surface-container); border-radius: var(--r-xl); }
+.saved-compare { width: 100%; margin-top: 16px; }
+.saved-hint { margin: 16px 0 0; color: var(--subtle); font-size: 14px; line-height: 20px; }
+.visits { margin-top: 32px; }
+.visits__title { font-size: 18px; line-height: 24px; margin-bottom: 12px; }
+.visits__title:focus, .offcanvas-title:focus { outline: none; }
+/* kartka z kalendarza: dzień i skrót miesiąca */
+.visit-date {
+  width: 56px; height: 52px; flex: none;
+  display: grid; place-content: center; text-align: center;
+  border-radius: var(--r-sm); background: var(--surface-container);
+  font-size: 12px; line-height: 14px; color: var(--subtle);
+}
+.visit-date strong { font-size: 20px; line-height: 22px; color: var(--ink); }
+.saved-item .btn-sm { flex: none; }
 
 @media (max-width: 1199.98px) {
   /* dok zamienia się w ikonę serca w nagłówku (wolna kolumna po prawej) */
@@ -997,6 +1022,17 @@ textarea.form-control { border-radius: var(--r-lg); }
 .toast { border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow-l); }
 .toast-header { border-bottom: 1px solid var(--hairline); color: var(--ink); }
 .alert-success { background: var(--positive-subtle); border: 0; border-radius: var(--r-lg); color: var(--ink); }
+
+
+/* podsumowanie rezerwacji: co, kiedy, ile */
+.booking-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 20px 0 0; padding: 14px 16px; max-width: none;
+  background: var(--surface-container); border-radius: var(--r-lg);
+  font-size: 14px; line-height: 20px;
+}
+.booking-summary strong { font-size: 16px; white-space: nowrap; }
+.toast-body .btn { margin-top: 12px; }
 
 
 /* =========================================================

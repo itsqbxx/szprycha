@@ -17,7 +17,9 @@ const ICONS = {
   ebike:       svg('<path d="M13 2 5 13h6l-1 9 8-11h-6l1-9z"/>'),
   heart:       svg('<path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/>'),
   chevron:     svg('<path d="m9 5 7 7-7 7"/>'),
-  close:       svg('<path d="M6 6l12 12M18 6 6 18"/>')
+  close:       svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+  compare:     svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  share:       svg('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/>')
 };
 
 function formatPrice(value) {
@@ -72,6 +74,11 @@ function slotText(shop) {
   if (days === 0) return "dziś";
   if (days === 1) return "jutro";
   return slotDate(shop).toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
+}
+
+/* „czwartek, 10 grudnia” z daty w formacie RRRR-MM-DD */
+function longDate(iso) {
+  return new Date(`${iso}T12:00`).toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
 }
 
 /* polska liczba mnoga: 1 serwis, 2–4 serwisy (ale 12–14 serwisów), 5+ serwisów */
@@ -132,6 +139,65 @@ function shopIcon(L) {
 }
 
 /* =========================================================
+   Wizyty zarezerwowane w tej przeglądarce (localStorage)
+   ========================================================= */
+const visitTime = (v) => new Date(`${v.date}T${v.time.padStart(5, "0")}`).getTime();
+
+const Visits = {
+  key: "szprycha-wizyty",
+  all() { try { return JSON.parse(localStorage.getItem(this.key)) || []; } catch { return []; } },
+  /* tylko nadchodzące, od najbliższej — minione wypadają przy następnym zapisie */
+  upcoming() {
+    const now = Date.now();
+    return this.all().filter((v) => visitTime(v) > now).sort((a, b) => visitTime(a) - visitTime(b));
+  },
+  add(visit) { this.save([...this.upcoming(), { id: String(Date.now()), ...visit }]); },
+  cancel(id) { this.save(this.upcoming().filter((v) => v.id !== id)); },
+  save(list) { localStorage.setItem(this.key, JSON.stringify(list)); Saved.refresh(); }
+};
+
+/* =========================================================
+   Porównanie serwisów w oknie (Bootstrap modal)
+   ========================================================= */
+const Compare = {
+  table(shops) {
+    const cells = (fn) => shops.map((s) => `<td>${fn(s)}</td>`).join("");
+    const none = `<span class="text-subtle">brak</span>`;
+    const priceRow = ([key, label]) => {
+      const offered = shops.filter((s) => s.prices[key] != null);
+      const min = Math.min(...offered.map((s) => s.prices[key]));
+      return `<tr><th scope="row">${label}</th>${cells((s) => {
+        const p = s.prices[key];
+        if (p == null) return `<span class="text-subtle">nie wykonuje</span>`;
+        return p === min && offered.length > 1
+          ? `<strong>${formatPrice(p)}</strong> <span class="badge-tab badge-tab--lowest">Najtaniej</span>`
+          : formatPrice(p);
+      })}</tr>`;
+    };
+    return `<table class="price-table compare-table">
+      <caption class="visually-hidden">Porównanie serwisów: ocena, termin, godziny i ceny napraw</caption>
+      <thead><tr><td></td>${shops.map((s) => `<th scope="col"><a href="serwis.html?id=${s.id}">${s.name}</a><span>${s.address}, ${s.city}</span></th>`).join("")}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Ocena</th>${cells((s) => ratingHtml(s))}</tr>
+        <tr><th scope="row">Najbliższy termin</th>${cells((s) => slotText(s))}</tr>
+        <tr><th scope="row">Teraz</th>${cells((s) => { const st = openStatus(s); return `<span class="${st.open ? "is-open" : ""}">${st.text}</span>`; })}</tr>
+        ${Object.entries(SERVICES).map(priceRow).join("")}
+        <tr><th scope="row">Autoryzowany serwis</th>${cells((s) => s.authorized.join(", ") || none)}</tr>
+        <tr><th scope="row">Dealer rowerów</th>${cells((s) => s.dealer.join(", ") || none)}</tr>
+      </tbody>
+    </table>`;
+  },
+
+  open(shops, title, returnFocus) {
+    const modal = document.getElementById("compare-modal");
+    document.getElementById("compare-title").textContent = title;
+    document.getElementById("compare-body").innerHTML = this.table(shops);
+    this.returnFocus = returnFocus;
+    bootstrap.Modal.getOrCreateInstance(modal).show();
+  }
+};
+
+/* =========================================================
    Zapisane serwisy (serduszko + dok w prawym dolnym rogu)
    ========================================================= */
 const Saved = {
@@ -155,18 +221,61 @@ const Saved = {
       </button>
       <div class="offcanvas offcanvas-end" tabindex="-1" id="saved-panel" aria-labelledby="saved-title">
         <div class="offcanvas-header">
-          <h2 class="offcanvas-title" id="saved-title">Zapisane serwisy</h2>
+          <h2 class="offcanvas-title" id="saved-title" tabindex="-1">Zapisane serwisy</h2>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
         </div>
-        <div class="offcanvas-body"><ul class="saved-list" id="saved-list"></ul></div>
+        <div class="offcanvas-body">
+          <ul class="saved-list" id="saved-list"></ul>
+          <button type="button" class="btn btn-primary-ink saved-compare" id="saved-compare" hidden></button>
+          <p class="saved-hint" id="saved-hint" hidden>Zapisz jeszcze jeden serwis, żeby porównać ceny i terminy.</p>
+          <div class="visits" id="visits" hidden>
+            <h3 class="visits__title" id="visits-title" tabindex="-1">Twoje wizyty</h3>
+            <ul class="saved-list" id="visits-list"></ul>
+          </div>
+          <p class="visually-hidden" id="saved-status" role="status"></p>
+        </div>
+      </div>
+      <div class="modal fade" id="compare-modal" role="dialog" tabindex="-1" aria-labelledby="compare-title" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title" id="compare-title">Porównanie serwisów</h2>
+              <button type="button" class="icon-btn icon-btn--small" data-bs-dismiss="modal" aria-label="Zamknij">${ICONS.close}</button>
+            </div>
+            <div class="modal-body"><div class="table-shell" id="compare-body"></div></div>
+          </div>
+        </div>
       </div>`);
+
+    const panel = document.getElementById("saved-panel");
+    const status = document.getElementById("saved-status");
 
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-save]");
-      if (!btn) return;
-      e.preventDefault();
-      this.toggle(btn.dataset.save);
+      if (btn) {
+        e.preventDefault();
+        this.toggle(btn.dataset.save);
+        return;
+      }
+      const cancel = e.target.closest("[data-cancel-visit]");
+      if (cancel) {
+        Visits.cancel(cancel.dataset.cancelVisit);
+        status.textContent = "Wizyta odwołana.";
+        /* fokus nie ginie razem z usuniętym przyciskiem */
+        document.getElementById(Visits.upcoming().length ? "visits-title" : "saved-title").focus();
+      }
     });
+
+    /* porównanie zapisanych: panel zamyka się, zanim otworzy się okno (Bootstrap nie łączy dwóch pułapek fokusu) */
+    document.getElementById("saved-compare").addEventListener("click", () => {
+      panel.addEventListener("hidden.bs.offcanvas", () => {
+        const shops = SHOPS.filter((s) => this.get().includes(s.id));
+        Compare.open(shops, "Porównanie zapisanych serwisów", document.querySelector(".saved-dock"));
+      }, { once: true });
+      bootstrap.Offcanvas.getOrCreateInstance(panel).hide();
+    });
+    document.getElementById("compare-modal").addEventListener("hidden.bs.modal", () => Compare.returnFocus?.focus());
+
     this.refresh();
   },
 
@@ -192,7 +301,25 @@ const Saved = {
           <span class="saved-item__text"><a href="serwis.html?id=${s.id}">${s.name}</a><br><span class="text-subtle">${s.city}, wolny termin: ${slotText(s)}</span></span>
           <button type="button" class="icon-btn icon-btn--small" data-save="${s.id}" aria-label="Usuń z zapisanych: ${s.name}">${ICONS.close}</button>
         </li>`).join("")
-      : `<li class="saved-empty">Kliknij serduszko przy serwisie, żeby mieć go pod ręką na każdej stronie.</li>`;
+      : `<li class="saved-empty">Kliknij serduszko przy serwisie, żeby mieć go pod ręką na każdej stronie i porównać z innymi.</li>`;
+
+    const compare = document.getElementById("saved-compare");
+    compare.hidden = shops.length < 2;
+    compare.textContent = `Porównaj ${shops.length} ${plural(shops.length, "serwis", "serwisy", "serwisów")}`;
+    document.getElementById("saved-hint").hidden = shops.length !== 1;
+
+    const visits = Visits.upcoming().filter((v) => SHOPS.some((s) => s.id === v.shop));
+    document.getElementById("visits").hidden = !visits.length;
+    document.getElementById("visits-list").innerHTML = visits.map((v) => {
+      const shop = SHOPS.find((s) => s.id === v.shop);
+      const d = new Date(`${v.date}T12:00`);
+      return `<li class="saved-item">
+        <span class="visit-date" aria-hidden="true"><strong>${d.getDate()}</strong>${d.toLocaleDateString("pl-PL", { month: "short" })}</span>
+        <span class="saved-item__text"><a href="serwis.html?id=${shop.id}">${shop.name}</a><br>
+          <span class="text-subtle">${longDate(v.date)}, ${v.time}. ${v.service}, ${formatPrice(v.price)}</span></span>
+        <button type="button" class="btn btn-secondary-ink btn-sm" data-cancel-visit="${v.id}">Odwołaj<span class="visually-hidden"> wizytę w ${shop.name}, ${longDate(v.date)}, ${v.time}</span></button>
+      </li>`;
+    }).join("");
   }
 };
 
