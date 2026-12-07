@@ -1019,7 +1019,7 @@ a:active { opacity: .68; }
 .chat__field:focus-within { background: var(--canvas); box-shadow: inset 0 0 0 2px var(--ink); }
 .chat__input {
   flex: 1; min-width: 0; height: 40px; max-height: 132px; padding: 8px 0;
-  border: 0; background: none; resize: none;
+  border: 0; background: none; resize: none; overflow-y: hidden;
   font: 400 16px/24px var(--font-ui); color: var(--ink);
 }
 .chat__input:focus-visible { outline: none; } /* obrys ma całe pole (.chat__field:focus-within) */
@@ -1092,6 +1092,8 @@ a:active { opacity: .68; }
   .chat__head { padding: 12px 14px; }
   .chat__log { padding: 16px 12px; gap: 14px; }
   .chat__composer { padding: 10px 10px 12px; }
+  /* wąski ekran: awatar zostaje tylko w nagłówku, dymki i karty dostają całą szerokość */
+  .msg__avatar { display: none; }
   .msg--bot { padding-right: 0; }
   .msg--user { padding-left: 10%; }
   .diag-card, .diag-result { padding: 20px 16px; }

@@ -427,6 +427,8 @@
   function autosize() {
     input.style.height = "";
     input.style.height = `${Math.min(input.scrollHeight, 132)}px`;
+    /* pasek przewijania dopiero wtedy, gdy tekst nie mieści się w pięciu wierszach */
+    input.style.overflowY = input.scrollHeight > 132 ? "auto" : "hidden";
   }
   input.addEventListener("input", () => {
     autosize();
@@ -461,7 +463,7 @@
     let failed = false;
     const setMic = (on) => {
       mic.setAttribute("aria-pressed", String(on));
-      input.placeholder = on ? "Słucham… mów teraz" : placeholder;
+      input.placeholder = on ? "Słucham…" : placeholder;
     };
     mic.addEventListener("click", () => {
       if (rec) return rec.stop();
