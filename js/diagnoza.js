@@ -76,7 +76,8 @@
     const items = RULES
       .map((r) => found[r.key])
       .filter((f) => f.hits.length)
-      .sort((a, b) => b.hits.length - a.hits.length)
+      /* hamulce (bezpieczeństwo) zawsze na początku, potem według liczby rozpoznanych słów */
+      .sort((a, b) => Number(Boolean(b.r.urgent)) - Number(Boolean(a.r.urgent)) || b.hits.length - a.hits.length)
       .slice(0, 3)
       .map((f) => ({ key: f.r.key, why: f.r.why, urgent: Boolean(f.r.urgent), matched: [...new Set(f.hits.map((h) => h.toLocaleLowerCase("pl")))].slice(0, 4) }));
     return items.length
@@ -113,7 +114,7 @@
           <p class="diag-item__meta">${priceInfo(i.key)}</p>
         </li>`).join("")}</ol>`
         : `<p class="diag-result__empty">Nie znaleźliśmy naprawy, która pasuje do opisu.</p>`}
-      ${extra.advice ? `<p class="diag-advice"><strong>Sprawdź sam:</strong> ${escapeHtml(extra.advice)}</p>` : ""}
+      ${extra.advice ? `<p class="diag-advice"><strong>Porada:</strong> ${escapeHtml(extra.advice)}</p>` : ""}
       ${extra.question ? `<p class="diag-advice"><strong>Doprecyzuj:</strong> ${escapeHtml(extra.question)}</p>` : ""}
       ${best ? `<p class="diag-total"><span>${keys.length === 2 ? "Obie naprawy" : keys.length > 2 ? `Wszystkie ${Quote.count(keys.length)}` : "Najtaniej"} w ${escapeHtml(best.name)}</span><strong>${formatPrice(Quote.total(best, keys))}</strong></p>` : ""}
       ${keys.length ? `<div class="diag-actions">
