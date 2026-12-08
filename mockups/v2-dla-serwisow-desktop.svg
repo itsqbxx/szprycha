@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2170" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <title>Makieta v2: Dla serwisów (komputer, 1440 px)</title>
+  <rect x="0" y="0" width="1440" height="2170" fill="#fff"/>
+  <rect x="0" y="0" width="1440" height="56" fill="#F1EEFB"/>
+  <text x="16" y="24" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Makieta v2: Dla serwisów (komputer, 1440 px)</text>
+  <text x="16" y="44" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start">dla-serwisow.html: hero, korzyści, formularz zgłoszenia (Bootstrap) i FAQ (akordeon)</text>
+  <rect x="970" y="14" width="14" height="14" rx="3" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="990" y="26" font-size="11" font-weight="400" fill="#7039E2" text-anchor="start">fioletowa ramka: wymaganie z „Wymagań do projektu” (HTML, CSS, Bootstrap)</text>
+  <text x="970" y="46" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">szary kursywą: zachowanie strony, responsywność, dostępność</text>
+  <rect x="0" y="56" width="1440" height="76" fill="#fff"/>
+  <rect x="40" y="78" width="32" height="32" rx="5.33333" fill="#0B051D"/>
+  <circle cx="56" cy="94" r="9.92" fill="none" stroke="#F9F8F5" stroke-width="2.24"/>
+  <circle cx="56" cy="94" r="2.24" fill="#F9F8F5"/>
+  <line x1="56" y1="84.08" x2="56" y2="103.92" stroke="#F9F8F5" stroke-width="1.28"/>
+  <line x1="46.08" y1="94" x2="65.92" y2="94" stroke="#F9F8F5" stroke-width="1.28"/>
+  <line x1="49.056" y1="87.056" x2="62.944" y2="100.944" stroke="#F9F8F5" stroke-width="1.28"/>
+  <line x1="49.056" y1="100.944" x2="62.944" y2="87.056" stroke="#F9F8F5" stroke-width="1.28"/>
+  <text x="80" y="100" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Szprycha</text>
+  <text x="230" y="99" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Znajdź serwis</text>
+  <text x="352.46" y="99" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Jak to działa</text>
+  <text x="474.92" y="99" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Ceny napraw</text>
+  <text x="582.54" y="99" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Diagnoza</text>
+  <text x="667.9" y="99" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Amortyzacja</text>
+  <text x="775.52" y="99" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Dla serwisów</text>
+  <line x1="775.52" y1="106" x2="864.56" y2="106" stroke="#0B051D" stroke-width="1.5"/>
+  <rect x="1050" y="74" width="240" height="40" rx="20" fill="#F3F3F5"/>
+  <text x="1074" y="99" font-size="13" font-weight="400" fill="#504F5F" text-anchor="start">⌕  Szukaj serwisu, ulicy lub marki</text>
+  <rect x="1302" y="76" width="118.48" height="36" rx="18" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
+  <text x="1361.24" y="98.68" font-size="13" font-weight="700" fill="#0B051D" text-anchor="middle">Dodaj serwis</text>
+  <line x1="0" y1="132" x2="1440" y2="132" stroke="#E2E2E7" stroke-width="1"/>
+  <rect x="6" y="62" width="1428" height="66" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="6" y="45" width="395.985" height="16" rx="4" fill="#7039E2"/>
+  <text x="12" y="57" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;header&gt; + &lt;nav&gt; — Bootstrap navbar, aria-current na aktywnej stronie</text>
+  <text x="1050" y="128" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">pole od 1360 px; klawisz „/” przenosi do wyszukiwania</text>
+  <rect x="40" y="148" width="1360" height="420" rx="48" fill="#0B051D"/>
+  <text x="96" y="290" font-size="56" font-weight="700" fill="#F9F8F5" text-anchor="start">Masz warsztat? Niech</text>
+  <text x="96" y="352" font-size="56" font-weight="700" fill="#F9F8F5" text-anchor="start">klienci znajdą go sami</text>
+  <text x="96" y="400" font-size="16" font-weight="400" fill="#CFCDD6" text-anchor="start">Dodaj serwis za darmo. Pokażemy Twój cennik, wolne terminy</text>
+  <text x="96" y="424" font-size="16" font-weight="400" fill="#CFCDD6" text-anchor="start">i opinie rowerzystom, którzy właśnie szukają naprawy.</text>
+  <rect x="96" y="466" width="180" height="48" rx="24" fill="#F9F8F5"/>
+  <text x="186" y="495.4" font-size="15" font-weight="700" fill="#0B051D" text-anchor="middle">Zgłoś serwis</text>
+  <rect x="860" y="196" width="480" height="324" rx="32" fill="#1B1530"/>
+  <circle cx="1025.48" cy="383.92" r="64.8" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <circle cx="1174.52" cy="383.92" r="64.8" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <path d="M1025.48 383.92 L1087.04 312.64 L1145.36 312.64 L1174.52 383.92 M1087.04 312.64 L1100 383.92 L1145.36 312.64" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <rect x="40" y="148" width="1360" height="420" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="40" y="131" width="301.38" height="16" rx="4" fill="#7039E2"/>
+  <text x="46" y="143" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">hero dzielone — Grid 2 kolumny; ilustracja z alt; h1</text>
+  <text x="40" y="640" font-size="28" font-weight="700" fill="#0B051D" text-anchor="start">Co zyskujesz</text>
+  <rect x="40" y="664" width="440" height="170" rx="24" fill="#F3F3F5"/>
+  <text x="68" y="712" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Mniej telefonów</text>
+  <text x="68" y="744" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">Klient widzi cenę i termin, zanim zadzwoni.</text>
+  <rect x="500" y="664" width="440" height="170" rx="24" fill="#F3F3F5"/>
+  <text x="528" y="712" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Opinie, które coś mówią</text>
+  <text x="528" y="744" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">Oceny po wizycie, z rozkładem gwiazdek.</text>
+  <rect x="960" y="664" width="440" height="170" rx="24" fill="#F3F3F5"/>
+  <text x="988" y="712" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Pełny kalendarz poza sezonem</text>
+  <text x="988" y="744" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">Promuj wolne terminy zimą.</text>
+  <rect x="30" y="656" width="1380" height="186" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="30" y="843" width="446.07" height="16" rx="4" fill="#7039E2"/>
+  <text x="36" y="855" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;article&gt; ×3 (h3) w Gridzie; :hover — kafel unosi się (transform + transition)</text>
+  <rect x="0" y="900" width="1440" height="560" fill="#F3F3F5"/>
+  <text x="40" y="960" font-size="28" font-weight="700" fill="#0B051D" text-anchor="start">Zgłoś serwis</text>
+  <text x="40" y="996" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">Odpowiemy w ciągu dwóch dni roboczych.</text>
+  <text x="40" y="1018" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">Pola z gwiazdką są wymagane.</text>
+  <rect x="520" y="932" width="880" height="496" rx="24" fill="#fff"/>
+  <text x="552" y="976" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">Nazwa serwisu *</text>
+  <rect x="552" y="986" width="396" height="44" rx="10" fill="#fff" stroke="#C4C3CA" stroke-width="1"/>
+  <text x="566" y="1014" font-size="14" font-weight="400" fill="#0B051D" text-anchor="start">Krasnal MTB</text>
+  <text x="972" y="976" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">Miasto *</text>
+  <rect x="972" y="986" width="396" height="44" rx="10" fill="#fff" stroke="#C4C3CA" stroke-width="1"/>
+  <text x="986" y="1014" font-size="14" font-weight="400" fill="#0B051D" text-anchor="start">Wrocław ▾</text>
+  <text x="552" y="1076" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">E-mail *</text>
+  <rect x="552" y="1086" width="396" height="44" rx="10" fill="#fff" stroke="#AE1D1D" stroke-width="1.5"/>
+  <text x="566" y="1114" font-size="14" font-weight="400" fill="#0B051D" text-anchor="start">kontakt@</text>
+  <text x="552" y="1150" font-size="12" font-weight="400" fill="#AE1D1D" text-anchor="start">Wpisz pełny adres e-mail, np. serwis@poczta.pl</text>
+  <text x="972" y="1076" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">Telefon</text>
+  <rect x="972" y="1086" width="396" height="44" rx="10" fill="#fff" stroke="#C4C3CA" stroke-width="1"/>
+  <text x="986" y="1114" font-size="14" font-weight="400" fill="#0B051D" text-anchor="start">+48</text>
+  <text x="552" y="1190" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">Jakie naprawy wykonujesz?</text>
+  <rect x="552" y="1202" width="97.6" height="34" rx="17" fill="#0B051D"/>
+  <text x="600.8" y="1223.32" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">✓ Przegląd</text>
+  <rect x="657.6" y="1202" width="90.64" height="34" rx="17" fill="#0B051D"/>
+  <text x="702.92" y="1223.32" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">✓ Hamulce</text>
+  <rect x="756.24" y="1202" width="104.56" height="34" rx="17" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
+  <text x="808.52" y="1223.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">Amortyzacja</text>
+  <rect x="868.8" y="1202" width="69.76" height="34" rx="17" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
+  <text x="903.68" y="1223.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">E-bike</text>
+  <text x="552" y="1272" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">Kilka słów o serwisie</text>
+  <rect x="552" y="1282" width="816" height="70" rx="10" fill="#fff" stroke="#C4C3CA" stroke-width="1"/>
+  <rect x="552" y="1372" width="18" height="18" rx="4" fill="#0B051D"/>
+  <text x="561" y="1386" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">✓</text>
+  <text x="580" y="1386" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">Zgadzam się na kontakt w sprawie zgłoszenia *</text>
+  <rect x="1168" y="1362" width="200" height="44" rx="22" fill="#0B051D"/>
+  <text x="1268" y="1389.04" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="middle">Wyślij zgłoszenie</text>
+  <rect x="512" y="924" width="896" height="512" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="512" y="1437" width="590.76" height="16" rx="4" fill="#7039E2"/>
+  <text x="518" y="1449" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">Bootstrap: form-control, form-select, form-check, walidacja .was-validated; &lt;label for&gt; przy każdym polu</text>
+  <text x="40" y="1060" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">błędy: czerwona ramka + tekst + aria-describedby</text>
+  <text x="40" y="1078" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">(nie sam kolor); :focus-visible na polach</text>
+  <text x="40" y="1110" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">po wysłaniu: komunikat w role="status"</text>
+  <text x="40" y="1520" font-size="28" font-weight="700" fill="#0B051D" text-anchor="start">Częste pytania</text>
+  <rect x="40" y="1544" width="1360" height="126" rx="16" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
+  <text x="68" y="1579" font-size="16" font-weight="700" fill="#0B051D" text-anchor="start">Ile kosztuje dodanie serwisu?</text>
+  <text x="1372" y="1580" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">˄</text>
+  <text x="68" y="1620" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">Nic. Szprycha to projekt studencki — wpis jest bezpłatny i możesz go usunąć w każdej chwili.</text>
+  <rect x="40" y="1678" width="1360" height="56" rx="16" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
+  <text x="68" y="1713" font-size="16" font-weight="700" fill="#0B051D" text-anchor="start">Skąd biorą się ceny w cenniku?</text>
+  <text x="1372" y="1714" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">˅</text>
+  <rect x="40" y="1742" width="1360" height="56" rx="16" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
+  <text x="68" y="1777" font-size="16" font-weight="700" fill="#0B051D" text-anchor="start">Czy mogę zmieniać wolne terminy?</text>
+  <text x="1372" y="1778" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">˅</text>
+  <rect x="40" y="1806" width="1360" height="56" rx="16" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
+  <text x="68" y="1841" font-size="16" font-weight="700" fill="#0B051D" text-anchor="start">Jak usunąć serwis?</text>
+  <text x="1372" y="1842" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">˅</text>
+  <rect x="30" y="1536" width="1380" height="340" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="902.715" y="1519" width="507.285" height="16" rx="4" fill="#7039E2"/>
+  <text x="908.715" y="1531" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">Bootstrap accordion: &lt;button aria-expanded&gt;, h3 w nagłówkach; obrót strzałki — transition</text>
+  <rect x="0" y="1900" width="1440" height="270" fill="#0B051D"/>
+  <rect x="40" y="1940" width="32" height="32" rx="5.33333" fill="#F9F8F5"/>
+  <circle cx="56" cy="1956" r="9.92" fill="none" stroke="#0B051D" stroke-width="2.24"/>
+  <circle cx="56" cy="1956" r="2.24" fill="#0B051D"/>
+  <line x1="56" y1="1946.08" x2="56" y2="1965.92" stroke="#0B051D" stroke-width="1.28"/>
+  <line x1="46.08" y1="1956" x2="65.92" y2="1956" stroke="#0B051D" stroke-width="1.28"/>
+  <line x1="49.056" y1="1949.06" x2="62.944" y2="1962.94" stroke="#0B051D" stroke-width="1.28"/>
+  <line x1="49.056" y1="1962.94" x2="62.944" y2="1949.06" stroke="#0B051D" stroke-width="1.28"/>
+  <text x="80" y="1962" font-size="20" font-weight="700" fill="#F9F8F5" text-anchor="start">Szprycha</text>
+  <text x="40" y="2000" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">Porównujemy serwisy rowerowe, żeby naprawa roweru</text>
+  <text x="40" y="2018.85" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">zajmowała mniej czasu niż jej szukanie. Projekt</text>
+  <text x="40" y="2037.7" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">studencki — dane serwisów są przykładowe.</text>
+  <text x="600" y="1962" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="start">Szprycha</text>
+  <text x="600" y="1992" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">Znajdź serwis</text>
+  <text x="600" y="2018" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">Jak to działa</text>
+  <text x="600" y="2044" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">Ceny napraw</text>
+  <text x="600" y="2070" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">Co dolega rowerowi?</text>
+  <text x="600" y="2096" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">Serwis amortyzacji</text>
+  <text x="860" y="1962" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="start">Dla serwisów</text>
+  <text x="860" y="1992" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">Dodaj swój serwis</text>
+  <text x="860" y="2018" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">Częste pytania</text>
+  <text x="1120" y="1962" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="start">Kontakt</text>
+  <text x="1120" y="1992" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">kontakt@szprycha.example</text>
+  <line x1="40" y1="2125" x2="1400" y2="2125" stroke="#2A2540" stroke-width="1"/>
+  <text x="40" y="2152" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">© 2026 Szprycha. Projekt na przedmiot Techniki WWW.</text>
+  <rect x="8" y="1914" width="1424" height="246" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="8" y="1897" width="523.98" height="16" rx="4" fill="#7039E2"/>
+  <text x="14" y="1909" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;footer&gt;: dwa &lt;nav&gt; z nagłówkami h2, &lt;address&gt; z e-mailem; kolory linków :hover z transition</text>
+</svg>
