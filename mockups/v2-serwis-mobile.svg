@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 2000" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <title>Makieta v2: karta serwisu (telefon, 390 px)</title>
+  <rect x="0" y="0" width="390" height="2000" fill="#fff"/>
+  <rect x="0" y="0" width="390" height="56" fill="#F1EEFB"/>
+  <text x="16" y="24" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Makieta v2: karta serwisu (telefon, 390 px)</text>
+  <text x="16" y="44" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start">ilustracja nad danymi, przyklejony pasek rezerwacji</text>
+  <rect x="0" y="56" width="390" height="60" fill="#fff"/>
+  <text x="18" y="94" font-size="22" font-weight="400" fill="#0B051D" text-anchor="start">☰</text>
+  <rect x="146" y="72" width="28" height="28" rx="4.66667" fill="#0B051D"/>
+  <circle cx="160" cy="86" r="8.68" fill="none" stroke="#F9F8F5" stroke-width="1.96"/>
+  <circle cx="160" cy="86" r="1.96" fill="#F9F8F5"/>
+  <line x1="160" y1="77.32" x2="160" y2="94.68" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="151.32" y1="86" x2="168.68" y2="86" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="153.924" y1="79.924" x2="166.076" y2="92.076" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="153.924" y1="92.076" x2="166.076" y2="79.924" stroke="#F9F8F5" stroke-width="1.12"/>
+  <text x="180" y="92" font-size="17" font-weight="700" fill="#0B051D" text-anchor="start">Szprycha</text>
+  <text x="354" y="95" font-size="22" font-weight="400" fill="#0B051D" text-anchor="start">♡</text>
+  <circle cx="368" cy="74" r="8" fill="#0B051D"/>
+  <text x="368" y="78" font-size="10" font-weight="700" fill="#F9F8F5" text-anchor="middle">0</text>
+  <line x1="0" y1="116" x2="390" y2="116" stroke="#E2E2E7" stroke-width="1"/>
+  <rect x="4" y="60" width="382" height="54" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="4" y="43" width="273.555" height="16" rx="4" fill="#7039E2"/>
+  <text x="10" y="55" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">navbar-toggler: menu pod hamburgerem do 1199 px</text>
+  <text x="16" y="146" font-size="12" font-weight="500" fill="#504F5F" text-anchor="start">Strona główna › Wrocław › Krasnal MTB</text>
+  <rect x="16" y="162" width="358" height="200" rx="24" fill="#F3F3F5"/>
+  <circle cx="149" cy="278" r="40" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <circle cx="241" cy="278" r="40" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <path d="M149 278 L187 234 L223 234 L241 278 M187 234 L195 278 L223 234" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <circle cx="348" cy="192" r="16" fill="#fff" stroke="#C4C3CA" stroke-width="1"/>
+  <text x="348" y="197" font-size="13" font-weight="700" fill="#0B051D" text-anchor="middle">♡</text>
+  <text x="16" y="404" font-size="30" font-weight="700" fill="#0B051D" text-anchor="start">Krasnal MTB</text>
+  <text x="16" y="430" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">★</text>
+  <text x="31" y="430" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">★</text>
+  <text x="46" y="430" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">★</text>
+  <text x="61" y="430" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">★</text>
+  <text x="76" y="430" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">★</text>
+  <text x="96" y="430" font-size="13" font-weight="400" fill="#504F5F" text-anchor="start">4,7 · 88 opinii</text>
+  <text x="16" y="460" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">Serwis rowerów górskich i enduro.</text>
+  <text x="16" y="479" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">Autoryzowany serwis Fox i RockShox.</text>
+  <text x="16" y="516" font-size="11.5" font-weight="400" fill="#504F5F" text-anchor="start">Adres</text>
+  <text x="16" y="534" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">ul. Legnicka 65, Wrocław</text>
+  <text x="16" y="562" font-size="11.5" font-weight="400" fill="#504F5F" text-anchor="start">Najbliższy termin</text>
+  <text x="16" y="580" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">jutro, 10:00</text>
+  <text x="16" y="608" font-size="11.5" font-weight="400" fill="#504F5F" text-anchor="start">Teraz</text>
+  <text x="16" y="626" font-size="14" font-weight="700" fill="#06884A" text-anchor="start">● Otwarte do 19:00</text>
+  <rect x="10" y="496" width="370" height="150" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="10" y="647" width="206.775" height="16" rx="4" fill="#7039E2"/>
+  <text x="16" y="659" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;dl&gt; w jednej kolumnie (Grid → 1fr)</text>
+  <rect x="16" y="670" width="358" height="104" rx="20" fill="#F8F7FA"/>
+  <text x="32" y="698" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Twój kosztorys</text>
+  <text x="32" y="722" font-size="12.5" font-weight="400" fill="#504F5F" text-anchor="start">Przegląd 99 zł + Hamulce 41 zł</text>
+  <text x="358" y="700" font-size="20" font-weight="700" fill="#0B051D" text-anchor="end">140 zł</text>
+  <rect x="32" y="732" width="326" height="34" rx="17" fill="#0B051D"/>
+  <text x="195" y="753.32" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">Zarezerwuj</text>
+  <text x="16" y="812" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Cennik</text>
+  <line x1="16" y1="822" x2="64.72" y2="822" stroke="#0B051D" stroke-width="3"/>
+  <text x="84.52" y="812" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Godziny</text>
+  <text x="160.46" y="812" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Amortyzacja</text>
+  <text x="266.08" y="812" font-size="14" font-weight="500" fill="#0B051D" text-anchor="start">Opinie</text>
+  <text x="16" y="842" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">zakładki przewijane w bok</text>
+  <rect x="0" y="856" width="390" height="560" fill="#F3F3F5"/>
+  <rect x="16" y="872" width="358" height="94" rx="16" fill="#fff"/>
+  <text x="32" y="900" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Przegląd ogólny</text>
+  <text x="358" y="900" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">99 zł</text>
+  <rect x="32" y="912" width="144.26" height="20" rx="10" fill="#C1F4D1"/>
+  <text x="40" y="926" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">35% taniej niż średnio</text>
+  <text x="32" y="952" font-size="12.5" font-weight="700" fill="#0B051D" text-anchor="start">Zarezerwuj ›</text>
+  <rect x="16" y="978" width="358" height="94" rx="16" fill="#fff"/>
+  <text x="32" y="1006" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Regulacja hamulców</text>
+  <text x="358" y="1006" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">41 zł</text>
+  <rect x="32" y="1018" width="144.26" height="20" rx="10" fill="#C1F4D1"/>
+  <text x="40" y="1032" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">15% taniej niż średnio</text>
+  <text x="32" y="1058" font-size="12.5" font-weight="700" fill="#0B051D" text-anchor="start">Zarezerwuj ›</text>
+  <rect x="16" y="1084" width="358" height="94" rx="16" fill="#fff"/>
+  <text x="32" y="1112" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Centrowanie koła</text>
+  <text x="358" y="1112" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">70 zł</text>
+  <rect x="32" y="1124" width="144.26" height="20" rx="10" fill="#FFB8B8"/>
+  <text x="40" y="1138" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">21% drożej niż średnio</text>
+  <text x="32" y="1164" font-size="12.5" font-weight="700" fill="#0B051D" text-anchor="start">Zarezerwuj ›</text>
+  <rect x="16" y="1190" width="358" height="94" rx="16" fill="#fff"/>
+  <text x="32" y="1218" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Wymiana dętki</text>
+  <text x="358" y="1218" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">35 zł</text>
+  <text x="40" y="1244" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">jak średnio</text>
+  <text x="32" y="1270" font-size="12.5" font-weight="700" fill="#0B051D" text-anchor="start">Zarezerwuj ›</text>
+  <rect x="16" y="1296" width="358" height="94" rx="16" fill="#fff"/>
+  <text x="32" y="1324" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Serwis amortyzatora</text>
+  <text x="358" y="1324" font-size="16" font-weight="700" fill="#0B051D" text-anchor="end">270 zł</text>
+  <rect x="32" y="1336" width="144.26" height="20" rx="10" fill="#C1F4D1"/>
+  <text x="40" y="1350" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">13% taniej niż średnio</text>
+  <text x="32" y="1376" font-size="12.5" font-weight="700" fill="#0B051D" text-anchor="start">Zarezerwuj ›</text>
+  <text x="16" y="1440" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">średnia z innych serwisów ukryta &lt; 576 px, zostaje porównanie</text>
+  <text x="16" y="1490" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Inne serwisy we Wrocławiu</text>
+  <rect x="16" y="1508" width="176" height="124" rx="20" fill="#F3F3F5"/>
+  <circle cx="75.48" cy="1579.92" r="24.8" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <circle cx="132.52" cy="1579.92" r="24.8" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <path d="M75.48 1579.92 L99.04 1552.64 L121.36 1552.64 L132.52 1579.92 M99.04 1552.64 L104 1579.92 L121.36 1552.64" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <rect x="206" y="1508" width="176" height="124" rx="20" fill="#F3F3F5"/>
+  <circle cx="265.48" cy="1579.92" r="24.8" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <circle cx="322.52" cy="1579.92" r="24.8" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <path d="M265.48 1579.92 L289.04 1552.64 L311.36 1552.64 L322.52 1579.92 M289.04 1552.64 L294 1579.92 L311.36 1552.64" fill="none" stroke="#0B051D" stroke-width="2"/>
+  <rect x="0" y="1600" width="390" height="76" fill="#fff"/>
+  <line x1="0" y1="1600" x2="390" y2="1600" stroke="#E2E2E7" stroke-width="1"/>
+  <text x="16" y="1628" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">Najbliżej: jutro, 10:00</text>
+  <text x="16" y="1648" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Przegląd od 99 zł</text>
+  <rect x="220" y="1614" width="154" height="44" rx="22" fill="#0B051D"/>
+  <text x="297" y="1641.04" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="middle">Zarezerwuj</text>
+  <rect x="4" y="1604" width="382" height="68" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="4" y="1587" width="279.12" height="16" rx="4" fill="#7039E2"/>
+  <text x="10" y="1599" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">position: sticky; bottom: 0 — tylko na telefonie</text>
+  <rect x="0" y="1670" width="390" height="330" fill="#0B051D"/>
+  <rect x="16" y="1702" width="28" height="28" rx="4.66667" fill="#F9F8F5"/>
+  <circle cx="30" cy="1716" r="8.68" fill="none" stroke="#0B051D" stroke-width="1.96"/>
+  <circle cx="30" cy="1716" r="1.96" fill="#0B051D"/>
+  <line x1="30" y1="1707.32" x2="30" y2="1724.68" stroke="#0B051D" stroke-width="1.12"/>
+  <line x1="21.32" y1="1716" x2="38.68" y2="1716" stroke="#0B051D" stroke-width="1.12"/>
+  <line x1="23.924" y1="1709.92" x2="36.076" y2="1722.08" stroke="#0B051D" stroke-width="1.12"/>
+  <line x1="23.924" y1="1722.08" x2="36.076" y2="1709.92" stroke="#0B051D" stroke-width="1.12"/>
+  <text x="52" y="1722" font-size="17" font-weight="700" fill="#F9F8F5" text-anchor="start">Szprycha</text>
+  <text x="16" y="1756" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Porównujemy serwisy rowerowe. Projekt</text>
+  <text x="16" y="1773.4" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">studencki — dane są przykładowe.</text>
+  <text x="16" y="1810" font-size="13" font-weight="700" fill="#F9F8F5" text-anchor="start">Szprycha</text>
+  <text x="16" y="1834" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Znajdź serwis</text>
+  <text x="16" y="1856" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Ceny napraw</text>
+  <text x="16" y="1878" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Co dolega rowerowi?</text>
+  <text x="210" y="1810" font-size="13" font-weight="700" fill="#F9F8F5" text-anchor="start">Dla serwisów</text>
+  <text x="210" y="1834" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Dodaj swój serwis</text>
+  <text x="210" y="1856" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Częste pytania</text>
+  <text x="16" y="1930" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">kontakt@szprycha.example</text>
+  <text x="16" y="1970" font-size="11" font-weight="400" fill="#C7C6C4" text-anchor="start">© 2026 Szprycha. Techniki WWW.</text>
+  <rect x="6" y="1682" width="378" height="306" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="6" y="1665" width="234.6" height="16" rx="4" fill="#7039E2"/>
+  <text x="12" y="1677" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;footer&gt;: kolumny Grid → jedna pod drugą</text>
+</svg>
