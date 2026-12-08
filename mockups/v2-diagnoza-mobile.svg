@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 2220" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <title>Makieta v2: Diagnoza (telefon, 390 px)</title>
+  <rect x="0" y="0" width="390" height="2220" fill="#fff"/>
+  <rect x="0" y="0" width="390" height="56" fill="#F1EEFB"/>
+  <text x="16" y="24" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Makieta v2: Diagnoza (telefon, 390 px)</text>
+  <text x="16" y="44" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start">czat na całą szerokość, sekcje jedna pod drugą</text>
+  <rect x="0" y="56" width="390" height="60" fill="#fff"/>
+  <text x="18" y="94" font-size="22" font-weight="400" fill="#0B051D" text-anchor="start">☰</text>
+  <rect x="146" y="72" width="28" height="28" rx="4.66667" fill="#0B051D"/>
+  <circle cx="160" cy="86" r="8.68" fill="none" stroke="#F9F8F5" stroke-width="1.96"/>
+  <circle cx="160" cy="86" r="1.96" fill="#F9F8F5"/>
+  <line x1="160" y1="77.32" x2="160" y2="94.68" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="151.32" y1="86" x2="168.68" y2="86" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="153.924" y1="79.924" x2="166.076" y2="92.076" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="153.924" y1="92.076" x2="166.076" y2="79.924" stroke="#F9F8F5" stroke-width="1.12"/>
+  <text x="180" y="92" font-size="17" font-weight="700" fill="#0B051D" text-anchor="start">Szprycha</text>
+  <text x="354" y="95" font-size="22" font-weight="400" fill="#0B051D" text-anchor="start">♡</text>
+  <circle cx="368" cy="74" r="8" fill="#0B051D"/>
+  <text x="368" y="78" font-size="10" font-weight="700" fill="#F9F8F5" text-anchor="middle">0</text>
+  <line x1="0" y1="116" x2="390" y2="116" stroke="#E2E2E7" stroke-width="1"/>
+  <rect x="4" y="60" width="382" height="54" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="4" y="43" width="273.555" height="16" rx="4" fill="#7039E2"/>
+  <text x="10" y="55" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">navbar-toggler: menu pod hamburgerem do 1199 px</text>
+  <rect x="16" y="132" width="358" height="860" rx="28" fill="#0B051D"/>
+  <text x="32" y="196" font-size="42" font-weight="700" fill="#F9F8F5" text-anchor="start">Co dolega</text>
+  <text x="32" y="238" font-size="42" font-weight="700" fill="#F9F8F5" text-anchor="start">rowerowi?</text>
+  <text x="32" y="272" font-size="13" font-weight="400" fill="#CFCDD6" text-anchor="start">Zapytaj wirtualnego mechanika. Opisz objawy</text>
+  <text x="32" y="291" font-size="13" font-weight="400" fill="#CFCDD6" text-anchor="start">albo powiedz je na głos.</text>
+  <rect x="32" y="304" width="326" height="62" rx="14" fill="none" stroke="#5A5568" stroke-width="1"/>
+  <text x="46" y="326" font-size="11.5" font-weight="400" fill="#F9F8F5" text-anchor="start">To podpowiedź na podstawie opisu. Prawdziwa</text>
+  <text x="46" y="343" font-size="11.5" font-weight="400" fill="#F9F8F5" text-anchor="start">usterka może być zupełnie inna.</text>
+  <rect x="24" y="386" width="342" height="590" rx="20" fill="#fff"/>
+  <circle cx="58" cy="416" r="20" fill="#0B051D"/>
+  <rect x="44" y="402" width="28" height="28" rx="4.66667" fill="#0B051D"/>
+  <circle cx="58" cy="416" r="8.68" fill="none" stroke="#F9F8F5" stroke-width="1.96"/>
+  <circle cx="58" cy="416" r="1.96" fill="#F9F8F5"/>
+  <line x1="58" y1="407.32" x2="58" y2="424.68" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="49.32" y1="416" x2="66.68" y2="416" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="51.924" y1="409.924" x2="64.076" y2="422.076" stroke="#F9F8F5" stroke-width="1.12"/>
+  <line x1="51.924" y1="422.076" x2="64.076" y2="409.924" stroke="#F9F8F5" stroke-width="1.12"/>
+  <text x="88" y="413" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Wirtualny mechanik</text>
+  <text x="88" y="431" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start">● Podpowiada na podstawie opisu</text>
+  <line x1="24" y1="446" x2="366" y2="446" stroke="#E2E2E7" stroke-width="1"/>
+  <rect x="94" y="460" width="260" height="36" rx="18" fill="#0B051D"/>
+  <text x="108" y="483" font-size="12.5" font-weight="400" fill="#F9F8F5" text-anchor="start">Piszczy hamulec przy hamowaniu</text>
+  <rect x="36" y="510" width="318" height="64" rx="18" fill="#F3F3F5"/>
+  <text x="50" y="530" font-size="12.5" font-weight="400" fill="#0B051D" text-anchor="start">Z tego, co piszesz, chodzi pewnie o kilka</text>
+  <text x="50" y="547" font-size="12.5" font-weight="400" fill="#0B051D" text-anchor="start">rzeczy naraz: hamulce i koło.</text>
+  <rect x="36" y="582" width="318" height="70" rx="14" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
+  <text x="50" y="604" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">Regulacja hamulców</text>
+  <rect x="193.72" y="592" width="39.15" height="16" rx="4" fill="#FFB8B8"/>
+  <text x="198.72" y="604" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">Pilne</text>
+  <text x="50" y="623" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Pisk i słabe hamowanie to zwykle zużyte klocki.</text>
+  <text x="50" y="641" font-size="12" font-weight="700" fill="#0B051D" text-anchor="start">od 30 zł do 70 zł, od ręki w 5 serwisach</text>
+  <rect x="36" y="660" width="318" height="76" rx="14" fill="#fff" stroke="#C4C3CA" stroke-width="1"/>
+  <text x="50" y="684" font-size="12" font-weight="400" fill="#0B051D" text-anchor="start">Najtaniej: </text>
+  <text x="119.96" y="684" font-size="12" font-weight="400" fill="#0B051D" text-anchor="start">Warsztat Dynamo</text>
+  <line x1="119.96" y1="687" x2="215.36" y2="687" stroke="#0B051D" stroke-width="1"/>
+  <text x="340" y="686" font-size="18" font-weight="700" fill="#0B051D" text-anchor="end">40 zł</text>
+  <rect x="50" y="696" width="118.48" height="32" rx="16" fill="#0B051D"/>
+  <text x="109.24" y="716.32" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">Znajdź serwis</text>
+  <text x="40" y="754" font-size="10.5" font-weight="400" fill="#504F5F" text-anchor="start">Odpowiedź AI (DeepSeek). Może się mylić.</text>
+  <text x="36" y="770" font-size="10.5" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">awatar tylko w nagłówku (&lt; 576 px)</text>
+  <line x1="24" y1="884" x2="366" y2="884" stroke="#E2E2E7" stroke-width="1"/>
+  <rect x="38" y="896" width="314" height="48" rx="24" fill="#F3F3F5"/>
+  <text x="58" y="925" font-size="14" font-weight="400" fill="#615F6D" text-anchor="start">Opisz objawy</text>
+  <text x="268" y="926" font-size="15" font-weight="400" fill="#0B051D" text-anchor="middle">🎙</text>
+  <circle cx="314" cy="920" r="18" fill="#0B051D"/>
+  <text x="314" y="926" font-size="16" font-weight="700" fill="#F9F8F5" text-anchor="middle">↑</text>
+  <text x="42" y="962" font-size="10.5" font-weight="400" fill="#504F5F" text-anchor="start">Mechanik może się mylić. Nie wpisuj danych osobowych.</text>
+  <rect x="28" y="390" width="334" height="582" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="28" y="973" width="240.165" height="16" rx="4" fill="#7039E2"/>
+  <text x="34" y="985" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">wysokość okna: clamp(…, 100svh − 84px, …)</text>
+  <text x="16" y="1030" font-size="13" font-weight="400" fill="#504F5F" text-anchor="start">10 minut przed pierwszą jazdą</text>
+  <text x="16" y="1058" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Lista kontrolna przed sezonem</text>
+  <rect x="16" y="1078" width="358" height="300" rx="24" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
+  <text x="32" y="1114" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Hamulce</text>
+  <text x="32" y="1136" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Klamka zatrzymuje się przed kierownicą,</text>
+  <text x="32" y="1153" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">hamulce nie piszczą.</text>
+  <rect x="32" y="1166" width="97.6" height="34" rx="17" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
+  <text x="80.8" y="1187.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">W porządku</text>
+  <rect x="137.6" y="1166" width="111.52" height="34" rx="17" fill="#0B051D"/>
+  <text x="193.36" y="1187.32" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">✓ Do naprawy</text>
+  <text x="32" y="1244" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Łańcuch</text>
+  <text x="32" y="1266" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Łańcuch jest czysty i nasmarowany,</text>
+  <text x="32" y="1283" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">nie przeskakuje pod obciążeniem.</text>
+  <rect x="32" y="1296" width="111.52" height="34" rx="17" fill="#0B051D"/>
+  <text x="87.76" y="1317.32" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">✓ W porządku</text>
+  <rect x="151.52" y="1296" width="97.6" height="34" rx="17" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
+  <text x="200.32" y="1317.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">Do naprawy</text>
+  <rect x="16" y="1396" width="358" height="220" rx="24" fill="#F8F7FA"/>
+  <text x="32" y="1430" font-size="17" font-weight="700" fill="#0B051D" text-anchor="start">Kosztorys z listy</text>
+  <rect x="32" y="1444" width="326" height="70" rx="14" fill="#fff"/>
+  <text x="46" y="1470" font-size="13" font-weight="700" fill="#0B051D" text-anchor="start">Regulacja hamulców</text>
+  <text x="46" y="1492" font-size="12" font-weight="700" fill="#0B051D" text-anchor="start">od 30 zł do 70 zł, od ręki w 5 serwisach</text>
+  <rect x="32" y="1530" width="326" height="40" rx="20" fill="#0B051D"/>
+  <text x="195" y="1554.68" font-size="13" font-weight="700" fill="#F9F8F5" text-anchor="middle">Znajdź serwis</text>
+  <text x="32" y="1596" font-size="10.5" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">&lt;aside&gt; pod listą — bez sticky poniżej 992 px</text>
+  <text x="16" y="1660" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Jak działa wirtualny mechanik</text>
+  <rect x="16" y="1676" width="358" height="150" rx="24" fill="#F3F3F5"/>
+  <text x="32" y="1712" font-size="17" font-weight="700" fill="#0B051D" text-anchor="start">Opisz po swojemu</text>
+  <text x="32" y="1738" font-size="12.5" font-weight="400" fill="#504F5F" text-anchor="start">Napisz, co słychać, co czuć i kiedy.</text>
+  <text x="32" y="1757" font-size="12.5" font-weight="400" fill="#504F5F" text-anchor="start">Możesz też powiedzieć to na głos.</text>
+  <text x="16" y="1852" font-size="10.5" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">kafle jeden pod drugim (Grid 1 kolumna)</text>
+  <rect x="0" y="1880" width="390" height="330" fill="#0B051D"/>
+  <rect x="16" y="1912" width="28" height="28" rx="4.66667" fill="#F9F8F5"/>
+  <circle cx="30" cy="1926" r="8.68" fill="none" stroke="#0B051D" stroke-width="1.96"/>
+  <circle cx="30" cy="1926" r="1.96" fill="#0B051D"/>
+  <line x1="30" y1="1917.32" x2="30" y2="1934.68" stroke="#0B051D" stroke-width="1.12"/>
+  <line x1="21.32" y1="1926" x2="38.68" y2="1926" stroke="#0B051D" stroke-width="1.12"/>
+  <line x1="23.924" y1="1919.92" x2="36.076" y2="1932.08" stroke="#0B051D" stroke-width="1.12"/>
+  <line x1="23.924" y1="1932.08" x2="36.076" y2="1919.92" stroke="#0B051D" stroke-width="1.12"/>
+  <text x="52" y="1932" font-size="17" font-weight="700" fill="#F9F8F5" text-anchor="start">Szprycha</text>
+  <text x="16" y="1966" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Porównujemy serwisy rowerowe. Projekt</text>
+  <text x="16" y="1983.4" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">studencki — dane są przykładowe.</text>
+  <text x="16" y="2020" font-size="13" font-weight="700" fill="#F9F8F5" text-anchor="start">Szprycha</text>
+  <text x="16" y="2044" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Znajdź serwis</text>
+  <text x="16" y="2066" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Ceny napraw</text>
+  <text x="16" y="2088" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Co dolega rowerowi?</text>
+  <text x="210" y="2020" font-size="13" font-weight="700" fill="#F9F8F5" text-anchor="start">Dla serwisów</text>
+  <text x="210" y="2044" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Dodaj swój serwis</text>
+  <text x="210" y="2066" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Częste pytania</text>
+  <text x="16" y="2140" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">kontakt@szprycha.example</text>
+  <text x="16" y="2180" font-size="11" font-weight="400" fill="#C7C6C4" text-anchor="start">© 2026 Szprycha. Techniki WWW.</text>
+  <rect x="6" y="1892" width="378" height="306" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="6" y="1875" width="234.6" height="16" rx="4" fill="#7039E2"/>
+  <text x="12" y="1887" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;footer&gt;: kolumny Grid → jedna pod drugą</text>
+</svg>
