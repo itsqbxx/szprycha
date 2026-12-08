@@ -1445,7 +1445,7 @@ textarea.form-control { border-radius: var(--r-lg); }
 .slot-day--past:hover, .slot-day--closed:hover, .slot-day--far:hover, .slot-day--full:hover { background: none; }
 .slot-day--full, .slot-day--closed { text-decoration: line-through; }
 .slot-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
-.slot-time { height: 40px; }
+.slot-time { height: 40px; display: flex; justify-content: center; align-items: center; white-space: nowrap; } /* flex: „✓” z ::before w jednej linii z godziną */
 .slot-time--taken, .slot-time--mine { border-style: dashed; color: var(--placeholder); text-decoration: line-through; cursor: default; }
 .slot-time--taken:hover, .slot-time--mine:hover { background: none; }
 .slot-input:checked + .slot-day, .slot-input:checked + .slot-time { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
