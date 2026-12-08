@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2860" font-family="Arial, Helvetica, sans-serif" font-size="13">
   <title>Makieta v2: strona główna (komputer, 1440 px)</title>
   <rect x="0" y="0" width="1440" height="2860" fill="#fff"/>
-  <rect x="0" y="0" width="1440" height="56" fill="#F1EEFB"/>
+  <rect x="0" y="0" width="1440" height="56" fill="#FFF1E8"/>
   <text x="16" y="24" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Makieta v2: strona główna (komputer, 1440 px)</text>
   <text x="16" y="44" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start">index.html: hero z wyszukiwarką, kosztorys kilku napraw, filtry z „Moim rowerem”, lista + mapa, karuzele, ceny napraw</text>
-  <rect x="970" y="14" width="14" height="14" rx="3" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="990" y="26" font-size="11" font-weight="400" fill="#7039E2" text-anchor="start">fioletowa ramka: wymaganie z „Wymagań do projektu” (HTML, CSS, Bootstrap)</text>
+  <rect x="970" y="14" width="14" height="14" rx="3" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="990" y="26" font-size="11" font-weight="400" fill="#D9480F" text-anchor="start">pomarańczowa ramka: wymaganie z „Wymagań do projektu” (HTML, CSS, Bootstrap)</text>
   <text x="970" y="46" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">szary kursywą: zachowanie strony, responsywność, dostępność</text>
   <rect x="0" y="56" width="1440" height="76" fill="#fff"/>
   <rect x="40" y="78" width="32" height="32" rx="5.33333" fill="#0B051D"/>
@@ -28,15 +28,15 @@
   <rect x="1302" y="76" width="118.48" height="36" rx="18" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
   <text x="1361.24" y="98.68" font-size="13" font-weight="700" fill="#0B051D" text-anchor="middle">Dodaj serwis</text>
   <line x1="0" y1="132" x2="1440" y2="132" stroke="#E2E2E7" stroke-width="1"/>
-  <rect x="6" y="62" width="1428" height="66" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="6" y="45" width="395.985" height="16" rx="4" fill="#7039E2"/>
+  <rect x="6" y="62" width="1428" height="66" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="6" y="45" width="395.985" height="16" rx="4" fill="#D9480F"/>
   <text x="12" y="57" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;header&gt; + &lt;nav&gt; — Bootstrap navbar, aria-current na aktywnej stronie</text>
   <text x="1050" y="128" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">pole od 1360 px; klawisz „/” przenosi do wyszukiwania</text>
   <rect x="40" y="148" width="1360" height="520" rx="48" fill="#0B051D"/>
-  <rect x="40" y="148" width="1360" height="520" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="40" y="131" width="429.375" height="16" rx="4" fill="#7039E2"/>
+  <rect x="40" y="148" width="1360" height="520" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="40" y="131" width="429.375" height="16" rx="4" fill="#D9480F"/>
   <text x="46" y="143" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;section aria-labelledby&gt; — pasmo atramentu, zaokrąglenie 48 px (DESIGN.md)</text>
-  <rect x="330" y="196" width="290.25" height="16" rx="4" fill="#7039E2"/>
+  <rect x="330" y="196" width="290.25" height="16" rx="4" fill="#D9480F"/>
   <text x="336" y="208" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">h1 — Barlow Condensed, jedyny nagłówek w tym kroju</text>
   <text x="720" y="268" font-size="60" font-weight="700" fill="#F9F8F5" text-anchor="middle">Rower stoi? Znajdź serwis</text>
   <text x="720" y="334" font-size="60" font-weight="700" fill="#F9F8F5" text-anchor="middle">z wolnym terminem</text>
@@ -49,8 +49,8 @@
   <text x="814" y="448" font-size="14" font-weight="400" fill="#0B051D" text-anchor="start">Przegląd + 1 naprawa ▾</text>
   <circle cx="1150" cy="442" r="24" fill="#0B051D"/>
   <text x="1150" y="448" font-size="16" font-weight="700" fill="#F9F8F5" text-anchor="middle">⌕</text>
-  <rect x="244" y="404" width="952" height="76" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="244" y="387" width="384.855" height="16" rx="4" fill="#7039E2"/>
+  <rect x="244" y="404" width="952" height="76" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="244" y="387" width="384.855" height="16" rx="4" fill="#D9480F"/>
   <text x="250" y="399" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;form role="search"&gt; + &lt;label&gt; dla każdego pola; &lt;select&gt; Bootstrap</text>
   <rect x="262" y="488" width="290" height="150" rx="16" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
   <text x="280" y="512" font-size="11" font-weight="700" fill="#504F5F" text-anchor="start">Serwisy</text>
@@ -59,10 +59,10 @@
   <text x="280" y="572" font-size="11" font-weight="700" fill="#504F5F" text-anchor="start">Marki</text>
   <text x="282" y="596" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">RockShox</text>
   <text x="282" y="620" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">SRAM</text>
-  <rect x="566" y="520" width="262.425" height="16" rx="4" fill="#7039E2"/>
+  <rect x="566" y="520" width="262.425" height="16" rx="4" fill="#D9480F"/>
   <text x="572" y="532" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">role="combobox" + listbox, strzałki ↑↓, Enter</text>
   <text x="566" y="556" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">podpowiedzi przy wpisywaniu: serwisy, miasta, marki</text>
-  <rect x="40" y="704" width="329.205" height="16" rx="4" fill="#7039E2"/>
+  <rect x="40" y="704" width="329.205" height="16" rx="4" fill="#D9480F"/>
   <text x="46" y="716" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">szyna kategorii — Flexbox, przewijanie w bok na telefonie</text>
   <circle cx="130" cy="760" r="26" fill="#F3F3F5"/>
   <text x="130" y="766" font-size="15" font-weight="700" fill="#504F5F" text-anchor="middle">•</text>
@@ -115,12 +115,12 @@
   <text x="877.8" y="976.32" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">Hamulce ✕</text>
   <rect x="1210" y="954" width="190" height="36" rx="18" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
   <text x="1305" y="976.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">Najniższa cena ▾</text>
-  <rect x="34" y="948" width="1372" height="48" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="34" y="997" width="407.115" height="16" rx="4" fill="#7039E2"/>
+  <rect x="34" y="948" width="1372" height="48" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="34" y="997" width="407.115" height="16" rx="4" fill="#D9480F"/>
   <text x="40" y="1009" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;button aria-pressed&gt; jako pigułki; aktywne filtry = ciemne pigułki z ✕</text>
   <rect x="0" y="1020" width="1440" height="560" fill="#F3F3F5"/>
-  <rect x="0" y="1020" width="1440" height="560" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="982.8" y="1003" width="457.2" height="16" rx="4" fill="#7039E2"/>
+  <rect x="0" y="1020" width="1440" height="560" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="982.8" y="1003" width="457.2" height="16" rx="4" fill="#D9480F"/>
   <text x="988.8" y="1015" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;section id="wyniki"&gt; — Grid: lista 1fr | mapa 420 px; &lt;article&gt; na każdy serwis</text>
   <rect x="40" y="1048" width="900" height="104" rx="16" fill="#fff"/>
   <rect x="58" y="1038" width="105.04" height="20" rx="10" fill="#C1F4D1"/>
@@ -141,8 +141,8 @@
   <text x="518" y="1100" font-size="12.5" font-weight="400" fill="#06884A" text-anchor="start">● Otwarte do 18:00</text>
   <rect x="158" y="1114" width="39.15" height="16" rx="4" fill="#F3F3F5"/>
   <text x="163" y="1126" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">✓ Fox</text>
-  <rect x="203.15" y="1114" width="149.92" height="16" rx="4" fill="#E4E0F7"/>
-  <text x="208.15" y="1126" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">Pasuje do Twojego roweru</text>
+  <rect x="203.15" y="1114" width="149.92" height="16" rx="4" fill="#0B051D"/>
+  <text x="208.15" y="1126" font-size="11" font-weight="500" fill="#F9F8F5" text-anchor="start">Pasuje do Twojego roweru</text>
   <text x="388" y="1128" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Przegląd 99 zł + Hamulce 41 zł</text>
   <text x="876" y="1090" font-size="18" font-weight="700" fill="#0B051D" text-anchor="end">140 zł</text>
   <text x="876" y="1110" font-size="11" font-weight="400" fill="#504F5F" text-anchor="end">razem za 2 naprawy</text>
@@ -165,8 +165,8 @@
   <text x="518" y="1220" font-size="12.5" font-weight="400" fill="#06884A" text-anchor="start">● Otwarte do 18:00</text>
   <rect x="158" y="1234" width="39.15" height="16" rx="4" fill="#F3F3F5"/>
   <text x="163" y="1246" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">✓ Fox</text>
-  <rect x="203.15" y="1234" width="149.92" height="16" rx="4" fill="#E4E0F7"/>
-  <text x="208.15" y="1246" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">Pasuje do Twojego roweru</text>
+  <rect x="203.15" y="1234" width="149.92" height="16" rx="4" fill="#0B051D"/>
+  <text x="208.15" y="1246" font-size="11" font-weight="500" fill="#F9F8F5" text-anchor="start">Pasuje do Twojego roweru</text>
   <text x="388" y="1248" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Przegląd 99 zł + Hamulce 41 zł</text>
   <text x="876" y="1210" font-size="18" font-weight="700" fill="#0B051D" text-anchor="end">175 zł</text>
   <text x="876" y="1230" font-size="11" font-weight="400" fill="#504F5F" text-anchor="end">razem za 2 naprawy</text>
@@ -188,8 +188,8 @@
   <text x="388" y="1340" font-size="12.5" font-weight="400" fill="#0B051D" text-anchor="start">Termin: pt 12:00</text>
   <rect x="158" y="1354" width="39.15" height="16" rx="4" fill="#F3F3F5"/>
   <text x="163" y="1366" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">✓ Fox</text>
-  <rect x="203.15" y="1354" width="149.92" height="16" rx="4" fill="#E4E0F7"/>
-  <text x="208.15" y="1366" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">Pasuje do Twojego roweru</text>
+  <rect x="203.15" y="1354" width="149.92" height="16" rx="4" fill="#0B051D"/>
+  <text x="208.15" y="1366" font-size="11" font-weight="500" fill="#F9F8F5" text-anchor="start">Pasuje do Twojego roweru</text>
   <text x="388" y="1368" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Przegląd 99 zł + Hamulce 41 zł</text>
   <text x="876" y="1330" font-size="18" font-weight="700" fill="#0B051D" text-anchor="end">190 zł</text>
   <text x="876" y="1350" font-size="11" font-weight="400" fill="#504F5F" text-anchor="end">razem za 2 naprawy</text>
@@ -212,8 +212,8 @@
   <text x="518" y="1460" font-size="12.5" font-weight="400" fill="#06884A" text-anchor="start">● Otwarte do 18:00</text>
   <rect x="158" y="1474" width="39.15" height="16" rx="4" fill="#F3F3F5"/>
   <text x="163" y="1486" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">✓ Fox</text>
-  <rect x="203.15" y="1474" width="149.92" height="16" rx="4" fill="#E4E0F7"/>
-  <text x="208.15" y="1486" font-size="11" font-weight="500" fill="#0B051D" text-anchor="start">Pasuje do Twojego roweru</text>
+  <rect x="203.15" y="1474" width="149.92" height="16" rx="4" fill="#0B051D"/>
+  <text x="208.15" y="1486" font-size="11" font-weight="500" fill="#F9F8F5" text-anchor="start">Pasuje do Twojego roweru</text>
   <text x="388" y="1488" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Przegląd 99 zł + Hamulce 41 zł</text>
   <text x="876" y="1450" font-size="18" font-weight="700" fill="#0B051D" text-anchor="end">205 zł</text>
   <text x="876" y="1470" font-size="11" font-weight="400" fill="#504F5F" text-anchor="end">razem za 2 naprawy</text>
@@ -230,7 +230,7 @@
   <text x="1334.88" y="1448.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">205 zł</text>
   <text x="1180" y="1500" font-size="12" font-weight="400" fill="#504F5F" text-anchor="middle">Mapa Leaflet — ładowana dopiero przy przewinięciu</text>
   <text x="960" y="1540" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">poniżej 992 px mapa chowa się pod przyciskiem „Pokaż mapę”</text>
-  <text x="40" y="1560" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">odznaki w kolorze tylko jako sygnał: najniższa cena, otwarte teraz, pasuje do roweru</text>
+  <text x="40" y="1560" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">kolor tylko jako sygnał: zielony = najniższa cena, otwarte teraz</text>
   <text x="40" y="1640" font-size="28" font-weight="700" fill="#0B051D" text-anchor="start">Ostatnio oglądane</text>
   <text x="1400" y="1638" font-size="13" font-weight="500" fill="#0B051D" text-anchor="end">Wyczyść</text>
   <line x1="1351.77" y1="1642" x2="1400" y2="1642" stroke="#0B051D" stroke-width="1"/>
@@ -266,8 +266,8 @@
   <text x="730" y="1840" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Velo Serwis</text>
   <text x="730" y="1860" font-size="12.5" font-weight="400" fill="#504F5F" text-anchor="start">4,5 ★ · Warszawa</text>
   <text x="730" y="1880" font-size="12.5" font-weight="400" fill="#0B051D" text-anchor="start">Przegląd od 99 zł</text>
-  <rect x="30" y="1608" width="1380" height="290" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="947.235" y="1591" width="462.765" height="16" rx="4" fill="#7039E2"/>
+  <rect x="30" y="1608" width="1380" height="290" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="947.235" y="1591" width="462.765" height="16" rx="4" fill="#D9480F"/>
   <text x="953.235" y="1603" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;section id="recent"&gt; — z localStorage; ukryta, gdy nic nie oglądano; scroll-snap</text>
   <text x="40" y="1930" font-size="28" font-weight="700" fill="#0B051D" text-anchor="start">Najlepiej oceniane serwisy</text>
   <circle cx="1330" cy="1922" r="18" fill="#fff" stroke="#C4C3CA" stroke-width="1"/>
@@ -316,8 +316,8 @@
   <text x="1190" y="2130" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Krasnal MTB</text>
   <text x="1190" y="2150" font-size="12.5" font-weight="400" fill="#504F5F" text-anchor="start">4,7 ★ · Wrocław</text>
   <text x="1190" y="2170" font-size="12.5" font-weight="400" fill="#0B051D" text-anchor="start">Przegląd od 99 zł</text>
-  <rect x="30" y="1898" width="1380" height="290" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="1047.4" y="1881" width="362.595" height="16" rx="4" fill="#7039E2"/>
+  <rect x="30" y="1898" width="1380" height="290" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="1047.4" y="1881" width="362.595" height="16" rx="4" fill="#D9480F"/>
   <text x="1053.4" y="1893" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">przewijanie w bok: Flexbox + scroll-snap, strzałki z aria-label</text>
   <text x="40" y="2220" font-size="28" font-weight="700" fill="#0B051D" text-anchor="start">Ile kosztuje naprawa?</text>
   <rect x="40" y="2242" width="1360" height="260" rx="24" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
@@ -358,9 +358,9 @@
   <rect x="860" y="2438" width="480" height="8" rx="4" fill="#F3F3F5"/>
   <rect x="960" y="2438" width="220" height="8" rx="4" fill="#0B051D"/>
   <circle cx="1070" cy="2442" r="6" fill="#fff" stroke="#0B051D" stroke-width="2"/>
-  <rect x="34" y="2236" width="1372" height="272" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="34" y="2509" width="473.895" height="16" rx="4" fill="#7039E2"/>
-  <text x="40" y="2521" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;table&gt; z &lt;caption&gt; i &lt;th scope&gt;; pasek rozkładu: ::before/::after (pseudoelementy)</text>
+  <rect x="34" y="2236" width="1372" height="272" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="34" y="2509" width="473.895" height="16" rx="4" fill="#D9480F"/>
+  <text x="40" y="2521" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;table&gt; z &lt;caption&gt; i &lt;th scope&gt;; kropka średniej na pasku: ::after (pseudoelement)</text>
   <rect x="1120" y="2530" width="280" height="40" rx="10" fill="#0B051D"/>
   <text x="1136" y="2556" font-size="13" font-weight="700" fill="#F9F8F5" text-anchor="start">♡  Zapisane serwisy</text>
   <rect x="1346" y="2542" width="18" height="16" rx="8" fill="#F9F8F5"/>
@@ -391,7 +391,7 @@
   <text x="1120" y="2682" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">kontakt@szprycha.example</text>
   <line x1="40" y1="2815" x2="1400" y2="2815" stroke="#2A2540" stroke-width="1"/>
   <text x="40" y="2842" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">© 2026 Szprycha. Projekt na przedmiot Techniki WWW.</text>
-  <rect x="8" y="2604" width="1424" height="246" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="8" y="2587" width="523.98" height="16" rx="4" fill="#7039E2"/>
+  <rect x="8" y="2604" width="1424" height="246" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="8" y="2587" width="523.98" height="16" rx="4" fill="#D9480F"/>
   <text x="14" y="2599" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;footer&gt;: dwa &lt;nav&gt; z nagłówkami h2, &lt;address&gt; z e-mailem; kolory linków :hover z transition</text>
 </svg>

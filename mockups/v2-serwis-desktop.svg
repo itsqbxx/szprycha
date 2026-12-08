@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2660" font-family="Arial, Helvetica, sans-serif" font-size="13">
   <title>Makieta v2: karta serwisu (komputer, 1440 px)</title>
   <rect x="0" y="0" width="1440" height="2660" fill="#fff"/>
-  <rect x="0" y="0" width="1440" height="56" fill="#F1EEFB"/>
+  <rect x="0" y="0" width="1440" height="56" fill="#FFF1E8"/>
   <text x="16" y="24" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Makieta v2: karta serwisu (komputer, 1440 px)</text>
   <text x="16" y="44" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start">serwis.html?id=…: dane serwisu, kosztorys z wyszukiwania, zakładki, cennik, Twoja opinia, okno rezerwacji z kalendarzem</text>
-  <rect x="970" y="14" width="14" height="14" rx="3" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="990" y="26" font-size="11" font-weight="400" fill="#7039E2" text-anchor="start">fioletowa ramka: wymaganie z „Wymagań do projektu” (HTML, CSS, Bootstrap)</text>
+  <rect x="970" y="14" width="14" height="14" rx="3" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="990" y="26" font-size="11" font-weight="400" fill="#D9480F" text-anchor="start">pomarańczowa ramka: wymaganie z „Wymagań do projektu” (HTML, CSS, Bootstrap)</text>
   <text x="970" y="46" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">szary kursywą: zachowanie strony, responsywność, dostępność</text>
   <rect x="0" y="56" width="1440" height="76" fill="#fff"/>
   <rect x="40" y="78" width="32" height="32" rx="5.33333" fill="#0B051D"/>
@@ -27,12 +27,12 @@
   <rect x="1302" y="76" width="118.48" height="36" rx="18" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
   <text x="1361.24" y="98.68" font-size="13" font-weight="700" fill="#0B051D" text-anchor="middle">Dodaj serwis</text>
   <line x1="0" y1="132" x2="1440" y2="132" stroke="#E2E2E7" stroke-width="1"/>
-  <rect x="6" y="62" width="1428" height="66" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="6" y="45" width="395.985" height="16" rx="4" fill="#7039E2"/>
+  <rect x="6" y="62" width="1428" height="66" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="6" y="45" width="395.985" height="16" rx="4" fill="#D9480F"/>
   <text x="12" y="57" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;header&gt; + &lt;nav&gt; — Bootstrap navbar, aria-current na aktywnej stronie</text>
   <text x="1050" y="128" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">pole od 1360 px; klawisz „/” przenosi do wyszukiwania</text>
   <text x="40" y="168" font-size="13" font-weight="500" fill="#504F5F" text-anchor="start">Strona główna  ›  Wrocław  ›  Krasnal MTB</text>
-  <rect x="334.49" y="156" width="201.21" height="16" rx="4" fill="#7039E2"/>
+  <rect x="334.49" y="156" width="201.21" height="16" rx="4" fill="#D9480F"/>
   <text x="340.49" y="168" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;nav aria-label="Okruszki"&gt; + &lt;ol&gt;</text>
   <rect x="40" y="196" width="420" height="300" rx="24" fill="#F3F3F5"/>
   <circle cx="181" cy="370" r="60" fill="none" stroke="#0B051D" stroke-width="2"/>
@@ -46,7 +46,7 @@
   <text x="430" y="329" font-size="14" font-weight="700" fill="#0B051D" text-anchor="middle">⇄</text>
   <text x="40" y="518" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">ilustracja z alt; akcje: zapisz, udostępnij, porównaj</text>
   <text x="500" y="236" font-size="40" font-weight="700" fill="#0B051D" text-anchor="start">Krasnal MTB</text>
-  <rect x="760" y="208" width="23.13" height="16" rx="4" fill="#7039E2"/>
+  <rect x="760" y="208" width="23.13" height="16" rx="4" fill="#D9480F"/>
   <text x="766" y="220" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">h1</text>
   <text x="500" y="266" font-size="16" font-weight="400" fill="#0B051D" text-anchor="start">★</text>
   <text x="518" y="266" font-size="16" font-weight="400" fill="#0B051D" text-anchor="start">★</text>
@@ -64,15 +64,15 @@
   <text x="950" y="388" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">jutro, 10:00</text>
   <text x="1175" y="366" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">Teraz</text>
   <text x="1175" y="388" font-size="14" font-weight="700" fill="#06884A" text-anchor="start">● Otwarte do 19:00</text>
-  <rect x="494" y="344" width="906" height="56" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="1165.4" y="327" width="234.6" height="16" rx="4" fill="#7039E2"/>
+  <rect x="494" y="344" width="906" height="56" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="1165.4" y="327" width="234.6" height="16" rx="4" fill="#D9480F"/>
   <text x="1171.4" y="339" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;dl&gt; z &lt;dt&gt;/&lt;dd&gt;; telefon jako link tel:</text>
   <rect x="500" y="418" width="41.8" height="16" rx="4" fill="#F3F3F5"/>
   <text x="505" y="430" font-size="12" font-weight="500" fill="#0B051D" text-anchor="start">✓ Fox</text>
   <rect x="547.8" y="418" width="118.12" height="16" rx="4" fill="#F3F3F5"/>
   <text x="552.8" y="430" font-size="12" font-weight="500" fill="#0B051D" text-anchor="start">✓ RockShox / SRAM</text>
-  <rect x="671.92" y="418" width="162.64" height="16" rx="4" fill="#E4E0F7"/>
-  <text x="676.92" y="430" font-size="12" font-weight="500" fill="#0B051D" text-anchor="start">Pasuje do Twojego roweru</text>
+  <rect x="671.92" y="418" width="162.64" height="16" rx="4" fill="#0B051D"/>
+  <text x="676.92" y="430" font-size="12" font-weight="500" fill="#F9F8F5" text-anchor="start">Pasuje do Twojego roweru</text>
   <rect x="500" y="452" width="166.04" height="44" rx="22" fill="#0B051D"/>
   <text x="583.02" y="479.04" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="middle">Zarezerwuj wizytę</text>
   <rect x="676.04" y="452" width="84.84" height="44" rx="22" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
@@ -86,8 +86,8 @@
   <text x="1250" y="598" font-size="24" font-weight="700" fill="#0B051D" text-anchor="end">140 zł</text>
   <rect x="1270" y="576" width="110" height="40" rx="20" fill="#0B051D"/>
   <text x="1325" y="600.68" font-size="13" font-weight="700" fill="#F9F8F5" text-anchor="middle">Zarezerwuj</text>
-  <rect x="34" y="542" width="1372" height="104" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="34" y="525" width="429.375" height="16" rx="4" fill="#7039E2"/>
+  <rect x="34" y="542" width="1372" height="104" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="34" y="525" width="429.375" height="16" rx="4" fill="#D9480F"/>
   <text x="40" y="537" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;section id="quote-box"&gt; — widoczna tylko po kosztorysie na stronie głównej</text>
   <text x="40" y="704" font-size="16" font-weight="700" fill="#0B051D" text-anchor="start">Cennik</text>
   <line x1="40" y1="716" x2="95.68" y2="716" stroke="#0B051D" stroke-width="3"/>
@@ -95,9 +95,9 @@
   <text x="306.56" y="704" font-size="16" font-weight="500" fill="#0B051D" text-anchor="start">Amortyzacja</text>
   <text x="439.84" y="704" font-size="16" font-weight="500" fill="#0B051D" text-anchor="start">Opinie (88)</text>
   <line x1="40" y1="718" x2="1400" y2="718" stroke="#E2E2E7" stroke-width="1"/>
-  <rect x="34" y="678" width="620" height="46" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="280.275" y="661" width="373.725" height="16" rx="4" fill="#7039E2"/>
-  <text x="286.275" y="673" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">Bootstrap nav-tabs: role="tablist", strzałki ←→, panele &lt;section&gt;</text>
+  <rect x="34" y="678" width="620" height="46" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="196.8" y="661" width="457.2" height="16" rx="4" fill="#D9480F"/>
+  <text x="202.8" y="673" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">zakładki Bootstrap (Tab, data-bs-toggle="tab"): role="tablist", panele &lt;section&gt;</text>
   <rect x="0" y="740" width="1440" height="560" fill="#F3F3F5"/>
   <rect x="40" y="764" width="188.08" height="32" rx="16" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
   <text x="134.04" y="784.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">Ceny brutto, bez części</text>
@@ -147,8 +147,8 @@
   <text x="1150" y="1213" font-size="18" font-weight="700" fill="#0B051D" text-anchor="end">270 zł</text>
   <rect x="1200" y="1186" width="180" height="40" rx="20" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
   <text x="1290" y="1210.68" font-size="13" font-weight="700" fill="#0B051D" text-anchor="middle">Zarezerwuj</text>
-  <rect x="34" y="810" width="1372" height="448" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="34" y="1259" width="557.37" height="16" rx="4" fill="#7039E2"/>
+  <rect x="34" y="810" width="1372" height="448" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="34" y="1259" width="557.37" height="16" rx="4" fill="#D9480F"/>
   <text x="40" y="1271" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">panel Cennik: wiersze w Gridzie (nazwa | średnia | porównanie | cena | akcja); kolor = sygnał ceny</text>
   <text x="40" y="1340" font-size="28" font-weight="700" fill="#0B051D" text-anchor="start">Opinie rowerzystów</text>
   <text x="40" y="1382" font-size="13" font-weight="400" fill="#0B051D" text-anchor="start">5 ★</text>
@@ -171,7 +171,7 @@
   <rect x="80" y="1474" width="300" height="12" rx="6" fill="#F3F3F5"/>
   <rect x="80" y="1474" width="6" height="12" rx="6" fill="#0B051D"/>
   <text x="394" y="1485" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">1%</text>
-  <rect x="40" y="1516" width="329.205" height="16" rx="4" fill="#7039E2"/>
+  <rect x="40" y="1516" width="329.205" height="16" rx="4" fill="#D9480F"/>
   <text x="46" y="1528" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">rozkład ocen: procent tekstem obok paska, nie tylko kolor</text>
   <rect x="560" y="1360" width="840" height="160" rx="24" fill="#F8F7FA"/>
   <text x="588" y="1398" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Twoja opinia</text>
@@ -183,8 +183,8 @@
   <text x="700" y="1466" font-size="26" font-weight="400" fill="#C4C3CA" text-anchor="start">★</text>
   <rect x="1210" y="1440" width="160" height="44" rx="22" fill="#0B051D"/>
   <text x="1290" y="1467.04" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="middle">Napisz opinię</text>
-  <rect x="554" y="1354" width="852" height="172" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="554" y="1527" width="301.38" height="16" rx="4" fill="#7039E2"/>
+  <rect x="554" y="1354" width="852" height="172" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="554" y="1527" width="301.38" height="16" rx="4" fill="#D9480F"/>
   <text x="560" y="1539" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">gwiazdki = radio w &lt;fieldset&gt;; opinia w localStorage</text>
   <text x="40" y="1600" font-size="28" font-weight="700" fill="#0B051D" text-anchor="start">Inne serwisy we Wrocławiu</text>
   <rect x="1230" y="1572" width="170" height="36" rx="18" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
@@ -219,8 +219,8 @@
   <path d="M1059.5 1711 L1088 1678 L1115 1678 L1128.5 1711 M1088 1678 L1094 1711 L1115 1678" fill="none" stroke="#0B051D" stroke-width="2"/>
   <text x="984" y="1800" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Bike Point</text>
   <text x="984" y="1820" font-size="12.5" font-weight="400" fill="#504F5F" text-anchor="start">4,6 ★ · przegląd od 129 zł</text>
-  <rect x="30" y="1560" width="1380" height="276" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="1069.66" y="1543" width="340.335" height="16" rx="4" fill="#7039E2"/>
+  <rect x="30" y="1560" width="1380" height="276" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="1069.66" y="1543" width="340.335" height="16" rx="4" fill="#D9480F"/>
   <text x="1075.66" y="1555" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;aside aria-labelledby&gt; — powiązana treść poza główną kartą</text>
   <rect x="0" y="1900" width="1440" height="470" fill="#0B051D" opacity="0.45"/>
   <text x="40" y="1930" font-size="13" font-weight="700" fill="#fff" text-anchor="start">Okno rezerwacji (otwarte nad stroną):</text>
@@ -276,8 +276,8 @@
   <text x="598" y="2317.04" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="middle">Potwierdź rezerwację</text>
   <rect x="760" y="2290" width="232" height="44" rx="22" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
   <text x="876" y="2316.68" font-size="13" font-weight="700" fill="#0B051D" text-anchor="middle">Dodaj do kalendarza</text>
-  <rect x="412" y="1912" width="616" height="446" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="412" y="2359" width="501.72" height="16" rx="4" fill="#7039E2"/>
+  <rect x="412" y="1912" width="616" height="446" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="412" y="2359" width="501.72" height="16" rx="4" fill="#D9480F"/>
   <text x="418" y="2371" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">Bootstrap modal + formularz: &lt;fieldset&gt;/&lt;legend&gt;, required, komunikaty .invalid-feedback</text>
   <text x="1050" y="2040" font-size="12" font-weight="400" fill="#fff" text-anchor="start">dni w siatce Grid 7 kolumn;</text>
   <text x="1050" y="2058" font-size="12" font-weight="400" fill="#fff" text-anchor="start">zajęte dni wyszarzone i nieklikalne;</text>
@@ -313,7 +313,7 @@
   <text x="1120" y="2482" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">kontakt@szprycha.example</text>
   <line x1="40" y1="2615" x2="1400" y2="2615" stroke="#2A2540" stroke-width="1"/>
   <text x="40" y="2642" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">© 2026 Szprycha. Projekt na przedmiot Techniki WWW.</text>
-  <rect x="8" y="2404" width="1424" height="246" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="8" y="2387" width="523.98" height="16" rx="4" fill="#7039E2"/>
+  <rect x="8" y="2404" width="1424" height="246" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="8" y="2387" width="523.98" height="16" rx="4" fill="#D9480F"/>
   <text x="14" y="2399" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;footer&gt;: dwa &lt;nav&gt; z nagłówkami h2, &lt;address&gt; z e-mailem; kolory linków :hover z transition</text>
 </svg>

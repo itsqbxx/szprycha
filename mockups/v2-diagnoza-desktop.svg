@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2200" font-family="Arial, Helvetica, sans-serif" font-size="13">
   <title>Makieta v2: Diagnoza — wirtualny mechanik (komputer, 1440 px)</title>
   <rect x="0" y="0" width="1440" height="2200" fill="#fff"/>
-  <rect x="0" y="0" width="1440" height="56" fill="#F1EEFB"/>
+  <rect x="0" y="0" width="1440" height="56" fill="#FFF1E8"/>
   <text x="16" y="24" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Makieta v2: Diagnoza — wirtualny mechanik (komputer, 1440 px)</text>
   <text x="16" y="44" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start">diagnoza.html: czat z mechanikiem w paśmie hero, lista kontrolna przed sezonem z kosztorysem, opis działania</text>
-  <rect x="970" y="14" width="14" height="14" rx="3" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="990" y="26" font-size="11" font-weight="400" fill="#7039E2" text-anchor="start">fioletowa ramka: wymaganie z „Wymagań do projektu” (HTML, CSS, Bootstrap)</text>
+  <rect x="970" y="14" width="14" height="14" rx="3" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="990" y="26" font-size="11" font-weight="400" fill="#D9480F" text-anchor="start">pomarańczowa ramka: wymaganie z „Wymagań do projektu” (HTML, CSS, Bootstrap)</text>
   <text x="970" y="46" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">szary kursywą: zachowanie strony, responsywność, dostępność</text>
   <rect x="0" y="56" width="1440" height="76" fill="#fff"/>
   <rect x="40" y="78" width="32" height="32" rx="5.33333" fill="#0B051D"/>
@@ -28,17 +28,17 @@
   <rect x="1302" y="76" width="118.48" height="36" rx="18" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
   <text x="1361.24" y="98.68" font-size="13" font-weight="700" fill="#0B051D" text-anchor="middle">Dodaj serwis</text>
   <line x1="0" y1="132" x2="1440" y2="132" stroke="#E2E2E7" stroke-width="1"/>
-  <rect x="6" y="62" width="1428" height="66" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="6" y="45" width="395.985" height="16" rx="4" fill="#7039E2"/>
+  <rect x="6" y="62" width="1428" height="66" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="6" y="45" width="395.985" height="16" rx="4" fill="#D9480F"/>
   <text x="12" y="57" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;header&gt; + &lt;nav&gt; — Bootstrap navbar, aria-current na aktywnej stronie</text>
   <text x="1050" y="128" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">pole od 1360 px; klawisz „/” przenosi do wyszukiwania</text>
   <rect x="40" y="148" width="1360" height="700" rx="48" fill="#0B051D"/>
-  <rect x="40" y="148" width="1360" height="700" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="40" y="131" width="407.115" height="16" rx="4" fill="#7039E2"/>
-  <text x="46" y="143" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;section&gt; — Grid: opis | czat (1fr 1.3fr), poniżej 992 px jedna kolumna</text>
+  <rect x="40" y="148" width="1360" height="700" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="40" y="131" width="340.335" height="16" rx="4" fill="#D9480F"/>
+  <text x="46" y="143" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;section&gt; — Grid: opis | czat, poniżej 992 px jedna kolumna</text>
   <text x="96" y="330" font-size="64" font-weight="700" fill="#F9F8F5" text-anchor="start">Co dolega</text>
   <text x="96" y="392" font-size="64" font-weight="700" fill="#F9F8F5" text-anchor="start">rowerowi?</text>
-  <rect x="96" y="268" width="240.165" height="16" rx="4" fill="#7039E2"/>
+  <rect x="96" y="268" width="240.165" height="16" rx="4" fill="#D9480F"/>
   <text x="102" y="280" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">h1 — Barlow Condensed (krój tylko w hero)</text>
   <text x="96" y="440" font-size="15" font-weight="400" fill="#CFCDD6" text-anchor="start">Zapytaj wirtualnego mechanika. Opisz objawy własnymi</text>
   <text x="96" y="462" font-size="15" font-weight="400" fill="#CFCDD6" text-anchor="start">słowami albo powiedz je na głos, a podpowie, co mogło</text>
@@ -62,7 +62,7 @@
   <line x1="645.056" y1="215.056" x2="658.944" y2="228.944" stroke="#F9F8F5" stroke-width="1.28"/>
   <line x1="645.056" y1="228.944" x2="658.944" y2="215.056" stroke="#F9F8F5" stroke-width="1.28"/>
   <text x="686" y="218" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Wirtualny mechanik</text>
-  <rect x="852.6" y="206" width="23.13" height="16" rx="4" fill="#7039E2"/>
+  <rect x="852.6" y="206" width="23.13" height="16" rx="4" fill="#D9480F"/>
   <text x="858.6" y="218" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">h2</text>
   <circle cx="690" cy="234" r="4" fill="#06884A"/>
   <text x="700" y="238" font-size="12" font-weight="400" fill="#504F5F" text-anchor="start">pisze…  (koło w awatarze kręci się — @keyframes)</text>
@@ -102,12 +102,12 @@
   <rect x="672" y="616" width="330" height="34" rx="17" fill="#F3F3F5"/>
   <text x="686" y="638" font-size="12" font-weight="400" fill="#0B051D" text-anchor="start">Czy piszczy przy każdym hamowaniu, czy tylko na mokro?</text>
   <text x="676" y="668" font-size="10.5" font-weight="400" fill="#504F5F" text-anchor="start">Odpowiedź AI (DeepSeek). Może się mylić.</text>
-  <rect x="618" y="264" width="734" height="418" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="618" y="683" width="485.025" height="16" rx="4" fill="#7039E2"/>
+  <rect x="618" y="264" width="734" height="418" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="618" y="683" width="485.025" height="16" rx="4" fill="#D9480F"/>
   <text x="624" y="695" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">role="log" (aria-live): czytnik ekranu słyszy odpowiedź, prefiksy „Ty:” i „Mechanik:”</text>
-  <rect x="96" y="712" width="390.42" height="16" rx="4" fill="#7039E2"/>
+  <rect x="96" y="712" width="390.42" height="16" rx="4" fill="#D9480F"/>
   <text x="102" y="724" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">@keyframes: słowa odpowiedzi pojawiają się po kolei, karty wjeżdżają</text>
-  <rect x="96" y="734" width="195.645" height="16" rx="4" fill="#7039E2"/>
+  <rect x="96" y="734" width="195.645" height="16" rx="4" fill="#D9480F"/>
   <text x="102" y="746" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">prefers-reduced-motion: bez ruchu</text>
   <line x1="610" y1="716" x2="1360" y2="716" stroke="#E2E2E7" stroke-width="1"/>
   <rect x="624" y="728" width="722" height="48" rx="24" fill="#F3F3F5"/>
@@ -116,15 +116,15 @@
   <circle cx="1308" cy="752" r="18" fill="#0B051D"/>
   <text x="1308" y="758" font-size="16" font-weight="700" fill="#F9F8F5" text-anchor="middle">↑</text>
   <text x="628" y="794" font-size="10.5" font-weight="400" fill="#504F5F" text-anchor="start">Mechanik może się mylić. Nie wpisuj danych osobowych.</text>
-  <rect x="618" y="722" width="734" height="64" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="618" y="705" width="540.675" height="16" rx="4" fill="#7039E2"/>
+  <rect x="618" y="722" width="734" height="64" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="618" y="705" width="540.675" height="16" rx="4" fill="#D9480F"/>
   <text x="624" y="717" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;form&gt; + &lt;label class="visually-hidden"&gt;, :focus-within (obrys pola), :hover/:active przycisków</text>
   <text x="1130" y="830" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">mikrofon: Web Speech API (Chrome, Edge)</text>
   <text x="610" y="830" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">Enter wysyła, Shift+Enter nowy wiersz; rozmowa w sessionStorage</text>
   <text x="40" y="900" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">10 minut przed pierwszą jazdą w sezonie</text>
   <text x="40" y="932" font-size="24" font-weight="700" fill="#0B051D" text-anchor="start">Lista kontrolna przed sezonem</text>
-  <rect x="30" y="876" width="1380" height="70" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="30" y="859" width="151.125" height="16" rx="4" fill="#7039E2"/>
+  <rect x="30" y="876" width="1380" height="70" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="30" y="859" width="151.125" height="16" rx="4" fill="#D9480F"/>
   <text x="36" y="871" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;section id="lista"&gt; + h2</text>
   <rect x="40" y="964" width="900" height="560" rx="24" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
   <text x="64" y="1000" font-size="14" font-weight="400" fill="#0B051D" text-anchor="start">Sprawdź po kolei każdy punkt. Zaznacz, co wymaga naprawy, a złożymy z tego kosztorys.</text>
@@ -164,13 +164,13 @@
   <text x="218.4" y="1461.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">Do naprawy</text>
   <rect x="275.2" y="1440" width="118.48" height="34" rx="17" fill="#0B051D"/>
   <text x="334.44" y="1461.32" font-size="12" font-weight="700" fill="#F9F8F5" text-anchor="middle">✓ Nie dotyczy</text>
-  <rect x="52" y="1018" width="876" height="462" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="52" y="1481" width="395.985" height="16" rx="4" fill="#7039E2"/>
+  <rect x="52" y="1018" width="876" height="462" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="52" y="1481" width="395.985" height="16" rx="4" fill="#D9480F"/>
   <text x="58" y="1493" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;fieldset&gt; + &lt;legend&gt; ×5; radio jako pigułki: :checked + ::before „✓”</text>
   <text x="64" y="1514" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">„Nie dotyczy” zaznaczone z profilu „Mój rower” (rower bez amortyzacji)</text>
   <rect x="970" y="964" width="430" height="400" rx="24" fill="#F8F7FA"/>
   <text x="994" y="1004" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Kosztorys z listy</text>
-  <rect x="1201.2" y="990" width="23.13" height="16" rx="4" fill="#7039E2"/>
+  <rect x="1201.2" y="990" width="23.13" height="16" rx="4" fill="#D9480F"/>
   <text x="1207.2" y="1002" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">h3</text>
   <rect x="994" y="1024" width="382" height="82" rx="16" fill="#fff"/>
   <text x="1010" y="1050" font-size="14" font-weight="700" fill="#0B051D" text-anchor="start">Regulacja hamulców</text>
@@ -187,11 +187,11 @@
   <text x="1376" y="1248" font-size="20" font-weight="700" fill="#0B051D" text-anchor="end">90 zł</text>
   <rect x="994" y="1264" width="382" height="40" rx="20" fill="#0B051D"/>
   <text x="1185" y="1288.68" font-size="13" font-weight="700" fill="#F9F8F5" text-anchor="middle">Porównaj serwisy dla tych napraw</text>
-  <rect x="962" y="956" width="446" height="416" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="962" y="1373" width="329.205" height="16" rx="4" fill="#7039E2"/>
-  <text x="968" y="1385" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;aside&gt; position: sticky; aria-live dla nowego kosztorysu</text>
+  <rect x="962" y="956" width="446" height="416" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="962" y="1373" width="357.03" height="16" rx="4" fill="#D9480F"/>
+  <text x="968" y="1385" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;aside&gt; position: sticky; zmiana ogłaszana przez role="status"</text>
   <text x="40" y="1580" font-size="24" font-weight="700" fill="#0B051D" text-anchor="start">Jak działa wirtualny mechanik</text>
-  <rect x="455.68" y="1562" width="106.605" height="16" rx="4" fill="#7039E2"/>
+  <rect x="455.68" y="1562" width="106.605" height="16" rx="4" fill="#D9480F"/>
   <text x="461.68" y="1574" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">h2 → h3 w kaflach</text>
   <rect x="40" y="1604" width="440" height="200" rx="24" fill="#F3F3F5"/>
   <text x="68" y="1650" font-size="20" font-weight="700" fill="#0B051D" text-anchor="start">Opisz po swojemu</text>
@@ -208,8 +208,8 @@
   <text x="988" y="1684" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">Odpowiedź opiera się tylko na opisie.</text>
   <text x="988" y="1706" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">Prawdziwa usterka może być zupełnie inna,</text>
   <text x="988" y="1728" font-size="14" font-weight="400" fill="#504F5F" text-anchor="start">ostatnie słowo należy do serwisu.</text>
-  <rect x="30" y="1596" width="1380" height="216" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="30" y="1813" width="295.815" height="16" rx="4" fill="#7039E2"/>
+  <rect x="30" y="1596" width="1380" height="216" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="30" y="1813" width="295.815" height="16" rx="4" fill="#D9480F"/>
   <text x="36" y="1825" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;article&gt; ×3 w Gridzie (3 kolumny → 1 na telefonie)</text>
   <text x="40" y="1852" font-size="13" font-weight="400" fill="#504F5F" text-anchor="start">Odpowiedzi pisze model AI DeepSeek, a gdy nie odpowiada, wbudowana baza objawów. Rozmowa trafia na serwery DeepSeek, nie wpisuj danych osobowych.</text>
   <rect x="1120" y="1810" width="280" height="40" rx="10" fill="#0B051D"/>
@@ -243,7 +243,7 @@
   <text x="1120" y="1992" font-size="13" font-weight="400" fill="#C7C6C4" text-anchor="start">kontakt@szprycha.example</text>
   <line x1="40" y1="2125" x2="1400" y2="2125" stroke="#2A2540" stroke-width="1"/>
   <text x="40" y="2152" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">© 2026 Szprycha. Projekt na przedmiot Techniki WWW.</text>
-  <rect x="8" y="1914" width="1424" height="246" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="8" y="1897" width="523.98" height="16" rx="4" fill="#7039E2"/>
+  <rect x="8" y="1914" width="1424" height="246" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="8" y="1897" width="523.98" height="16" rx="4" fill="#D9480F"/>
   <text x="14" y="1909" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;footer&gt;: dwa &lt;nav&gt; z nagłówkami h2, &lt;address&gt; z e-mailem; kolory linków :hover z transition</text>
 </svg>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 2354" font-family="Arial, Helvetica, sans-serif" font-size="13">
   <title>Makieta v2: strona główna (telefon, 390 px)</title>
   <rect x="0" y="0" width="390" height="2354" fill="#fff"/>
-  <rect x="0" y="0" width="390" height="56" fill="#F1EEFB"/>
+  <rect x="0" y="0" width="390" height="56" fill="#FFF1E8"/>
   <text x="16" y="24" font-size="15" font-weight="700" fill="#0B051D" text-anchor="start">Makieta v2: strona główna (telefon, 390 px)</text>
   <text x="16" y="44" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start">jedna kolumna, filtry przewijane w bok, mapa pod przyciskiem</text>
   <rect x="0" y="56" width="390" height="60" fill="#fff"/>
@@ -18,8 +18,8 @@
   <circle cx="368" cy="74" r="8" fill="#0B051D"/>
   <text x="368" y="78" font-size="10" font-weight="700" fill="#F9F8F5" text-anchor="middle">0</text>
   <line x1="0" y1="116" x2="390" y2="116" stroke="#E2E2E7" stroke-width="1"/>
-  <rect x="4" y="60" width="382" height="54" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="4" y="43" width="273.555" height="16" rx="4" fill="#7039E2"/>
+  <rect x="4" y="60" width="382" height="54" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="4" y="43" width="273.555" height="16" rx="4" fill="#D9480F"/>
   <text x="10" y="55" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">navbar-toggler: menu pod hamburgerem do 1199 px</text>
   <rect x="16" y="132" width="358" height="470" rx="32" fill="#0B051D"/>
   <text x="195" y="192" font-size="32" font-weight="700" fill="#F9F8F5" text-anchor="middle">Rower stoi? Znajdź</text>
@@ -34,8 +34,8 @@
   <line x1="46" y1="472" x2="344" y2="472" stroke="#E2E2E7" stroke-width="1"/>
   <rect x="46" y="516" width="298" height="44" rx="22" fill="#0B051D"/>
   <text x="195" y="543.04" font-size="14" font-weight="700" fill="#F9F8F5" text-anchor="middle">Szukaj</text>
-  <rect x="26" y="298" width="338" height="292" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="26" y="591" width="329.205" height="16" rx="4" fill="#7039E2"/>
+  <rect x="26" y="298" width="338" height="292" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="26" y="591" width="329.205" height="16" rx="4" fill="#D9480F"/>
   <text x="32" y="603" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">pola formularza jedno pod drugim (flex-direction: column)</text>
   <circle cx="46" cy="660" r="22" fill="#F3F3F5"/>
   <text x="46" y="666" font-size="13" font-weight="700" fill="#504F5F" text-anchor="middle">•</text>
@@ -65,8 +65,8 @@
   <text x="91" y="872.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">Pokaż mapę</text>
   <rect x="174" y="850" width="200" height="36" rx="18" fill="#fff" stroke="#C4C3CA" stroke-width="1.2"/>
   <text x="274" y="872.32" font-size="12" font-weight="700" fill="#0B051D" text-anchor="middle">Najniższa cena ▾</text>
-  <rect x="10" y="798" width="370" height="94" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="10" y="893" width="323.64" height="16" rx="4" fill="#7039E2"/>
+  <rect x="10" y="798" width="370" height="94" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="10" y="893" width="323.64" height="16" rx="4" fill="#D9480F"/>
   <text x="16" y="905" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">mapa wyłączona poniżej 992 px (wymaganie: responsywność)</text>
   <rect x="0" y="920" width="390" height="590" fill="#F3F3F5"/>
   <rect x="16" y="946" width="358" height="128" rx="16" fill="#fff"/>
@@ -156,12 +156,12 @@
   <text x="16" y="1820" font-size="22" font-weight="700" fill="#0B051D" text-anchor="start">Ile kosztuje naprawa?</text>
   <rect x="16" y="1838" width="358" height="140" rx="20" fill="#fff" stroke="#E2E2E7" stroke-width="1"/>
   <text x="32" y="1872" font-size="13" font-weight="500" fill="#0B051D" text-anchor="start">Przegląd ogólny</text>
-  <text x="358" y="1872" font-size="13" font-weight="700" fill="#0B051D" text-anchor="end">152 zł</text>
+  <text x="358" y="1872" font-size="13" font-weight="700" fill="#0B051D" text-anchor="end">99–199 zł</text>
   <text x="32" y="1910" font-size="13" font-weight="500" fill="#0B051D" text-anchor="start">Regulacja hamulców</text>
-  <text x="358" y="1910" font-size="13" font-weight="700" fill="#0B051D" text-anchor="end">48 zł</text>
+  <text x="358" y="1910" font-size="13" font-weight="700" fill="#0B051D" text-anchor="end">30–70 zł</text>
   <text x="32" y="1948" font-size="13" font-weight="500" fill="#0B051D" text-anchor="start">Centrowanie koła</text>
-  <text x="358" y="1948" font-size="13" font-weight="700" fill="#0B051D" text-anchor="end">58 zł</text>
-  <text x="16" y="1998" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">tabela: kolumny min/max ukryte, zostaje średnia</text>
+  <text x="358" y="1948" font-size="13" font-weight="700" fill="#0B051D" text-anchor="end">50–70 zł</text>
+  <text x="16" y="1998" font-size="11" font-weight="400" fill="#504F5F" text-anchor="start" font-style="italic">&lt; 576 px: ukryte „Średnio” i pasek rozkładu</text>
   <rect x="0" y="2024" width="390" height="330" fill="#0B051D"/>
   <rect x="16" y="2056" width="28" height="28" rx="4.66667" fill="#F9F8F5"/>
   <circle cx="30" cy="2070" r="8.68" fill="none" stroke="#0B051D" stroke-width="1.96"/>
@@ -182,7 +182,7 @@
   <text x="210" y="2210" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">Częste pytania</text>
   <text x="16" y="2284" font-size="12" font-weight="400" fill="#C7C6C4" text-anchor="start">kontakt@szprycha.example</text>
   <text x="16" y="2324" font-size="11" font-weight="400" fill="#C7C6C4" text-anchor="start">© 2026 Szprycha. Techniki WWW.</text>
-  <rect x="6" y="2036" width="378" height="306" rx="6" fill="none" stroke="#7039E2" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <rect x="6" y="2019" width="234.6" height="16" rx="4" fill="#7039E2"/>
+  <rect x="6" y="2036" width="378" height="306" rx="6" fill="none" stroke="#D9480F" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="6" y="2019" width="234.6" height="16" rx="4" fill="#D9480F"/>
   <text x="12" y="2031" font-size="10.5" font-weight="700" fill="#fff" text-anchor="start">&lt;footer&gt;: kolumny Grid → jedna pod drugą</text>
 </svg>
